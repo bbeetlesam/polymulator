@@ -243,7 +243,6 @@ namespace Polymulator
             if (index < 0) return;
             if (!hasFocusPseudoState) Focus();
             SetActive(index);
-            NotifyPreview();
         }
 
         private void OnPointerDown(PointerDownEvent evt)

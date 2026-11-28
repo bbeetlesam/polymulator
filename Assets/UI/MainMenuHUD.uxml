@@ -4,13 +4,15 @@
     editor-extension-mode="False"
 >
     <Style src="MainMenuHUD.uss" />
-    <ui:VisualElement name="menu-root" class="menu-root">
 
+    <ui:Template src="MainMenuTitleView.uxml" name="MainMenuTitleView" />
+    <ui:Template src="MainMenuLevelView.uxml" name="MainMenuLevelView" />
+    <ui:Template src="MainMenuSettingsView.uxml" name="MainMenuSettingsView" />
+
+    <ui:VisualElement name="menu-root" class="menu-root">
         <ui:VisualElement name="terminal-backdrop" class="terminal-backdrop" picking-mode="Ignore" />
 
-        <!-- Persistent training terminal: idle on Title, expanded on Level Menu -->
         <ui:VisualElement name="terminal-view" class="terminal-view terminal-view--idle">
-            <!-- Visual tuning: circle radius, chapter arc thickness, outline thickness, level pie depth, level separator thickness and reveal duration. All values in design pixels except reveal duration in seconds; the chapter gap follows outline thickness. -->
             <poly:CampaignRadialSelector
                 name="campaign-radial"
                 class="campaign-radial"
@@ -23,213 +25,8 @@
             />
         </ui:VisualElement>
 
-        <!-- Title View: Radial Training Menu -->
-        <ui:VisualElement name="title-view" class="title-view">
-            <ui:Label text="POLYMULATOR" class="menu-title" picking-mode="Ignore" />
-
-            <poly:MainMenuRadialSelector
-                name="menu-radial"
-                class="main-menu-radial"
-                radius="250"
-                thickness="100"
-                outline-thickness="8"
-                arc-grow-depth="40"
-            />
-            <poly:UiVectorIcon name="menu-center-icon" icon-kind="Play" class="menu-center-icon" picking-mode="Ignore" />
-            <ui:Label name="menu-arc-label" text="" class="menu-arc-label" picking-mode="Ignore" />
-
-            <ui:VisualElement name="title-buttons" class="title-buttons title-buttons--hidden">
-                <ui:Button name="btn-enter" text="" class="primary-cta-btn">
-                    <poly:UiVectorIcon icon-kind="Play" class="cta-icon" picking-mode="Ignore" />
-                    <ui:Label name="btn-enter-label" text="" class="cta-label" picking-mode="Ignore" />
-                </ui:Button>
-                <poly:LocalizedButton loc-key="ui.menu.buttons.chapters" name="btn-chapters" class="loc-text nav-row-btn" />
-                <poly:LocalizedButton loc-key="ui.menu.buttons.showcase" name="btn-title-showcase" class="loc-text nav-row-btn" />
-                <ui:Button name="btn-title-settings" class="loc-text nav-row-btn" text="">
-                    <poly:UiVectorIcon icon-kind="Settings" class="row-icon" picking-mode="Ignore" />
-                    <poly:LocalizedText loc-key="ui.menu.settings.title" class="loc-text row-label" picking-mode="Ignore" />
-                </ui:Button>
-                <poly:LocalizedButton loc-key="ui.menu.buttons.quit" name="btn-shutdown" class="loc-text nav-row-btn" />
-                <ui:Label name="title-progress-label" text="" class="footer-progress" picking-mode="Ignore" />
-            </ui:VisualElement>
-        </ui:VisualElement>
-
-        <!-- Chapter & Chamber Index View -->
-        <ui:VisualElement name="ribbon-view" class="ribbon-view ribbon-view--hidden">
-            <ui:VisualElement class="ribbon-topbar">
-                <ui:VisualElement class="topbar-buttons">
-                    <ui:Button
-                        name="btn-ribbon-back"
-                        text=""
-                        class="top-action-btn"
-                    >
-                        <poly:UiVectorIcon icon-kind="Back" class="top-action-icon" picking-mode="Ignore" />
-                        <poly:LocalizedText loc-key="ui.menu.buttons.back" class="loc-text top-action-label" picking-mode="Ignore" />
-                    </ui:Button>
-                    <ui:Button
-                        name="btn-ribbon-settings"
-                        class="loc-text top-action-btn"
-                        text=""
-                    >
-                        <poly:UiVectorIcon icon-kind="Settings" class="top-action-icon" picking-mode="Ignore" />
-                        <poly:LocalizedText loc-key="ui.menu.settings.title" class="loc-text top-action-label" picking-mode="Ignore" />
-                    </ui:Button>
-                </ui:VisualElement>
-                <ui:Label
-                    name="ribbon-meta-label"
-                    text=""
-                    class="topbar-progress"
-                    picking-mode="Ignore"
-                />
-            </ui:VisualElement>
-
-            <ui:VisualElement name="preview-dock" class="preview-dock">
-                <ui:VisualElement name="chamber-preview-card" class="preview-card chamber-preview-card">
-                    <ui:VisualElement class="preview-heading">
-                        <ui:Label
-                            name="preview-title-label"
-                            text=""
-                            class="preview-title"
-                            picking-mode="Ignore"
-                        />
-                        <ui:Button name="btn-preview-launch" text="" class="preview-launch-btn">
-                            <poly:UiVectorIcon name="preview-launch-icon" icon-kind="Play" class="launch-icon" picking-mode="Ignore" />
-                            <ui:Label name="preview-launch-label" text="" class="preview-launch-label" picking-mode="Ignore" />
-                        </ui:Button>
-                    </ui:VisualElement>
-                    <ui:VisualElement class="preview-footer">
-                        <ui:VisualElement name="preview-stars" class="preview-stars" picking-mode="Ignore">
-                            <poly:UiVectorIcon name="preview-star-0" icon-kind="StarOutline" class="preview-star" picking-mode="Ignore" />
-                            <poly:UiVectorIcon name="preview-star-1" icon-kind="StarOutline" class="preview-star" picking-mode="Ignore" />
-                            <poly:UiVectorIcon name="preview-star-2" icon-kind="StarOutline" class="preview-star" picking-mode="Ignore" />
-                        </ui:VisualElement>
-                        <poly:LocalizedText
-                            name="preview-memory-label"
-                            loc-key="ui.menu.preview.memory_saved_short"
-                            class="preview-memory"
-                            picking-mode="Ignore"
-                        />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-
-                <poly:LocalizedText
-                    name="preview-empty-label"
-                    loc-key="ui.menu.preview.unselected"
-                    class="preview-empty"
-                    picking-mode="Ignore"
-                />
-            </ui:VisualElement>
-
-            <ui:Label
-                name="chapter-footer-label"
-                text=""
-                class="chapter-footer-label"
-                picking-mode="Ignore"
-            />
-        </ui:VisualElement>
-
-        <!-- Settings Modal -->
-        <ui:VisualElement
-            name="settings-overlay"
-            class="settings-overlay settings-overlay--hidden"
-        >
-            <ui:VisualElement name="settings-card" class="settings-card">
-                <poly:LocalizedText
-                    loc-key="ui.menu.settings.title"
-                    class="loc-text settings-title"
-                    picking-mode="Ignore"
-                />
-                <poly:LocalizedText
-                    loc-key="ui.menu.settings.subtitle"
-                    class="loc-text settings-subtitle"
-                    picking-mode="Ignore"
-                />
-
-                <ui:VisualElement class="setting-row">
-                    <ui:VisualElement class="setting-label-group" picking-mode="Ignore">
-                        <poly:UiVectorIcon icon-kind="Volume" class="setting-icon" picking-mode="Ignore" />
-                        <poly:LocalizedText
-                            loc-key="ui.menu.settings.volume"
-                            class="loc-text setting-label"
-                            picking-mode="Ignore"
-                        />
-                    </ui:VisualElement>
-                    <ui:Slider
-                        name="slider-volume"
-                        low-value="0"
-                        high-value="100"
-                        value="85"
-                        class="setting-slider"
-                    />
-                    <ui:Label
-                        name="val-volume"
-                        text=""
-                        class="setting-value"
-                        picking-mode="Ignore"
-                    />
-                </ui:VisualElement>
-
-                <ui:VisualElement class="setting-row">
-                    <ui:VisualElement class="setting-label-group" picking-mode="Ignore">
-                        <poly:UiVectorIcon icon-kind="Camera" class="setting-icon" picking-mode="Ignore" />
-                        <poly:LocalizedText
-                            loc-key="ui.menu.settings.sensitivity"
-                            class="loc-text setting-label"
-                            picking-mode="Ignore"
-                        />
-                    </ui:VisualElement>
-                    <ui:Slider
-                        name="slider-sensitivity"
-                        low-value="40"
-                        high-value="220"
-                        value="100"
-                        class="setting-slider"
-                    />
-                    <ui:Label
-                        name="val-sensitivity"
-                        text=""
-                        class="setting-value"
-                        picking-mode="Ignore"
-                    />
-                </ui:VisualElement>
-
-                <ui:VisualElement class="setting-row">
-                    <ui:VisualElement class="setting-label-group" picking-mode="Ignore">
-                        <poly:UiVectorIcon icon-kind="ReduceMotion" class="setting-icon" picking-mode="Ignore" />
-                        <poly:LocalizedText
-                            loc-key="ui.menu.settings.reduce_motion"
-                            class="loc-text setting-label"
-                            picking-mode="Ignore"
-                        />
-                    </ui:VisualElement>
-                    <ui:Toggle name="toggle-reduce-motion" class="setting-toggle" />
-                </ui:VisualElement>
-
-                <ui:VisualElement class="setting-row">
-                    <ui:VisualElement class="setting-label-group" picking-mode="Ignore">
-                        <poly:UiVectorIcon icon-kind="Language" class="setting-icon" picking-mode="Ignore" />
-                        <poly:LocalizedText
-                            loc-key="ui.menu.settings.language"
-                            class="loc-text setting-label"
-                            picking-mode="Ignore"
-                        />
-                    </ui:VisualElement>
-                    <ui:Button name="btn-language" text="" class="setting-language-btn" />
-                </ui:VisualElement>
-
-                <ui:VisualElement class="settings-actions">
-                    <ui:Button
-                        name="btn-reset-save"
-                        text=""
-                        class="modal-btn modal-btn--danger"
-                    />
-                    <poly:LocalizedButton
-                        loc-key="ui.menu.settings.done"
-                        name="btn-settings-close"
-                        class="loc-text modal-btn modal-btn--primary"
-                    />
-                </ui:VisualElement>
-            </ui:VisualElement>
-        </ui:VisualElement>
+        <ui:Instance template="MainMenuTitleView" name="title-view-instance" class="title-view-instance" picking-mode="Ignore" />
+        <ui:Instance template="MainMenuLevelView" name="level-view-instance" class="level-view-instance" picking-mode="Ignore" />
+        <ui:Instance template="MainMenuSettingsView" name="settings-view-instance" class="settings-view-instance" picking-mode="Ignore" />
     </ui:VisualElement>
 </ui:UXML>

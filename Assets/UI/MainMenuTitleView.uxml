@@ -1,0 +1,35 @@
+<ui:UXML
+    xmlns:ui="UnityEngine.UIElements"
+    xmlns:poly="Polymulator"
+    editor-extension-mode="False"
+>
+    <ui:VisualElement name="title-view" class="title-view">
+        <ui:Label text="POLYMULATOR" class="menu-title" picking-mode="Ignore" />
+
+        <poly:MainMenuRadialSelector
+            name="menu-radial"
+            class="main-menu-radial"
+            radius="250"
+            thickness="100"
+            outline-thickness="8"
+            arc-grow-depth="40"
+        />
+        <poly:UiVectorIcon name="menu-center-icon" icon-kind="Play" class="menu-center-icon" picking-mode="Ignore" />
+        <ui:Label name="menu-arc-label" text="" class="menu-arc-label" picking-mode="Ignore" />
+
+        <ui:VisualElement name="title-buttons" class="title-buttons title-buttons--hidden">
+            <ui:Button name="btn-enter" text="" class="primary-cta-btn">
+                <poly:UiVectorIcon icon-kind="Play" class="cta-icon" picking-mode="Ignore" />
+                <ui:Label name="btn-enter-label" text="" class="cta-label" picking-mode="Ignore" />
+            </ui:Button>
+            <poly:LocalizedButton loc-key="ui.menu.buttons.chapters" name="btn-chapters" class="loc-text nav-row-btn" />
+            <poly:LocalizedButton loc-key="ui.menu.buttons.showcase" name="btn-title-showcase" class="loc-text nav-row-btn" />
+            <ui:Button name="btn-title-settings" class="loc-text nav-row-btn" text="">
+                <poly:UiVectorIcon icon-kind="Settings" class="row-icon" picking-mode="Ignore" />
+                <poly:LocalizedText loc-key="ui.menu.settings.title" class="loc-text row-label" picking-mode="Ignore" />
+            </ui:Button>
+            <poly:LocalizedButton loc-key="ui.menu.buttons.quit" name="btn-shutdown" class="loc-text nav-row-btn" />
+            <ui:Label name="title-progress-label" text="" class="footer-progress" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
