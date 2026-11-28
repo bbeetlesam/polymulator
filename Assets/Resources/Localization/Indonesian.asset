@@ -363,6 +363,10 @@ MonoBehaviour:
   - ui.menu.buttons.chapters
   - ui.menu.buttons.quit
   - ui.menu.buttons.showcase
+  - ui.menu.radial.train
+  - ui.menu.radial.settings
+  - ui.menu.radial.sandbox
+  - ui.menu.radial.quit
   - ui.menu.chapter_footer
   - ui.menu.chapter_pill
   - ui.menu.continue
@@ -761,7 +765,11 @@ MonoBehaviour:
   - Pilih Ruangan
   - Keluar
   - Ruang Showcase
-  - "Bab {0} - {1}"
+  - Lanjutkan Pelatihan
+  - Pengaturan
+  - Mode Kotak Pasir
+  - Matikan Simulasi
+  - Bab {0} - {1}
   - CHAPTER 0{0}
   - Lanjutkan Ruangan {0}.{1}
   - "Panah / W-S: Pilih   \u2022   Enter: Buka"

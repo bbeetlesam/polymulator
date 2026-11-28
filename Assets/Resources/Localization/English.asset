@@ -363,6 +363,10 @@ MonoBehaviour:
   - ui.menu.buttons.chapters
   - ui.menu.buttons.quit
   - ui.menu.buttons.showcase
+  - ui.menu.radial.train
+  - ui.menu.radial.settings
+  - ui.menu.radial.sandbox
+  - ui.menu.radial.quit
   - ui.menu.chapter_footer
   - ui.menu.chapter_pill
   - ui.menu.continue
@@ -761,7 +765,11 @@ MonoBehaviour:
   - Select Chamber
   - Quit
   - Showcase Chamber
-  - "Chapter {0} - {1}"
+  - Continue Training
+  - Settings
+  - Sandbox Mode
+  - Shutdown the Simulation
+  - Chapter {0} - {1}
   - CHAPTER 0{0}
   - Continue Chamber {0}.{1}
   - "Arrow / W-S: Select   \u2022   Enter: Open"

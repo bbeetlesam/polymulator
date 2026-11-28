@@ -9,7 +9,7 @@ namespace Polymulator
 {
     /// <summary>
     /// Controls the POLYMULATOR Title Screen, Chapter Index, Settings modal, and direct
-    /// chamber launch transition atop the live 3D Kota Tepi diorama.
+    /// chamber launch transition. The 3D diorama is reserved for chamber launch.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class MainMenuController : MonoBehaviour
@@ -24,9 +24,19 @@ namespace Polymulator
         private UIDocument uiDocument;
         private VisualElement boundRoot;
         private VisualElement menuRoot;
+        private VisualElement terminalView;
         private MainMenuCameraOrbit cameraOrbit;
+        private GameObject dioramaEnvironment;
+        private GameObject showcaseRect;
+        private GameObject showcaseVfx;
 
         private VisualElement titleView;
+        private MainMenuRadialSelector menuRadial;
+        private UiVectorIcon menuCenterIcon;
+        private UiIconKind? currentMenuIcon;
+        private float menuIconReveal = 1f;
+        private Label menuArcLabel;
+        private IVisualElementScheduledItem titleExitSchedule;
         private Label titleProgressLabel;
         private Button btnEnter;
         private Button btnChapters;
@@ -70,6 +80,13 @@ namespace Polymulator
         private readonly string[,] levelTitles = new string[ChapterCount + 1, 5];
         private readonly List<Vector2Int> keyboardLevels = new List<Vector2Int>();
 
+        private enum RingTransition { None, ToLevel, ToMenu }
+
+        private RingTransition ringTransition;
+        private float ringTransitionElapsed;
+        private float ringTransitionDuration;
+        private float ringStageDuration = 0.08f;
+
         private MenuState state = MenuState.Title;
         private int currentChapter = 1;
         private int currentLevel = 1;
@@ -93,11 +110,23 @@ namespace Polymulator
             SimulationAudio.EnsureInstance();
             uiDocument = GetComponent<UIDocument>();
             cameraOrbit = Object.FindFirstObjectByType<MainMenuCameraOrbit>();
+            dioramaEnvironment = GameObject.Find("Diorama Environment");
+            showcaseRect = GameObject.Find("Showcase Rect");
+            showcaseVfx = GameObject.Find("Showcase VFX Services");
+            ApplyMenuWorldVisibility();
 
             RefreshCurrentProgress();
             selectedChapter = currentChapter;
             selectedLevel = currentLevel;
             LoadLevelCatalogTitles();
+        }
+
+        private void ApplyMenuWorldVisibility()
+        {
+            bool hideWorld = state == MenuState.Title || state == MenuState.LevelMenu;
+            if (dioramaEnvironment != null) dioramaEnvironment.SetActive(!hideWorld);
+            if (showcaseRect != null) showcaseRect.SetActive(!hideWorld);
+            if (showcaseVfx != null) showcaseVfx.SetActive(!hideWorld);
         }
 
         private void OnEnable()
@@ -140,10 +169,17 @@ namespace Polymulator
 
             BindUI();
             RebuildRadialCampaign();
+            if (state == MenuState.Title)
+            {
+                ShowTitleView();
+                terminalView?.AddToClassList("terminal-view--idle");
+                if (campaignRadial != null) campaignRadial.pickingMode = PickingMode.Ignore;
+                OnMenuArcChanged(0);
+            }
             ApplySettingsValuesToUI();
             UpdateTitleAndMetaLabels();
             ShowEmptyPreview();
-            FocusTitleButton(0);
+            if (state == MenuState.Title) menuRadial?.Focus();
         }
 
         private void BindUI()
@@ -151,9 +187,13 @@ namespace Polymulator
             VisualElement root = uiDocument.rootVisualElement;
             boundRoot = root;
             menuRoot = root.Q<VisualElement>("menu-root");
+            terminalView = root.Q<VisualElement>("terminal-view");
             ApplyReduceMotionClass();
 
             titleView = root.Q<VisualElement>("title-view");
+            menuRadial = root.Q<MainMenuRadialSelector>("menu-radial");
+            menuCenterIcon = root.Q<UiVectorIcon>("menu-center-icon");
+            menuArcLabel = root.Q<Label>("menu-arc-label");
             titleProgressLabel = root.Q<Label>("title-progress-label");
             btnEnter = root.Q<Button>("btn-enter");
             btnEnterLabel = root.Q<Label>("btn-enter-label");
@@ -164,8 +204,10 @@ namespace Polymulator
             titleNavButtons = new[] { btnEnter, btnChapters, btnTitleShowcase, btnTitleSettings, btnShutdown };
 
             ribbonView = root.Q<VisualElement>("ribbon-view");
+            if (ribbonView != null) ribbonView.pickingMode = PickingMode.Ignore;
             ribbonMetaLabel = root.Q<Label>("ribbon-meta-label");
             campaignRadial = root.Q<CampaignRadialSelector>("campaign-radial");
+            if (campaignRadial != null) ringStageDuration = campaignRadial.RevealDuration;
             btnRibbonSettings = root.Q<Button>("btn-ribbon-settings");
             btnRibbonBack = root.Q<Button>("btn-ribbon-back");
             if (btnRibbonSettings != null) btnRibbonSettings.focusable = false;
@@ -211,6 +253,12 @@ namespace Polymulator
             if (btnTitleSettings != null) btnTitleSettings.clicked += () => OpenSettings(btnTitleSettings);
             if (btnShutdown != null) btnShutdown.clicked += BeginShutdown;
 
+            if (menuRadial != null)
+            {
+                menuRadial.PreviewChanged += OnMenuArcChanged;
+                menuRadial.Activated += OnMenuArcActivated;
+            }
+
             if (btnRibbonSettings != null) btnRibbonSettings.clicked += () => OpenSettings(btnRibbonSettings);
             if (btnRibbonBack != null) btnRibbonBack.clicked += ReturnToTitle;
             if (btnSettingsClose != null) btnSettingsClose.clicked += CloseSettings;
@@ -242,6 +290,51 @@ namespace Polymulator
                 ApplyReduceMotionClass();
                 SimulationAudio.PlayMenuHover();
             });
+        }
+
+        private static readonly UiIconKind[] MenuIcons =
+        {
+            UiIconKind.Play, UiIconKind.Settings, UiIconKind.Flexible, UiIconKind.Power
+        };
+
+        private static readonly string[] MenuLabelKeys =
+        {
+            "ui.menu.radial.train", "ui.menu.radial.settings",
+            "ui.menu.radial.sandbox", "ui.menu.radial.quit"
+        };
+
+        private void ResetMenuIconReveal()
+        {
+            menuIconReveal = 0f;
+            if (menuCenterIcon == null) return;
+            menuCenterIcon.style.opacity = 0f;
+            menuCenterIcon.style.scale = new Scale(new Vector2(0.9f, 0.9f));
+        }
+
+        private void OnMenuArcChanged(int index)
+        {
+            if (index < 0 || index >= MenuIcons.Length) return;
+            UiIconKind icon = MenuIcons[index];
+            if (menuCenterIcon != null && currentMenuIcon != icon)
+            {
+                currentMenuIcon = icon;
+                menuCenterIcon.IconKind = icon;
+                menuCenterIcon.ClearTint();
+                ResetMenuIconReveal();
+            }
+            if (menuArcLabel != null) menuArcLabel.text = L.T(MenuLabelKeys[index]);
+            SimulationAudio.PlayMenuHover();
+        }
+
+        private void OnMenuArcActivated(int index)
+        {
+            switch (index)
+            {
+                case 0: BeginMenuToLevelTransition(); break;
+                case 1: OpenSettings(btnTitleSettings); break;
+                case 2: LaunchShowcase(); break;
+                case 3: BeginShutdown(); break;
+            }
         }
 
         private void FocusTitleButton(int index)
@@ -481,11 +574,89 @@ namespace Polymulator
             }
         }
 
+        private float RevealDuration => Mathf.Max(0.01f, ringStageDuration);
+
+        private void BeginMenuToLevelTransition()
+        {
+            if (state != MenuState.Title || settingsOpen || ringTransition != RingTransition.None) return;
+            SimulationAudio.PlayMenuClick();
+            ringTransition = RingTransition.ToLevel;
+            ringTransitionElapsed = 0f;
+            ringTransitionDuration = RevealDuration;
+            if (titleView != null) titleView.pickingMode = PickingMode.Ignore;
+            if (menuRadial != null) menuRadial.pickingMode = PickingMode.Ignore;
+        }
+
+        private void BeginLevelToMenuTransition()
+        {
+            if (state != MenuState.LevelMenu || ringTransition != RingTransition.None) return;
+            SimulationAudio.PlayMenuHover();
+            ringTransition = RingTransition.ToMenu;
+            ringTransitionElapsed = 0f;
+            ringTransitionDuration = RevealDuration;
+            if (campaignRadial != null) campaignRadial.pickingMode = PickingMode.Ignore;
+        }
+
+        private void TickRingTransition(float deltaTime, bool reduceMotion)
+        {
+            if (ringTransition == RingTransition.None) return;
+            ringTransitionElapsed += deltaTime;
+            float t = reduceMotion ? 1f : Mathf.Clamp01(ringTransitionElapsed / Mathf.Max(0.01f, ringTransitionDuration));
+            float eased = t * t * (3f - 2f * t);
+
+            if (ringTransition == RingTransition.ToLevel)
+            {
+                float s = Mathf.Lerp(1f, 0f, eased);
+                if (menuRadial != null)
+                {
+                    menuRadial.style.scale = new Scale(new Vector2(s, s));
+                    menuRadial.style.opacity = 1f - eased;
+                }
+                if (titleView != null) titleView.style.opacity = 1f - eased;
+                if (t >= 1f)
+                {
+                    ringTransition = RingTransition.None;
+                    OpenChapterIndexNow();
+                }
+                return;
+            }
+
+            float levelScale = Mathf.Lerp(1f, 0f, eased);
+            if (terminalView != null)
+            {
+                terminalView.style.scale = new Scale(new Vector2(levelScale, levelScale));
+                terminalView.style.opacity = 1f - eased;
+            }
+            if (t >= 1f)
+            {
+                ringTransition = RingTransition.None;
+                FinishLevelToMenu();
+            }
+        }
+
+        private void TickMenuIcon(float deltaTime, bool reduceMotion)
+        {
+            if (state != MenuState.Title || menuCenterIcon == null || menuIconReveal >= 1f) return;
+
+            float speed = reduceMotion ? 1f : 1f - Mathf.Exp(-deltaTime / Mathf.Max(0.01f, RevealDuration));
+            menuIconReveal = Mathf.Lerp(menuIconReveal, 1f, speed);
+            if (menuIconReveal > 0.995f) menuIconReveal = 1f;
+
+            menuCenterIcon.style.opacity = menuIconReveal >= 1f ? 1f : 0.28f + 0.72f * menuIconReveal;
+            float size = menuIconReveal >= 1f ? 1f : 0.9f + 0.1f * menuIconReveal;
+            menuCenterIcon.style.scale = new Scale(new Vector2(size, size));
+        }
+
         private void Update()
         {
             if (boundRoot == null) TryBindAndRefresh();
 
+            float revealDuration = RevealDuration;
             campaignRadial?.Tick(Time.unscaledDeltaTime, SimulationSettings.ReduceMotion);
+            if (state == MenuState.Title && ringTransition == RingTransition.None)
+                menuRadial?.Tick(Time.unscaledDeltaTime, SimulationSettings.ReduceMotion, revealDuration);
+            TickRingTransition(Time.unscaledDeltaTime, SimulationSettings.ReduceMotion);
+            TickMenuIcon(Time.unscaledDeltaTime, SimulationSettings.ReduceMotion);
             HandleKeyboard();
 
             if (state == MenuState.PortalLaunch)
@@ -509,21 +680,21 @@ namespace Polymulator
                 return;
             }
 
+            if (ringTransition != RingTransition.None) return;
+
             if (state == MenuState.Title)
             {
-                if (kb.downArrowKey.wasPressedThisFrame || kb.sKey.wasPressedThisFrame)
+                if (kb.leftArrowKey.wasPressedThisFrame || kb.aKey.wasPressedThisFrame)
                 {
-                    FocusTitleButton(focusedTitleIndex + 1);
-                    SimulationAudio.PlayMenuHover();
+                    menuRadial?.MoveSelection(-1);
                 }
-                else if (kb.upArrowKey.wasPressedThisFrame || kb.wKey.wasPressedThisFrame)
+                else if (kb.rightArrowKey.wasPressedThisFrame || kb.dKey.wasPressedThisFrame)
                 {
-                    FocusTitleButton(focusedTitleIndex - 1);
-                    SimulationAudio.PlayMenuHover();
+                    menuRadial?.MoveSelection(1);
                 }
                 else if (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame)
                 {
-                    ActivateTitleButton(focusedTitleIndex);
+                    menuRadial?.ActivateSelected();
                 }
                 return;
             }
@@ -604,12 +775,23 @@ namespace Polymulator
 
         private void OpenChapterIndex()
         {
-            if (state != MenuState.Title || settingsOpen) return;
-            SimulationAudio.PlayMenuClick();
+            BeginMenuToLevelTransition();
+        }
+
+        private void OpenChapterIndexNow()
+        {
+            if (state != MenuState.Title) return;
             state = MenuState.LevelMenu;
 
-            if (cameraOrbit != null) cameraOrbit.SetRibbonOpen(true);
-            if (titleView != null) titleView.AddToClassList("title-view--hidden");
+            if (terminalView != null)
+            {
+                terminalView.RemoveFromClassList("terminal-view--idle");
+                terminalView.style.scale = new Scale(Vector2.one);
+                terminalView.style.opacity = 1f;
+            }
+            if (campaignRadial != null) campaignRadial.pickingMode = PickingMode.Position;
+            ApplyMenuWorldVisibility();
+            HideTitleView();
             if (ribbonView != null)
             {
                 CancelRibbonFade();
@@ -657,17 +839,52 @@ namespace Polymulator
             portalStartTime = Time.unscaledTime;
             portalSceneDispatched = false;
 
+            ApplyMenuWorldVisibility();
+            if (campaignRadial != null) campaignRadial.pickingMode = PickingMode.Ignore;
             SimulationAudio.PlayModeSwitch(true);
             SimulationVFX.PlaySpawnAperture(new Vector3(-0.7f, 0.3f, -0.5f), ChapterAccentColor(selectedChapter));
             SimulationVisualBridge.TriggerFloorRipple(new Vector3(-0.7f, 0f, -0.5f), ChapterAccentColor(selectedChapter), 8.5f, 1.3f, 0.65f);
 
-            if (titleView != null) titleView.AddToClassList("title-view--hidden");
+            HideTitleView();
             if (ribbonView != null)
             {
                 CancelRibbonFade();
                 ribbonView.RemoveFromClassList("ribbon-view--hidden");
                 ribbonView.AddToClassList("ribbon-view--fading");
             }
+        }
+
+        private void HideTitleView()
+        {
+            if (titleView == null) return;
+            titleView.AddToClassList("title-view--hidden");
+            titleView.pickingMode = PickingMode.Ignore;
+            if (menuRadial != null) menuRadial.pickingMode = PickingMode.Ignore;
+            titleExitSchedule?.Pause();
+            titleExitSchedule = titleView.schedule.Execute(() =>
+            {
+                titleView.style.display = DisplayStyle.None;
+                titleExitSchedule = null;
+            }).StartingIn(SimulationSettings.ReduceMotion ? 0 : (long)(RevealDuration * 1000f));
+        }
+
+        private void ShowTitleView()
+        {
+            if (state != MenuState.Title || titleView == null) return;
+            titleExitSchedule?.Pause();
+            titleExitSchedule = null;
+            titleView.style.display = DisplayStyle.Flex;
+            titleView.style.opacity = 1f;
+            titleView.RemoveFromClassList("title-view--hidden");
+            titleView.pickingMode = PickingMode.Position;
+            if (menuRadial != null)
+            {
+                menuRadial.pickingMode = PickingMode.Position;
+                menuRadial.style.scale = new Scale(Vector2.one);
+                menuRadial.style.opacity = 1f;
+                menuRadial.BeginEntryAnimation();
+            }
+            ResetMenuIconReveal();
         }
 
         private void CancelRibbonFade()
@@ -786,7 +1003,7 @@ namespace Polymulator
             if (settingsOverlay != null) settingsOverlay.AddToClassList("settings-overlay--hidden");
             SimulationAudio.PlayMenuHover();
             if (settingsReturnFocus != null) settingsReturnFocus.Focus();
-            else if (state == MenuState.Title) FocusTitleButton(focusedTitleIndex);
+            else if (state == MenuState.Title) menuRadial?.Focus();
         }
 
         private void ApplySettingsValuesToUI()
@@ -836,14 +1053,31 @@ namespace Polymulator
             {
                 ShowEmptyPreview();
             }
+            if (state == MenuState.Title && menuRadial != null && menuArcLabel != null &&
+                menuRadial.ActiveIndex >= 0 && menuRadial.ActiveIndex < MenuLabelKeys.Length)
+            {
+                menuArcLabel.text = L.T(MenuLabelKeys[menuRadial.ActiveIndex]);
+            }
             ApplySettingsValuesToUI();
         }
 
         private void ReturnToTitle()
         {
+            BeginLevelToMenuTransition();
+        }
+
+        private void FinishLevelToMenu()
+        {
             if (state != MenuState.LevelMenu) return;
             state = MenuState.Title;
-            if (cameraOrbit != null) cameraOrbit.SetRibbonOpen(false);
+            if (terminalView != null)
+            {
+                terminalView.AddToClassList("terminal-view--idle");
+                terminalView.style.scale = new Scale(new Vector2(0.42f, 0.42f));
+                terminalView.style.opacity = 0.35f;
+            }
+            if (campaignRadial != null) campaignRadial.pickingMode = PickingMode.Ignore;
+            ApplyMenuWorldVisibility();
             if (ribbonView != null)
             {
                 CancelRibbonFade();
@@ -854,9 +1088,10 @@ namespace Polymulator
                     ribbonView.AddToClassList("ribbon-view--hidden");
                 }).StartingIn(200);
             }
-            if (titleView != null) titleView.RemoveFromClassList("title-view--hidden");
-            SimulationAudio.PlayMenuHover();
-            FocusTitleButton(1);
+            ShowTitleView();
+            menuRadial?.SetActive(0);
+            OnMenuArcChanged(0);
+            menuRadial?.Focus();
         }
 
         private void BeginShutdown()

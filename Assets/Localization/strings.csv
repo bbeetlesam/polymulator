@@ -349,6 +349,10 @@ ui.menu.buttons.back,Back,Kembali
 ui.menu.buttons.chapters,Select Chamber,Pilih Ruangan
 ui.menu.buttons.quit,Quit,Keluar
 ui.menu.buttons.showcase,Showcase Chamber,Ruang Showcase
+ui.menu.radial.train,Continue Training,Lanjutkan Pelatihan
+ui.menu.radial.settings,Settings,Pengaturan
+ui.menu.radial.sandbox,Sandbox Mode,Mode Kotak Pasir
+ui.menu.radial.quit,Shutdown the Simulation,Matikan Simulasi
 ui.menu.chapter_footer,Chapter {0} - {1},Bab {0} - {1}
 ui.menu.chapter_pill,CHAPTER 0{0},CHAPTER 0{0}
 ui.menu.continue,Continue Chamber {0}.{1},Lanjutkan Ruangan {0}.{1}
