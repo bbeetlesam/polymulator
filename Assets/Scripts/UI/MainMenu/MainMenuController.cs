@@ -13,22 +13,17 @@ namespace Polymulator
     [RequireComponent(typeof(UIDocument))]
     public sealed partial class MainMenuController : MonoBehaviour
     {
-        private enum MenuState { Title, LevelMenu, PortalLaunch, Done }
+        private enum MenuState { Title, LevelMenu, Done }
 
         private const int ChapterCount = 5;
 
         [SerializeField] private string levelSceneFormat = "Level{0}.{1}";
-        [SerializeField] private float portalLaunchDuration = 0.44f;
 
         private UIDocument uiDocument;
         private VisualElement boundRoot;
         private VisualElement menuRoot;
         private ModalController modal;
         private VisualElement terminalView;
-        private MainMenuCameraOrbit cameraOrbit;
-        private GameObject dioramaEnvironment;
-        private GameObject showcaseRect;
-        private GameObject showcaseVfx;
 
         private enum RingTransition { None, ToLevel, ToMenu }
 
@@ -47,10 +42,6 @@ namespace Polymulator
         private bool shutdownExiting;
         private float shutdownExitElapsed;
 
-        private float portalStartTime;
-        private string portalSceneName;
-        private bool portalSceneDispatched;
-
         private void Awake()
         {
             Time.timeScale = 1f;
@@ -61,24 +52,11 @@ namespace Polymulator
             SimulationSettings.ApplyAudioVolume();
             SimulationAudio.EnsureInstance();
             uiDocument = GetComponent<UIDocument>();
-            cameraOrbit = Object.FindFirstObjectByType<MainMenuCameraOrbit>();
-            dioramaEnvironment = GameObject.Find("Diorama Environment");
-            showcaseRect = GameObject.Find("Showcase Rect");
-            showcaseVfx = GameObject.Find("Showcase VFX Services");
-            ApplyMenuWorldVisibility();
 
             RefreshCurrentProgress();
             selectedChapter = currentChapter;
             selectedLevel = currentLevel;
             LoadLevelCatalogTitles();
-        }
-
-        private void ApplyMenuWorldVisibility()
-        {
-            bool hideWorld = state == MenuState.Title || state == MenuState.LevelMenu;
-            if (dioramaEnvironment != null) dioramaEnvironment.SetActive(!hideWorld);
-            if (showcaseRect != null) showcaseRect.SetActive(!hideWorld);
-            if (showcaseVfx != null) showcaseVfx.SetActive(!hideWorld);
         }
 
         private void OnEnable()
@@ -391,9 +369,6 @@ namespace Polymulator
             TickShutdownExit(Time.unscaledDeltaTime, SimulationSettings.ReduceMotion);
             HandleKeyboard();
 
-            if (state == MenuState.PortalLaunch)
-                UpdateStaticPortalLaunch();
-
             if (resetConfirmUntil > 0f && Time.unscaledTime > resetConfirmUntil)
             {
                 resetConfirmUntil = 0f;
@@ -469,25 +444,12 @@ namespace Polymulator
 
         private void LaunchChamber(string sceneName)
         {
-            if (state == MenuState.PortalLaunch || state == MenuState.Done) return;
-            state = MenuState.PortalLaunch;
-            portalSceneName = sceneName;
-            portalStartTime = Time.unscaledTime;
-            portalSceneDispatched = false;
-
-            ApplyMenuWorldVisibility();
+            if (state == MenuState.Done) return;
+            state = MenuState.Done;
             if (campaignRadial != null) campaignRadial.pickingMode = PickingMode.Ignore;
             SimulationAudio.PlayModeSwitch(true);
-            SimulationVFX.PlaySpawnAperture(new Vector3(-0.7f, 0.3f, -0.5f), ChapterAccentColor(selectedChapter));
-            SimulationVisualBridge.TriggerFloorRipple(new Vector3(-0.7f, 0f, -0.5f), ChapterAccentColor(selectedChapter), 8.5f, 1.3f, 0.65f);
-
             HideTitleView();
-            if (ribbonView != null)
-            {
-                CancelRibbonFade();
-                ribbonView.RemoveFromClassList("ribbon-view--hidden");
-                ribbonView.AddToClassList("ribbon-view--fading");
-            }
+            SceneTransition.Begin(sceneName, 0.05f, 0.35f);
         }
 
         private void CancelRibbonFade()
@@ -495,58 +457,6 @@ namespace Polymulator
             if (ribbonFadeSchedule == null) return;
             ribbonFadeSchedule.Pause();
             ribbonFadeSchedule = null;
-        }
-
-        private void UpdateStaticPortalLaunch()
-        {
-            float duration = SimulationSettings.ReduceMotion ? 0.08f : Mathf.Max(0.24f, portalLaunchDuration);
-            float elapsed = Time.unscaledTime - portalStartTime;
-            float camProgress = Mathf.Clamp01(elapsed / duration);
-            float eased = 1f - Mathf.Pow(1f - camProgress, 3f);
-
-            if (cameraOrbit != null)
-                cameraOrbit.SetPortalDive(eased);
-
-            if (!portalSceneDispatched && elapsed >= duration)
-            {
-                portalSceneDispatched = true;
-                state = MenuState.Done;
-                Texture2D staticSnapshot = CaptureRearRectCameraSnapshot();
-                StaticPortalTransition.Begin(portalSceneName, staticSnapshot, 0.05f, 0.26f);
-            }
-        }
-
-        private static Texture2D CaptureRearRectCameraSnapshot()
-        {
-            Camera cam = Camera.main;
-            if (cam == null) cam = Object.FindFirstObjectByType<Camera>();
-            if (cam == null) return null;
-
-            int width = Mathf.Clamp(Screen.width, 640, 1920);
-            int height = Mathf.Clamp(Screen.height, 360, 1080);
-
-            RenderTexture rt = RenderTexture.GetTemporary(width, height, 24, RenderTextureFormat.Default);
-            RenderTexture prevTarget = cam.targetTexture;
-            RenderTexture prevActive = RenderTexture.active;
-
-            Texture2D capture = null;
-            try
-            {
-                cam.targetTexture = rt;
-                cam.Render();
-                RenderTexture.active = rt;
-
-                capture = new Texture2D(width, height, TextureFormat.RGB24, false);
-                capture.ReadPixels(new Rect(0, 0, width, height), 0, 0);
-                capture.Apply(false, false);
-            }
-            finally
-            {
-                cam.targetTexture = prevTarget;
-                RenderTexture.active = prevActive;
-                RenderTexture.ReleaseTemporary(rt);
-            }
-            return capture;
         }
 
         private static Color ChapterAccentColor(int chapter)
@@ -604,7 +514,6 @@ namespace Polymulator
                 terminalView.style.opacity = 0f;
             }
             if (campaignRadial != null) campaignRadial.pickingMode = PickingMode.Ignore;
-            ApplyMenuWorldVisibility();
             if (ribbonView != null)
             {
                 CancelRibbonFade();

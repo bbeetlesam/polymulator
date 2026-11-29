@@ -282,7 +282,6 @@ namespace Polymulator
                 terminalView.style.opacity = 1f;
             }
             if (campaignRadial != null) campaignRadial.pickingMode = PickingMode.Position;
-            ApplyMenuWorldVisibility();
             HideTitleView();
             if (ribbonView != null)
             {
@@ -310,7 +309,7 @@ namespace Polymulator
 
         private void LaunchShowcase()
         {
-            if (state == MenuState.PortalLaunch || state == MenuState.Done || settingsOpen) return;
+            if (state == MenuState.Done || settingsOpen) return;
             selectedChapter = 5;
             LaunchChamber(SimulationProgress.ShowcaseSceneName);
         }
