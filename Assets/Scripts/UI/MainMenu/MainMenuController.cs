@@ -324,6 +324,7 @@ namespace Polymulator
             ringTransition = RingTransition.ToLevel;
             ringTransitionElapsed = 0f;
             ringTransitionDuration = RevealDuration;
+            menuTitle?.AddToClassList("menu-title--offscreen");
             if (titleView != null) titleView.pickingMode = PickingMode.Ignore;
             if (menuRadial != null) menuRadial.pickingMode = PickingMode.Ignore;
         }

@@ -208,6 +208,7 @@ namespace Polymulator
             titleView.style.opacity = 1f;
             if (menuCenterIcon != null) menuCenterIcon.style.opacity = 1f;
             titleView.RemoveFromClassList("title-view--hidden");
+            menuTitle?.RemoveFromClassList("menu-title--offscreen");
             titleView.pickingMode = PickingMode.Position;
             if (menuRadial != null)
             {
@@ -226,6 +227,7 @@ namespace Polymulator
         {
             if (titleView == null) return;
             titleView.AddToClassList("title-view--hidden");
+            menuTitle?.AddToClassList("menu-title--offscreen");
             titleView.pickingMode = PickingMode.Ignore;
             if (menuRadial != null) menuRadial.pickingMode = PickingMode.Ignore;
             titleExitSchedule?.Pause();

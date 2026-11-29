@@ -30,13 +30,15 @@
 .menu-title {
     position: absolute;
     top: 40px;
-    left: 50%;
-    translate: -50% 0;
+    left: 40px;
+    margin: 0;
+    padding: 0;
+    translate: 0 0;
     -unity-font-definition: url("/Assets/UI/Fonts/Font_AktBold.asset");
     font-size: 66px;
     color: #CDD6F4;
     letter-spacing: 1.5px;
-    -unity-text-align: middle-center;
+    -unity-text-align: middle-left;
     transition-property: translate, opacity;
     transition-duration: 0.08s;
     transition-timing-function: ease-out-cubic;
@@ -117,7 +119,7 @@
     -unity-text-align: middle-center;
 }
 
-.title-view--hidden .menu-title {
+.menu-title--offscreen {
     translate: -140% 0;
     opacity: 0;
 }
@@ -616,6 +618,7 @@
     position: absolute;
     top: 40px;
     right: 40px;
+    margin: 0;
 }
 
 .credits-name {
