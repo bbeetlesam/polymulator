@@ -138,6 +138,7 @@
 .title-view-instance,
 .level-view-instance,
 .settings-view-instance,
+.credits-content-instance,
 .modal-instance {
     position: absolute;
     left: 0;
@@ -612,6 +613,26 @@
     border-color: #F9E2AF;
     border-width: 3px;
     color: #F38BA8;
+}
+
+.menu-credits-btn {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+}
+
+.credits-name {
+    -unity-font-definition: url("/Assets/UI/Fonts/Font_AktBold.asset");
+    font-size: 20px;
+    color: #CDD6F4;
+    margin-bottom: 8px;
+}
+
+.credits-actions {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 24px;
+    justify-content: space-between;
 }
 
 /* Reduced motion override toggled by SimulationSettings.ReduceMotion */

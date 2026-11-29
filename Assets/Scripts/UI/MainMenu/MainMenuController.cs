@@ -167,6 +167,8 @@ namespace Polymulator
             btnTitleShowcase = root.Q<Button>("btn-title-showcase");
             btnTitleSettings = root.Q<Button>("btn-title-settings");
             btnShutdown = root.Q<Button>("btn-shutdown");
+            btnCredits = root.Q<Button>("btn-credits");
+            BindTopActionButton(btnCredits);
             titleNavButtons = new[] { btnEnter, btnChapters, btnTitleShowcase, btnTitleSettings, btnShutdown };
 
             ribbonView = root.Q<VisualElement>("ribbon-view");
@@ -191,7 +193,12 @@ namespace Polymulator
             if (btnPreviewLaunch != null) btnPreviewLaunch.focusable = false;
 
             settingsContent = root.Q<VisualElement>("settings-content");
+            creditsContent = root.Q<VisualElement>("credits-content");
+            btnCreditsClose = root.Q<Button>("btn-credits-close");
+            btnCreditsGithub = root.Q<Button>("btn-credits-github");
+            btnCreditsItch = root.Q<Button>("btn-credits-itch");
             if (settingsContent != null) settingsContent.style.display = DisplayStyle.None;
+            if (creditsContent != null) creditsContent.style.display = DisplayStyle.None;
             sliderVolume = root.Q<Slider>("slider-volume");
             valVolume = root.Q<Label>("val-volume");
             sliderSensitivity = root.Q<Slider>("slider-sensitivity");
@@ -219,6 +226,11 @@ namespace Polymulator
             if (btnTitleShowcase != null) btnTitleShowcase.clicked += LaunchShowcase;
             if (btnTitleSettings != null) btnTitleSettings.clicked += () => OpenSettings(btnTitleSettings);
             if (btnShutdown != null) btnShutdown.clicked += BeginShutdown;
+            if (btnCredits != null) btnCredits.clicked += () => OpenCredits(btnCredits);
+            if (btnCreditsClose != null) btnCreditsClose.clicked += CloseCredits;
+            if (btnCreditsGithub != null) btnCreditsGithub.clicked += OpenGithubLink;
+            if (btnCreditsItch != null) btnCreditsItch.clicked += OpenItchLink;
+
             if (menuRadial != null)
             {
                 menuRadial.PreviewChanged += OnMenuArcChanged;
@@ -393,6 +405,12 @@ namespace Polymulator
             if (settingsOpen)
             {
                 if (kb.escapeKey.wasPressedThisFrame) CloseSettings();
+                return;
+            }
+
+            if (creditsOpen)
+            {
+                if (kb.escapeKey.wasPressedThisFrame) CloseCredits();
                 return;
             }
 

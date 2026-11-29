@@ -352,6 +352,8 @@ ui.menu.buttons.showcase,Showcase Chamber,Ruang Showcase
 ui.menu.shutdown.prompt,Shutting down?,Mematikan simulator?
 ui.menu.shutdown.cancel,Esc,Esc
 ui.menu.shutdown.confirm,Enter,Enter
+ui.menu.credits.title,Credits,Kredit
+ui.menu.credits.intro,This game is created by:,Game ini dibuat oleh:
 ui.menu.radial.train,Continue Training,Lanjutkan Pelatihan
 ui.menu.radial.settings,Settings,Pengaturan
 ui.menu.radial.sandbox,Sandbox Mode,Mode Kotak Pasir

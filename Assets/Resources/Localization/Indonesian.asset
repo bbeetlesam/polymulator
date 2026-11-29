@@ -366,6 +366,8 @@ MonoBehaviour:
   - ui.menu.shutdown.prompt
   - ui.menu.shutdown.cancel
   - ui.menu.shutdown.confirm
+  - ui.menu.credits.title
+  - ui.menu.credits.intro
   - ui.menu.radial.train
   - ui.menu.radial.settings
   - ui.menu.radial.sandbox
@@ -771,6 +773,8 @@ MonoBehaviour:
   - Mematikan simulator?
   - Esc
   - Enter
+  - Kredit
+  - 'Game ini dibuat oleh:'
   - Lanjutkan Pelatihan
   - Pengaturan
   - Mode Kotak Pasir

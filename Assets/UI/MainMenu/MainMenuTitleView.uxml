@@ -25,6 +25,10 @@
             </ui:VisualElement>
         </ui:VisualElement>
 
+        <ui:Button name="btn-credits" class="menu-credits-btn top-action-btn top-action-btn--icon">
+            <poly:UiVectorIcon icon-kind="Info" class="top-action-icon" picking-mode="Ignore" />
+        </ui:Button>
+
         <ui:VisualElement name="title-buttons" class="title-buttons title-buttons--hidden">
             <ui:Button name="btn-enter" text="" class="primary-cta-btn">
                 <poly:UiVectorIcon icon-kind="Play" class="cta-icon" picking-mode="Ignore" />
