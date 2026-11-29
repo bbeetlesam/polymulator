@@ -24,6 +24,7 @@ namespace Polymulator
         private float radius = 250f;
         private float thickness = 100f;
         private float outlineThickness = 8f;
+        private float labelPadding = 30f;
         private float arcGrowDepth = 40f;
         private readonly float[] arcGrowth = new float[4];
         private int activeIndex;
@@ -76,6 +77,13 @@ namespace Polymulator
             }
         }
 
+        [UxmlAttribute("label-padding")]
+        public float LabelPadding
+        {
+            get => labelPadding;
+            set => labelPadding = Mathf.Max(0f, value);
+        }
+
         [UxmlAttribute("arc-grow-depth")]
         public float ArcGrowDepth
         {
@@ -86,6 +94,20 @@ namespace Polymulator
         public int ActiveIndex => activeIndex;
         public bool InShutdownFlow => shutdownPhase != ShutdownPhase.None;
         public bool IsShutdownExiting => shutdownPhase == ShutdownPhase.Exiting;
+
+        public Vector2 GetLabelPosition(int index)
+        {
+            int i = Mathf.Clamp(index, 0, arcGrowth.Length - 1);
+            RadialGeometry geo = GetGeometry();
+            float angle = i * 90f + 45f;
+            float radius = geo.Outer + arcGrowDepth * arcGrowth[i] * geo.Scale + labelPadding * geo.Scale;
+            return PolarPoint(geo.Center, radius, angle);
+        }
+
+        public float GetArcGrowth(int index)
+        {
+            return arcGrowth[Mathf.Clamp(index, 0, arcGrowth.Length - 1)];
+        }
 
         public event Action<int> PreviewChanged;
         public event Action<int> Activated;

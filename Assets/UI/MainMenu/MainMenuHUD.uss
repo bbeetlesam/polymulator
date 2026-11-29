@@ -63,16 +63,18 @@
 
 .menu-arc-label {
     position: absolute;
-    bottom: 40px;
-    left: 50%;
-    translate: -50% 0;
+    left: 0;
+    top: 0;
+    translate: 0 -50%;
     -unity-font-definition: url("/Assets/UI/Fonts/Font_AktMedium.asset");
-    font-size: 20px;
+    font-size: 24px;
     color: #CDD6F4;
-    -unity-text-align: middle-center;
-    transition-property: translate, opacity;
-    transition-duration: 0.08s;
-    transition-timing-function: ease-out-cubic;
+    -unity-text-align: middle-left;
+}
+
+.menu-arc-label--anchor-right {
+    translate: -100% -50%;
+    -unity-text-align: middle-right;
 }
 
 .shutdown-prompt {
@@ -117,11 +119,6 @@
 
 .title-view--hidden .menu-title {
     translate: -140% 0;
-    opacity: 0;
-}
-
-.title-view--hidden .menu-arc-label {
-    translate: -50% 180%;
     opacity: 0;
 }
 

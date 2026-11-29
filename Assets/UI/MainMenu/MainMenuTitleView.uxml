@@ -13,9 +13,13 @@
             thickness="100"
             outline-thickness="8"
             arc-grow-depth="40"
+            label-padding="30"
         />
         <poly:UiVectorIcon name="menu-center-icon" icon-kind="Play" class="menu-center-icon" picking-mode="Ignore" />
-        <ui:Label name="menu-arc-label" text="" class="menu-arc-label" picking-mode="Ignore" />
+        <ui:Label name="menu-arc-label-0" text="" class="menu-arc-label menu-arc-label--anchor-left" picking-mode="Ignore" />
+        <ui:Label name="menu-arc-label-1" text="" class="menu-arc-label menu-arc-label--anchor-left" picking-mode="Ignore" />
+        <ui:Label name="menu-arc-label-2" text="" class="menu-arc-label menu-arc-label--anchor-right" picking-mode="Ignore" />
+        <ui:Label name="menu-arc-label-3" text="" class="menu-arc-label menu-arc-label--anchor-right" picking-mode="Ignore" />
 
         <ui:VisualElement name="shutdown-prompt" class="shutdown-prompt shutdown-prompt--hidden" picking-mode="Ignore">
             <ui:Label name="shutdown-prompt-label" text="" class="shutdown-prompt-label" picking-mode="Ignore" />

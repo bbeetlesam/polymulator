@@ -154,7 +154,9 @@ namespace Polymulator
             titleView = root.Q<VisualElement>("title-view");
             menuRadial = root.Q<MainMenuRadialSelector>("menu-radial");
             menuCenterIcon = root.Q<UiVectorIcon>("menu-center-icon");
-            menuArcLabel = root.Q<Label>("menu-arc-label");
+            for (int i = 0; i < menuArcLabels.Length; i++)
+                menuArcLabels[i] = root.Q<Label>("menu-arc-label-" + i);
+            RefreshArcLabelText();
             menuTitle = root.Q<VisualElement>("menu-title");
             shutdownPrompt = root.Q<VisualElement>("shutdown-prompt");
             shutdownPromptLabel = root.Q<Label>("shutdown-prompt-label");
@@ -383,6 +385,7 @@ namespace Polymulator
                 menuRadial?.Tick(Time.unscaledDeltaTime, SimulationSettings.ReduceMotion, revealDuration);
             TickRingTransition(Time.unscaledDeltaTime, SimulationSettings.ReduceMotion);
             TickMenuIcon(Time.unscaledDeltaTime, SimulationSettings.ReduceMotion);
+            TickMenuArcLabels();
             TickShutdownIcon(Time.unscaledDeltaTime, SimulationSettings.ReduceMotion);
             TickShutdownExit(Time.unscaledDeltaTime, SimulationSettings.ReduceMotion);
             HandleKeyboard();
@@ -580,11 +583,7 @@ namespace Polymulator
             {
                 ShowEmptyPreview();
             }
-            if (state == MenuState.Title && menuRadial != null && menuArcLabel != null &&
-                menuRadial.ActiveIndex >= 0 && menuRadial.ActiveIndex < MenuLabelKeys.Length)
-            {
-                menuArcLabel.text = L.T(MenuLabelKeys[menuRadial.ActiveIndex]);
-            }
+            RefreshArcLabelText();
             ApplySettingsValuesToUI();
         }
 
@@ -662,7 +661,10 @@ namespace Polymulator
             if (menuCenterIcon != null) menuCenterIcon.style.opacity = 1f - t;
             if (menuTitle != null) menuTitle.style.opacity = 1f - t;
             if (shutdownPrompt != null) shutdownPrompt.style.opacity = 1f - t;
-            if (menuArcLabel != null) menuArcLabel.style.opacity = 1f - t;
+            for (int i = 0; i < menuArcLabels.Length; i++)
+            {
+                if (menuArcLabels[i] != null) menuArcLabels[i].style.opacity = 1f - t;
+            }
 
             if (t >= 1f)
             {

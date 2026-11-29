@@ -5,13 +5,13 @@ namespace Polymulator
 {
     public sealed partial class MainMenuController
     {
-        // Title view behaviour: radial action menu, centre icon and arc label.
+        // Title view behaviour: radial action menu, centre icon and per-arc labels.
         private VisualElement titleView;
         private MainMenuRadialSelector menuRadial;
         private UiVectorIcon menuCenterIcon;
         private UiIconKind? currentMenuIcon;
         private float menuIconReveal = 1f;
-        private Label menuArcLabel;
+        private readonly Label[] menuArcLabels = new Label[4];
         private VisualElement menuTitle;
         private float shutdownIconScale = 1f;
         private float shutdownIconTarget = 1f;
@@ -54,7 +54,6 @@ namespace Polymulator
                 menuCenterIcon.ClearTint();
                 ResetMenuIconReveal();
             }
-            if (menuArcLabel != null) menuArcLabel.text = L.T(MenuLabelKeys[index]);
             SimulationAudio.PlayMenuHover();
         }
 
@@ -138,6 +137,33 @@ namespace Polymulator
             ApplyIconScale();
         }
 
+        private void RefreshArcLabelText()
+        {
+            for (int i = 0; i < menuArcLabels.Length && i < MenuLabelKeys.Length; i++)
+            {
+                if (menuArcLabels[i] != null) menuArcLabels[i].text = L.T(MenuLabelKeys[i]);
+            }
+        }
+
+        private void TickMenuArcLabels()
+        {
+            if (state != MenuState.Title || menuRadial == null) return;
+
+            for (int i = 0; i < menuArcLabels.Length; i++)
+            {
+                Label label = menuArcLabels[i];
+                if (label == null) continue;
+
+                Vector2 position = menuRadial.GetLabelPosition(i);
+                if (float.IsNaN(position.x) || float.IsNaN(position.y) ||
+                    float.IsInfinity(position.x) || float.IsInfinity(position.y)) continue;
+
+                label.style.left = new Length(position.x, LengthUnit.Pixel);
+                label.style.top = new Length(position.y, LengthUnit.Pixel);
+                label.style.opacity = menuRadial.GetArcGrowth(i);
+            }
+        }
+
 
 
         private void ShowShutdownPrompt()
@@ -151,7 +177,10 @@ namespace Polymulator
                 shutdownPrompt.RemoveFromClassList("shutdown-prompt--hidden");
             }
             if (menuTitle != null) menuTitle.style.opacity = 1f;
-            if (menuArcLabel != null) menuArcLabel.style.display = DisplayStyle.None;
+            for (int i = 0; i < menuArcLabels.Length; i++)
+            {
+                if (menuArcLabels[i] != null) menuArcLabels[i].style.display = DisplayStyle.None;
+            }
         }
 
         private void HideShutdownPrompt()
@@ -162,10 +191,11 @@ namespace Polymulator
                 shutdownPrompt.AddToClassList("shutdown-prompt--hidden");
             }
             if (menuTitle != null) menuTitle.style.opacity = 1f;
-            if (menuArcLabel != null)
+            for (int i = 0; i < menuArcLabels.Length; i++)
             {
-                menuArcLabel.style.opacity = 1f;
-                menuArcLabel.style.display = DisplayStyle.Flex;
+                if (menuArcLabels[i] == null) continue;
+                menuArcLabels[i].style.opacity = 1f;
+                menuArcLabels[i].style.display = DisplayStyle.Flex;
             }
         }
 
