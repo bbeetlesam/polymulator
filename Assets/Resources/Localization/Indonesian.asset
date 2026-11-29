@@ -363,6 +363,9 @@ MonoBehaviour:
   - ui.menu.buttons.chapters
   - ui.menu.buttons.quit
   - ui.menu.buttons.showcase
+  - ui.menu.shutdown.prompt
+  - ui.menu.shutdown.cancel
+  - ui.menu.shutdown.confirm
   - ui.menu.radial.train
   - ui.menu.radial.settings
   - ui.menu.radial.sandbox
@@ -765,6 +768,9 @@ MonoBehaviour:
   - Pilih Ruangan
   - Keluar
   - Ruang Showcase
+  - Mematikan simulator?
+  - Esc
+  - Enter
   - Lanjutkan Pelatihan
   - Pengaturan
   - Mode Kotak Pasir

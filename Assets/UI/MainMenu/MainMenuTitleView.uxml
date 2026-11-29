@@ -4,7 +4,7 @@
     editor-extension-mode="False"
 >
     <ui:VisualElement name="title-view" class="title-view">
-        <ui:Label text="POLYMULATOR" class="menu-title" picking-mode="Ignore" />
+        <ui:Label name="menu-title" text="POLYMULATOR" class="menu-title" picking-mode="Ignore" />
 
         <poly:MainMenuRadialSelector
             name="menu-radial"
@@ -16,6 +16,14 @@
         />
         <poly:UiVectorIcon name="menu-center-icon" icon-kind="Play" class="menu-center-icon" picking-mode="Ignore" />
         <ui:Label name="menu-arc-label" text="" class="menu-arc-label" picking-mode="Ignore" />
+
+        <ui:VisualElement name="shutdown-prompt" class="shutdown-prompt shutdown-prompt--hidden" picking-mode="Ignore">
+            <ui:Label name="shutdown-prompt-label" text="" class="shutdown-prompt-label" picking-mode="Ignore" />
+            <ui:VisualElement class="shutdown-keys" picking-mode="Ignore">
+                <ui:Label name="shutdown-cancel-key" text="" class="shutdown-key" picking-mode="Ignore" />
+                <ui:Label name="shutdown-confirm-key" text="" class="shutdown-key" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
 
         <ui:VisualElement name="title-buttons" class="title-buttons title-buttons--hidden">
             <ui:Button name="btn-enter" text="" class="primary-cta-btn">

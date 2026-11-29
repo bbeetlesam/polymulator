@@ -277,6 +277,7 @@ namespace Polymulator
             if (terminalView != null)
             {
                 terminalView.RemoveFromClassList("terminal-view--idle");
+                terminalView.style.display = DisplayStyle.Flex;
                 terminalView.style.scale = new Scale(Vector2.one);
                 terminalView.style.opacity = 1f;
             }

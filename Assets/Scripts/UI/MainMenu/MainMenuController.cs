@@ -42,6 +42,9 @@ namespace Polymulator
         private int selectedChapter = 1;
         private int selectedLevel = 1;
         private bool settingsOpen;
+        private bool shutdownConfirming;
+        private bool shutdownExiting;
+        private float shutdownExitElapsed;
 
         private float portalStartTime;
         private string portalSceneName;
@@ -142,6 +145,11 @@ namespace Polymulator
             menuRadial = root.Q<MainMenuRadialSelector>("menu-radial");
             menuCenterIcon = root.Q<UiVectorIcon>("menu-center-icon");
             menuArcLabel = root.Q<Label>("menu-arc-label");
+            menuTitle = root.Q<VisualElement>("menu-title");
+            shutdownPrompt = root.Q<VisualElement>("shutdown-prompt");
+            shutdownPromptLabel = root.Q<Label>("shutdown-prompt-label");
+            shutdownCancelKey = root.Q<Label>("shutdown-cancel-key");
+            shutdownConfirmKey = root.Q<Label>("shutdown-confirm-key");
             titleProgressLabel = root.Q<Label>("title-progress-label");
             btnEnter = root.Q<Button>("btn-enter");
             btnEnterLabel = root.Q<Label>("btn-enter-label");
@@ -353,6 +361,8 @@ namespace Polymulator
                 menuRadial?.Tick(Time.unscaledDeltaTime, SimulationSettings.ReduceMotion, revealDuration);
             TickRingTransition(Time.unscaledDeltaTime, SimulationSettings.ReduceMotion);
             TickMenuIcon(Time.unscaledDeltaTime, SimulationSettings.ReduceMotion);
+            TickShutdownIcon(Time.unscaledDeltaTime, SimulationSettings.ReduceMotion);
+            TickShutdownExit(Time.unscaledDeltaTime, SimulationSettings.ReduceMotion);
             HandleKeyboard();
 
             if (state == MenuState.PortalLaunch)
@@ -376,7 +386,14 @@ namespace Polymulator
                 return;
             }
 
-            if (ringTransition != RingTransition.None) return;
+            if (shutdownConfirming)
+            {
+                if (kb.escapeKey.wasPressedThisFrame) CancelShutdown();
+                else if (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame) ConfirmShutdown();
+                return;
+            }
+
+            if (shutdownExiting || ringTransition != RingTransition.None) return;
 
             if (state == MenuState.Title)
             {
@@ -555,8 +572,8 @@ namespace Polymulator
             if (terminalView != null)
             {
                 terminalView.AddToClassList("terminal-view--idle");
-                terminalView.style.scale = new Scale(new Vector2(0.42f, 0.42f));
-                terminalView.style.opacity = 0.35f;
+                terminalView.style.display = DisplayStyle.None;
+                terminalView.style.opacity = 0f;
             }
             if (campaignRadial != null) campaignRadial.pickingMode = PickingMode.Ignore;
             ApplyMenuWorldVisibility();
@@ -578,10 +595,53 @@ namespace Polymulator
 
         private void BeginShutdown()
         {
-            if (state != MenuState.Title || settingsOpen) return;
-            state = MenuState.Done;
+            if (state != MenuState.Title || settingsOpen || shutdownConfirming || shutdownExiting) return;
             SimulationAudio.PlayMenuClick();
-            SceneTransition.Quit(0.18f, 0.35f);
+            menuRadial?.SetActive(3);
+            shutdownConfirming = true;
+            menuRadial?.BeginShutdownConfirm();
+            BeginShutdownIcon();
+            ShowShutdownPrompt();
+        }
+
+        private void CancelShutdown()
+        {
+            if (!shutdownConfirming) return;
+            shutdownConfirming = false;
+            menuRadial?.CancelShutdownConfirm();
+            CancelShutdownIcon();
+            HideShutdownPrompt();
+            SimulationAudio.PlayMenuHover();
+        }
+
+        private void ConfirmShutdown()
+        {
+            if (!shutdownConfirming) return;
+            shutdownConfirming = false;
+            shutdownExiting = true;
+            shutdownExitElapsed = 0f;
+            menuRadial?.BeginShutdownExit();
+            SimulationAudio.PlayMenuClick();
+        }
+
+        private void TickShutdownExit(float deltaTime, bool reduceMotion)
+        {
+            if (!shutdownExiting) return;
+            float duration = Mathf.Max(0.01f, 4f * RevealDuration);
+            shutdownExitElapsed += deltaTime;
+            float t = reduceMotion ? 1f : Mathf.Clamp01(shutdownExitElapsed / duration);
+
+            if (menuCenterIcon != null) menuCenterIcon.style.opacity = 1f - t;
+            if (menuTitle != null) menuTitle.style.opacity = 1f - t;
+            if (shutdownPrompt != null) shutdownPrompt.style.opacity = 1f - t;
+            if (menuArcLabel != null) menuArcLabel.style.opacity = 1f - t;
+
+            if (t >= 1f)
+            {
+                shutdownExiting = false;
+                state = MenuState.Done;
+                SceneTransition.Quit(0.18f, 0.35f);
+            }
         }
 
         private string LevelSceneName(int chapter, int level) => string.Format(levelSceneFormat, chapter, level);

@@ -28,6 +28,15 @@ namespace Polymulator
         private readonly float[] arcGrowth = new float[4];
         private int activeIndex;
 
+        private enum ShutdownPhase { None, Confirming, Cancelling, Exiting }
+        private ShutdownPhase shutdownPhase;
+        private float shutdownElapsed;
+        private readonly float[] shutdownFill = new float[4];
+        private readonly float[] shutdownFillStart = new float[4];
+        private readonly float[] shutdownErase = new float[4];
+        private static readonly int[] ConfirmOrder = { 2, 1, 0 };
+        private static readonly int[] ExitOrder = { 0, 1, 2, 3 };
+
         [UxmlAttribute("radius")]
         public float Radius
         {
@@ -75,6 +84,8 @@ namespace Polymulator
         }
 
         public int ActiveIndex => activeIndex;
+        public bool InShutdownFlow => shutdownPhase != ShutdownPhase.None;
+        public bool IsShutdownExiting => shutdownPhase == ShutdownPhase.Exiting;
 
         public event Action<int> PreviewChanged;
         public event Action<int> Activated;
@@ -90,6 +101,7 @@ namespace Polymulator
 
         public void SetActive(int index)
         {
+            if (InShutdownFlow) return;
             int next = ((index % 4) + 4) % 4;
             if (next == activeIndex) return;
             activeIndex = next;
@@ -99,6 +111,7 @@ namespace Polymulator
 
         public void MoveSelection(int delta)
         {
+            if (InShutdownFlow) return;
             activeIndex = ((activeIndex + delta) % 4 + 4) % 4;
             MarkDirtyRepaint();
             NotifyPreview();
@@ -110,8 +123,93 @@ namespace Polymulator
             MarkDirtyRepaint();
         }
 
+        public void BeginShutdownConfirm()
+        {
+            shutdownPhase = ShutdownPhase.Confirming;
+            shutdownElapsed = 0f;
+            activeIndex = 3;
+            for (int i = 0; i < shutdownFill.Length; i++) shutdownFill[i] = 0f;
+            for (int i = 0; i < shutdownErase.Length; i++) shutdownErase[i] = 0f;
+            MarkDirtyRepaint();
+        }
+
+        public void CancelShutdownConfirm()
+        {
+            if (shutdownPhase != ShutdownPhase.Confirming) return;
+            shutdownPhase = ShutdownPhase.Cancelling;
+            shutdownElapsed = 0f;
+            for (int i = 0; i < shutdownFillStart.Length; i++) shutdownFillStart[i] = shutdownFill[i];
+            MarkDirtyRepaint();
+        }
+
+        public void BeginShutdownExit()
+        {
+            if (shutdownPhase != ShutdownPhase.Confirming) return;
+            shutdownPhase = ShutdownPhase.Exiting;
+            shutdownElapsed = 0f;
+            MarkDirtyRepaint();
+        }
+
+        private static float SmoothStep(float t)
+        {
+            return t * t * (3f - 2f * t);
+        }
+
+        private static Color WithAlpha(Color color, float alpha)
+        {
+            Color result = color;
+            result.a = alpha;
+            return result;
+        }
+
+        private void TickShutdown(float deltaTime, bool reduceMotion, float duration)
+        {
+            duration = Mathf.Max(0.01f, duration);
+            shutdownElapsed += deltaTime;
+
+            if (shutdownPhase == ShutdownPhase.Confirming)
+            {
+                for (int k = 0; k < ConfirmOrder.Length; k++)
+                {
+                    float t = reduceMotion
+                        ? 1f
+                        : Mathf.Clamp01((shutdownElapsed - k * duration) / duration);
+                    shutdownFill[ConfirmOrder[k]] = SmoothStep(t);
+                }
+            }
+            else if (shutdownPhase == ShutdownPhase.Cancelling)
+            {
+                float t = reduceMotion ? 1f : Mathf.Clamp01(shutdownElapsed / (3f * duration));
+                float fade = 1f - SmoothStep(t);
+                for (int i = 0; i < shutdownFill.Length; i++)
+                    shutdownFill[i] = shutdownFillStart[i] * fade;
+                if (t >= 1f)
+                {
+                    for (int i = 0; i < shutdownFill.Length; i++) shutdownFill[i] = 0f;
+                    shutdownPhase = ShutdownPhase.None;
+                }
+            }
+            else if (shutdownPhase == ShutdownPhase.Exiting)
+            {
+                for (int k = 0; k < ExitOrder.Length; k++)
+                {
+                    float t = reduceMotion
+                        ? 1f
+                        : Mathf.Clamp01((shutdownElapsed - k * duration) / duration);
+                    shutdownErase[ExitOrder[k]] = SmoothStep(t);
+                }
+            }
+            MarkDirtyRepaint();
+        }
+
         public void Tick(float deltaTime, bool reduceMotion, float duration)
         {
+            if (shutdownPhase != ShutdownPhase.None)
+            {
+                TickShutdown(deltaTime, reduceMotion, duration);
+                return;
+            }
+
             float speed = reduceMotion ? 1f : 1f - Mathf.Exp(-deltaTime / Mathf.Max(0.01f, duration));
             bool changed = false;
             for (int i = 0; i < arcGrowth.Length; i++)
@@ -127,6 +225,7 @@ namespace Polymulator
 
         public void ActivateSelected()
         {
+            if (InShutdownFlow) return;
             Activated?.Invoke(activeIndex);
         }
 
@@ -197,25 +296,38 @@ namespace Polymulator
             painter.lineJoin = LineJoin.Round;
             for (int i = 0; i < 4; i++)
             {
+                float visible = 1f - shutdownErase[i];
+                if (visible <= 0.001f) continue;
+
                 float start = i * 90f + geo.GapHalf;
                 float end = (i + 1) * 90f - geo.GapHalf;
                 float outer = geo.Outer + arcGrowDepth * arcGrowth[i] * geo.Scale;
                 AddWedge(painter, geo, start, end, outer);
-                painter.fillColor = i == activeIndex ? ActiveColor(i) : BaseColor(i);
+                painter.fillColor = WithAlpha(i == activeIndex ? ActiveColor(i) : BaseColor(i), visible);
                 painter.Fill();
-                painter.strokeColor = PaletteSettings.Base;
+                if (shutdownFill[i] > 0f)
+                {
+                    AddWedge(painter, geo, start, end, outer);
+                    painter.fillColor = WithAlpha(PaletteSettings.Red, shutdownFill[i] * visible);
+                    painter.Fill();
+                }
+                painter.strokeColor = WithAlpha(PaletteSettings.Base, visible);
                 painter.lineWidth = geo.Outline;
                 painter.Stroke();
             }
 
-            painter.BeginPath();
-            painter.Arc(geo.Center, geo.Inner, Angle.Degrees(0f), Angle.Degrees(360f), ArcDirection.Clockwise);
-            painter.ClosePath();
-            painter.fillColor = PaletteSettings.Crust;
-            painter.Fill();
-            painter.strokeColor = PaletteSettings.Base;
-            painter.lineWidth = geo.Outline;
-            painter.Stroke();
+            float centerVisible = 1f - shutdownErase[3];
+            if (centerVisible > 0.001f)
+            {
+                painter.BeginPath();
+                painter.Arc(geo.Center, geo.Inner, Angle.Degrees(0f), Angle.Degrees(360f), ArcDirection.Clockwise);
+                painter.ClosePath();
+                painter.fillColor = WithAlpha(PaletteSettings.Crust, centerVisible);
+                painter.Fill();
+                painter.strokeColor = WithAlpha(PaletteSettings.Base, centerVisible);
+                painter.lineWidth = geo.Outline;
+                painter.Stroke();
+            }
         }
 
         private int HitTest(Vector2 localPoint)
@@ -239,6 +351,7 @@ namespace Polymulator
 
         private void OnPointerMove(PointerMoveEvent evt)
         {
+            if (InShutdownFlow) return;
             int index = HitTest(evt.localPosition);
             if (index < 0) return;
             if (!hasFocusPseudoState) Focus();
@@ -247,6 +360,7 @@ namespace Polymulator
 
         private void OnPointerDown(PointerDownEvent evt)
         {
+            if (InShutdownFlow) return;
             int index = HitTest(evt.localPosition);
             if (index < 0) return;
             evt.StopPropagation();

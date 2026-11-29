@@ -363,6 +363,9 @@ MonoBehaviour:
   - ui.menu.buttons.chapters
   - ui.menu.buttons.quit
   - ui.menu.buttons.showcase
+  - ui.menu.shutdown.prompt
+  - ui.menu.shutdown.cancel
+  - ui.menu.shutdown.confirm
   - ui.menu.radial.train
   - ui.menu.radial.settings
   - ui.menu.radial.sandbox
@@ -765,6 +768,9 @@ MonoBehaviour:
   - Select Chamber
   - Quit
   - Showcase Chamber
+  - Shutting down?
+  - Esc
+  - Enter
   - Continue Training
   - Settings
   - Sandbox Mode

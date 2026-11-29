@@ -12,6 +12,13 @@ namespace Polymulator
         private UiIconKind? currentMenuIcon;
         private float menuIconReveal = 1f;
         private Label menuArcLabel;
+        private VisualElement menuTitle;
+        private float shutdownIconScale = 1f;
+        private float shutdownIconTarget = 1f;
+        private VisualElement shutdownPrompt;
+        private Label shutdownPromptLabel;
+        private Label shutdownCancelKey;
+        private Label shutdownConfirmKey;
         private IVisualElementScheduledItem titleExitSchedule;
         private Label titleProgressLabel;
         private Label btnEnterLabel;
@@ -26,9 +33,12 @@ namespace Polymulator
         private void ResetMenuIconReveal()
         {
             menuIconReveal = 0f;
+            shutdownIconScale = 1f;
+            shutdownIconTarget = 1f;
             if (menuCenterIcon == null) return;
+            menuCenterIcon.ClearTint();
             menuCenterIcon.style.opacity = 0f;
-            menuCenterIcon.style.scale = new Scale(new Vector2(0.9f, 0.9f));
+            ApplyIconScale();
         }
 
 
@@ -85,6 +95,37 @@ namespace Polymulator
 
 
 
+        private void ApplyIconScale()
+        {
+            if (menuCenterIcon == null) return;
+            float revealScale = menuIconReveal >= 1f ? 1f : 0.9f + 0.1f * menuIconReveal;
+            float size = revealScale * shutdownIconScale;
+            menuCenterIcon.style.scale = new Scale(new Vector2(size, size));
+        }
+
+        private void BeginShutdownIcon()
+        {
+            shutdownIconTarget = 1.35f;
+            if (menuCenterIcon != null) menuCenterIcon.SetTint(PaletteSettings.Red);
+        }
+
+        private void CancelShutdownIcon()
+        {
+            shutdownIconTarget = 1f;
+            if (menuCenterIcon != null) menuCenterIcon.ClearTint();
+        }
+
+        private void TickShutdownIcon(float deltaTime, bool reduceMotion)
+        {
+            if (state != MenuState.Title || menuCenterIcon == null ||
+                Mathf.Approximately(shutdownIconScale, shutdownIconTarget)) return;
+
+            float speed = reduceMotion ? 1f : 1f - Mathf.Exp(-deltaTime / Mathf.Max(0.01f, RevealDuration));
+            shutdownIconScale = Mathf.Lerp(shutdownIconScale, shutdownIconTarget, speed);
+            if (Mathf.Approximately(shutdownIconScale, shutdownIconTarget)) shutdownIconScale = shutdownIconTarget;
+            ApplyIconScale();
+        }
+
         private void TickMenuIcon(float deltaTime, bool reduceMotion)
         {
             if (state != MenuState.Title || menuCenterIcon == null || menuIconReveal >= 1f) return;
@@ -94,11 +135,39 @@ namespace Polymulator
             if (menuIconReveal > 0.995f) menuIconReveal = 1f;
 
             menuCenterIcon.style.opacity = menuIconReveal >= 1f ? 1f : 0.28f + 0.72f * menuIconReveal;
-            float size = menuIconReveal >= 1f ? 1f : 0.9f + 0.1f * menuIconReveal;
-            menuCenterIcon.style.scale = new Scale(new Vector2(size, size));
+            ApplyIconScale();
         }
 
 
+
+        private void ShowShutdownPrompt()
+        {
+            if (shutdownPromptLabel != null) shutdownPromptLabel.text = L.T("ui.menu.shutdown.prompt");
+            if (shutdownCancelKey != null) shutdownCancelKey.text = L.T("ui.menu.shutdown.cancel");
+            if (shutdownConfirmKey != null) shutdownConfirmKey.text = L.T("ui.menu.shutdown.confirm");
+            if (shutdownPrompt != null)
+            {
+                shutdownPrompt.style.opacity = 1f;
+                shutdownPrompt.RemoveFromClassList("shutdown-prompt--hidden");
+            }
+            if (menuTitle != null) menuTitle.style.opacity = 1f;
+            if (menuArcLabel != null) menuArcLabel.style.display = DisplayStyle.None;
+        }
+
+        private void HideShutdownPrompt()
+        {
+            if (shutdownPrompt != null)
+            {
+                shutdownPrompt.style.opacity = 1f;
+                shutdownPrompt.AddToClassList("shutdown-prompt--hidden");
+            }
+            if (menuTitle != null) menuTitle.style.opacity = 1f;
+            if (menuArcLabel != null)
+            {
+                menuArcLabel.style.opacity = 1f;
+                menuArcLabel.style.display = DisplayStyle.Flex;
+            }
+        }
 
         private void ShowTitleView()
         {
@@ -107,6 +176,7 @@ namespace Polymulator
             titleExitSchedule = null;
             titleView.style.display = DisplayStyle.Flex;
             titleView.style.opacity = 1f;
+            if (menuCenterIcon != null) menuCenterIcon.style.opacity = 1f;
             titleView.RemoveFromClassList("title-view--hidden");
             titleView.pickingMode = PickingMode.Position;
             if (menuRadial != null)
@@ -117,6 +187,7 @@ namespace Polymulator
                 menuRadial.BeginEntryAnimation();
             }
             ResetMenuIconReveal();
+            HideShutdownPrompt();
         }
 
 

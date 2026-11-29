@@ -75,6 +75,46 @@
     transition-timing-function: ease-out-cubic;
 }
 
+.shutdown-prompt {
+    position: absolute;
+    bottom: 88px;
+    left: 50%;
+    translate: -50% 0;
+    flex-direction: column;
+    align-items: center;
+}
+
+.shutdown-prompt--hidden {
+    display: none;
+}
+
+.shutdown-prompt-label {
+    -unity-font-definition: url("/Assets/UI/Fonts/Font_AktBold.asset");
+    font-size: 22px;
+    color: #F38BA8;
+    -unity-text-align: middle-center;
+    margin-bottom: 10px;
+}
+
+.shutdown-keys {
+    flex-direction: row;
+    align-items: center;
+}
+
+.shutdown-key {
+    -unity-font-definition: url("/Assets/UI/Fonts/Font_AktMedium.asset");
+    font-size: 14px;
+    color: #CDD6F4;
+    background-color: #181825;
+    border-width: 1px;
+    border-color: #6C7086;
+    border-radius: 3px;
+    padding: 4px 10px;
+    margin-left: 6px;
+    margin-right: 6px;
+    -unity-text-align: middle-center;
+}
+
 .title-view--hidden .menu-title {
     translate: -140% 0;
     opacity: 0;
@@ -126,8 +166,8 @@
 }
 
 .terminal-view--idle {
-    scale: 0.42 0.42;
-    opacity: 0.35;
+    opacity: 0;
+    display: none;
 }
 
 .title-buttons {
