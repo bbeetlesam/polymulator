@@ -168,7 +168,6 @@ namespace Polymulator
         public RadialSelectionMode Mode => mode;
         public int FocusedChapter => focusedChapter;
         public int FocusedLevel => focusedLevel;
-        public int ExpandedChapter => expandedChapter;
         public int ActiveChapterIndex => ActiveChapter();
         public int ActiveLevelIndex => ActiveLevel();
 
@@ -259,21 +258,6 @@ namespace Polymulator
             focusedLevel = Mathf.Clamp(level, 1, ChapterLevelCount(focusedChapter));
             mode = expanded ? RadialSelectionMode.ChapterExpanded : RadialSelectionMode.ChapterOverview;
             expandedChapter = expanded ? focusedChapter : 0;
-            hoverChapter = 0;
-            hoverLevel = 0;
-            hasActive = true;
-            MarkDirtyRepaint();
-            UpdateOverlayLayout();
-            NotifyPreview();
-        }
-
-        public void ExpandChapter(int chapter)
-        {
-            int target = Mathf.Clamp(chapter, 1, Mathf.Max(1, chapters.Count));
-            mode = RadialSelectionMode.ChapterExpanded;
-            expandedChapter = target;
-            focusedChapter = target;
-            focusedLevel = PreferredLevel(target);
             hoverChapter = 0;
             hoverLevel = 0;
             hasActive = true;

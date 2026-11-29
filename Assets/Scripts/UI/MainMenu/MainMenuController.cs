@@ -190,15 +190,9 @@ namespace Polymulator
 
             for (int i = 0; i < titleNavButtons.Length; i++)
             {
-                int idx = i;
                 Button b = titleNavButtons[i];
                 if (b == null) continue;
-                b.RegisterCallback<PointerEnterEvent>(_ =>
-                {
-                    focusedTitleIndex = idx;
-                    SimulationAudio.PlayMenuHover();
-                });
-                b.RegisterCallback<FocusInEvent>(_ => focusedTitleIndex = idx);
+                b.RegisterCallback<PointerEnterEvent>(_ => SimulationAudio.PlayMenuHover());
             }
 
             if (btnEnter != null) btnEnter.clicked += LaunchActiveChamberFromTitle;

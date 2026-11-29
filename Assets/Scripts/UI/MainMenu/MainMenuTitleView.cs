@@ -28,7 +28,6 @@ namespace Polymulator
         private Button btnTitleSettings;
         private Button btnShutdown;
         private Button[] titleNavButtons;
-        private int focusedTitleIndex;
 
         private void ResetMenuIconReveal()
         {
@@ -68,28 +67,6 @@ namespace Polymulator
                 case 2: LaunchShowcase(); break;
                 case 3: BeginShutdown(); break;
             }
-        }
-
-
-
-        private void FocusTitleButton(int index)
-        {
-            if (titleNavButtons == null || titleNavButtons.Length == 0) return;
-            focusedTitleIndex = (index + titleNavButtons.Length) % titleNavButtons.Length;
-            titleNavButtons[focusedTitleIndex]?.Focus();
-        }
-
-
-
-        private void ActivateTitleButton(int index)
-        {
-            if (titleNavButtons == null || index < 0 || index >= titleNavButtons.Length) return;
-            Button target = titleNavButtons[index];
-            if (target == btnEnter) LaunchActiveChamberFromTitle();
-            else if (target == btnChapters) OpenChapterIndex();
-            else if (target == btnTitleShowcase) LaunchShowcase();
-            else if (target == btnTitleSettings) OpenSettings(btnTitleSettings);
-            else if (target == btnShutdown) BeginShutdown();
         }
 
 

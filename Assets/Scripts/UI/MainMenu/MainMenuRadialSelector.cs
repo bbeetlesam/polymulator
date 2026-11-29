@@ -91,9 +91,7 @@ namespace Polymulator
             set => arcGrowDepth = Mathf.Max(0f, value);
         }
 
-        public int ActiveIndex => activeIndex;
         public bool InShutdownFlow => shutdownPhase != ShutdownPhase.None;
-        public bool IsShutdownExiting => shutdownPhase == ShutdownPhase.Exiting;
 
         public Vector2 GetLabelPosition(int index)
         {

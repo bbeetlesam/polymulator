@@ -14,7 +14,6 @@ namespace Polymulator
         private Label subtitleLabel;
 
         public bool IsOpen { get; private set; }
-        public VisualElement ContentRoot => content;
 
         public void Bind(VisualElement root)
         {
