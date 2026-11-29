@@ -137,7 +137,8 @@
 
 .title-view-instance,
 .level-view-instance,
-.settings-view-instance {
+.settings-view-instance,
+.modal-instance {
     position: absolute;
     left: 0;
     right: 0;
