@@ -3,80 +3,44 @@
     xmlns:poly="Polymulator"
     editor-extension-mode="False"
 >
-    <ui:VisualElement
-        name="settings-overlay"
-        class="settings-overlay settings-overlay--hidden"
-    >
-        <ui:VisualElement name="settings-card" class="settings-card">
-            <poly:LocalizedText
-                loc-key="ui.menu.settings.title"
-                class="loc-text settings-title"
-                picking-mode="Ignore"
-            />
-            <poly:LocalizedText
-                loc-key="ui.menu.settings.subtitle"
-                class="loc-text settings-subtitle"
-                picking-mode="Ignore"
-            />
-
-            <ui:VisualElement class="setting-row">
-                <ui:VisualElement class="setting-label-group" picking-mode="Ignore">
-                    <poly:UiVectorIcon icon-kind="Volume" class="setting-icon" picking-mode="Ignore" />
-                    <poly:LocalizedText
-                        loc-key="ui.menu.settings.volume"
-                        class="loc-text setting-label"
-                        picking-mode="Ignore"
-                    />
-                </ui:VisualElement>
-                <ui:Slider name="slider-volume" low-value="0" high-value="100" value="85" class="setting-slider" />
-                <ui:Label name="val-volume" text="" class="setting-value" picking-mode="Ignore" />
+    <ui:VisualElement name="settings-content" class="settings-content">
+        <ui:VisualElement class="setting-row">
+            <ui:VisualElement class="setting-label-group" picking-mode="Ignore">
+                <poly:UiVectorIcon icon-kind="Volume" class="setting-icon" picking-mode="Ignore" />
+                <poly:LocalizedText loc-key="ui.menu.settings.volume" class="loc-text setting-label" picking-mode="Ignore" />
             </ui:VisualElement>
+            <ui:Slider name="slider-volume" low-value="0" high-value="100" value="85" class="setting-slider" />
+            <ui:Label name="val-volume" text="" class="setting-value" picking-mode="Ignore" />
+        </ui:VisualElement>
 
-            <ui:VisualElement class="setting-row">
-                <ui:VisualElement class="setting-label-group" picking-mode="Ignore">
-                    <poly:UiVectorIcon icon-kind="Camera" class="setting-icon" picking-mode="Ignore" />
-                    <poly:LocalizedText
-                        loc-key="ui.menu.settings.sensitivity"
-                        class="loc-text setting-label"
-                        picking-mode="Ignore"
-                    />
-                </ui:VisualElement>
-                <ui:Slider name="slider-sensitivity" low-value="40" high-value="220" value="100" class="setting-slider" />
-                <ui:Label name="val-sensitivity" text="" class="setting-value" picking-mode="Ignore" />
+        <ui:VisualElement class="setting-row">
+            <ui:VisualElement class="setting-label-group" picking-mode="Ignore">
+                <poly:UiVectorIcon icon-kind="Camera" class="setting-icon" picking-mode="Ignore" />
+                <poly:LocalizedText loc-key="ui.menu.settings.sensitivity" class="loc-text setting-label" picking-mode="Ignore" />
             </ui:VisualElement>
+            <ui:Slider name="slider-sensitivity" low-value="40" high-value="220" value="100" class="setting-slider" />
+            <ui:Label name="val-sensitivity" text="" class="setting-value" picking-mode="Ignore" />
+        </ui:VisualElement>
 
-            <ui:VisualElement class="setting-row">
-                <ui:VisualElement class="setting-label-group" picking-mode="Ignore">
-                    <poly:UiVectorIcon icon-kind="ReduceMotion" class="setting-icon" picking-mode="Ignore" />
-                    <poly:LocalizedText
-                        loc-key="ui.menu.settings.reduce_motion"
-                        class="loc-text setting-label"
-                        picking-mode="Ignore"
-                    />
-                </ui:VisualElement>
-                <ui:Toggle name="toggle-reduce-motion" class="setting-toggle" />
+        <ui:VisualElement class="setting-row">
+            <ui:VisualElement class="setting-label-group" picking-mode="Ignore">
+                <poly:UiVectorIcon icon-kind="ReduceMotion" class="setting-icon" picking-mode="Ignore" />
+                <poly:LocalizedText loc-key="ui.menu.settings.reduce_motion" class="loc-text setting-label" picking-mode="Ignore" />
             </ui:VisualElement>
+            <ui:Toggle name="toggle-reduce-motion" class="setting-toggle" />
+        </ui:VisualElement>
 
-            <ui:VisualElement class="setting-row">
-                <ui:VisualElement class="setting-label-group" picking-mode="Ignore">
-                    <poly:UiVectorIcon icon-kind="Language" class="setting-icon" picking-mode="Ignore" />
-                    <poly:LocalizedText
-                        loc-key="ui.menu.settings.language"
-                        class="loc-text setting-label"
-                        picking-mode="Ignore"
-                    />
-                </ui:VisualElement>
-                <ui:Button name="btn-language" text="" class="setting-language-btn" />
+        <ui:VisualElement class="setting-row">
+            <ui:VisualElement class="setting-label-group" picking-mode="Ignore">
+                <poly:UiVectorIcon icon-kind="Language" class="setting-icon" picking-mode="Ignore" />
+                <poly:LocalizedText loc-key="ui.menu.settings.language" class="loc-text setting-label" picking-mode="Ignore" />
             </ui:VisualElement>
+            <ui:Button name="btn-language" text="" class="setting-language-btn" />
+        </ui:VisualElement>
 
-            <ui:VisualElement class="settings-actions">
-                <ui:Button name="btn-reset-save" text="" class="modal-btn modal-btn--danger" />
-                <poly:LocalizedButton
-                    loc-key="ui.menu.settings.done"
-                    name="btn-settings-close"
-                    class="loc-text modal-btn modal-btn--primary"
-                />
-            </ui:VisualElement>
+        <ui:VisualElement class="settings-actions">
+            <ui:Button name="btn-reset-save" text="" class="modal-btn modal-btn--danger" />
+            <poly:LocalizedButton loc-key="ui.menu.settings.done" name="btn-settings-close" class="loc-text modal-btn modal-btn--primary" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

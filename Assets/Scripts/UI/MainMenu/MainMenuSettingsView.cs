@@ -6,7 +6,7 @@ namespace Polymulator
     public sealed partial class MainMenuController
     {
         // Shared settings modal behaviour.
-        private VisualElement settingsOverlay;
+        private VisualElement settingsContent;
         private Slider sliderVolume;
         private Label valVolume;
         private Slider sliderSensitivity;
@@ -23,7 +23,8 @@ namespace Polymulator
             settingsReturnFocus = triggerButton;
             settingsOpen = true;
             ApplySettingsValuesToUI();
-            if (settingsOverlay != null) settingsOverlay.RemoveFromClassList("settings-overlay--hidden");
+            if (settingsContent != null) settingsContent.style.display = DisplayStyle.Flex;
+            modal?.Open(settingsContent, L.T("ui.menu.settings.title"), L.T("ui.menu.settings.subtitle"));
             SimulationAudio.PlayMenuClick();
             if (btnSettingsClose != null) btnSettingsClose.Focus();
         }
@@ -35,7 +36,8 @@ namespace Polymulator
             settingsOpen = false;
             resetConfirmUntil = 0f;
             if (btnResetSave != null) btnResetSave.text = L.T("ui.menu.settings.reset");
-            if (settingsOverlay != null) settingsOverlay.AddToClassList("settings-overlay--hidden");
+            modal?.Close();
+            if (settingsContent != null) settingsContent.style.display = DisplayStyle.None;
             SimulationAudio.PlayMenuHover();
             if (settingsReturnFocus != null) settingsReturnFocus.Focus();
             else if (state == MenuState.Title) menuRadial?.Focus();

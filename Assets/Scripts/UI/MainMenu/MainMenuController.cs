@@ -23,6 +23,7 @@ namespace Polymulator
         private UIDocument uiDocument;
         private VisualElement boundRoot;
         private VisualElement menuRoot;
+        private ModalController modal;
         private VisualElement terminalView;
         private MainMenuCameraOrbit cameraOrbit;
         private GameObject dioramaEnvironment;
@@ -133,10 +134,19 @@ namespace Polymulator
             if (state == MenuState.Title) menuRadial?.Focus();
         }
 
+        private static void BindTopActionButton(Button button)
+        {
+            if (button == null) return;
+            button.focusable = false;
+            button.RegisterCallback<PointerEnterEvent>(_ => SimulationAudio.PlayMenuHover());
+        }
+
         private void BindUI()
         {
             VisualElement root = uiDocument.rootVisualElement;
             boundRoot = root;
+            modal = new ModalController();
+            modal.Bind(root);
             menuRoot = root.Q<VisualElement>("menu-root");
             terminalView = root.Q<VisualElement>("terminal-view");
             ApplyReduceMotionClass();
@@ -166,8 +176,8 @@ namespace Polymulator
             if (campaignRadial != null) ringStageDuration = campaignRadial.RevealDuration;
             btnRibbonSettings = root.Q<Button>("btn-ribbon-settings");
             btnRibbonBack = root.Q<Button>("btn-ribbon-back");
-            if (btnRibbonSettings != null) btnRibbonSettings.focusable = false;
-            if (btnRibbonBack != null) btnRibbonBack.focusable = false;
+            BindTopActionButton(btnRibbonSettings);
+            BindTopActionButton(btnRibbonBack);
 
             chamberPreviewCard = root.Q<VisualElement>("chamber-preview-card");
             chapterFooterLabel = root.Q<Label>("chapter-footer-label");
@@ -180,7 +190,8 @@ namespace Polymulator
             previewLaunchIcon = root.Q<UiVectorIcon>("preview-launch-icon");
             if (btnPreviewLaunch != null) btnPreviewLaunch.focusable = false;
 
-            settingsOverlay = root.Q<VisualElement>("settings-overlay");
+            settingsContent = root.Q<VisualElement>("settings-content");
+            if (settingsContent != null) settingsContent.style.display = DisplayStyle.None;
             sliderVolume = root.Q<Slider>("slider-volume");
             valVolume = root.Q<Label>("val-volume");
             sliderSensitivity = root.Q<Slider>("slider-sensitivity");
@@ -208,7 +219,6 @@ namespace Polymulator
             if (btnTitleShowcase != null) btnTitleShowcase.clicked += LaunchShowcase;
             if (btnTitleSettings != null) btnTitleSettings.clicked += () => OpenSettings(btnTitleSettings);
             if (btnShutdown != null) btnShutdown.clicked += BeginShutdown;
-
             if (menuRadial != null)
             {
                 menuRadial.PreviewChanged += OnMenuArcChanged;
