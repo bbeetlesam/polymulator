@@ -30,7 +30,7 @@
         <ui:Instance template="MainMenuTitleView" name="title-view-instance" class="title-view-instance" picking-mode="Ignore" />
         <ui:Instance template="MainMenuLevelView" name="level-view-instance" class="level-view-instance" picking-mode="Ignore" />
         <ui:Instance template="ModalDialog" name="modal-instance" class="modal-instance" picking-mode="Ignore" />
-        <ui:Instance template="MainMenuSettingsView" name="settings-content-instance" class="settings-content-instance" picking-mode="Ignore" />
+        <ui:Instance template="MainMenuSettingsView" picking-mode="Ignore" />
         <ui:Instance template="MainMenuCreditsView" name="credits-content-instance" class="credits-content-instance" picking-mode="Ignore" />
     </ui:VisualElement>
 </ui:UXML>

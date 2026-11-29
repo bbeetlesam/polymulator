@@ -182,8 +182,6 @@ namespace Polymulator.EditorTools
 
             var oldRectCam = camGo.GetComponent<RectCameraController>();
             if (oldRectCam != null) Object.DestroyImmediate(oldRectCam);
-            Component oldOrbit = camGo.GetComponent("MainMenuCameraOrbit");
-            if (oldOrbit != null) Object.DestroyImmediate(oldOrbit);
 
 
             EnsureSceneEventSystem(root.transform);

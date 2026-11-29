@@ -35,7 +35,6 @@ namespace Polymulator
         {
             settingsOpen = false;
             resetConfirmUntil = 0f;
-            if (btnResetSave != null) btnResetSave.text = L.T("ui.menu.settings.reset");
             modal?.Close();
             if (settingsContent != null) settingsContent.style.display = DisplayStyle.None;
             SimulationAudio.PlayMenuHover();

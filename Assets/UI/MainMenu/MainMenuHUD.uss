@@ -136,7 +136,6 @@
 
 .title-view-instance,
 .level-view-instance,
-.settings-view-instance,
 .credits-content-instance,
 .modal-instance {
     position: absolute;

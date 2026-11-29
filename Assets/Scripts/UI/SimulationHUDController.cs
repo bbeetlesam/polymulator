@@ -31,12 +31,6 @@ namespace Polymulator
 
         public static bool IsPointerOverInteractiveUI => interactiveHoverCount > 0;
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStaticHoverCount()
-        {
-            interactiveHoverCount = 0;
-        }
-
         private VisualElement modeAccentBar;
         private Label objectiveLabel;
         private Label objectiveDetailLabel;
@@ -98,7 +92,6 @@ namespace Polymulator
         private Label endingPara3;
         private Label endingMemoriesLabel;
 
-        private VisualElement slotRotasi;
         private VisualElement slotSpecial;
         private UiVectorIcon iconSpecial;
         private UiVectorIcon iconRotasi;
@@ -136,7 +129,6 @@ namespace Polymulator
         private string currentFullLine = string.Empty;
         private int currentTypedChars;
         private float nextTypeCharAt;
-        private float cursorBlinkTimer;
         private int translationCount;
         private int rotationCount;
         private int throwOrTetherCount;
@@ -354,7 +346,6 @@ namespace Polymulator
             if (btnNext != null && !string.IsNullOrEmpty(nextSceneName))
                 btnNext.text = L.T("ui.hud.overlay.next_room", nextSceneName.Replace("Level", ""));
 
-            slotRotasi = root.Q<VisualElement>("slot-rotasi");
             slotSpecial = root.Q<VisualElement>("slot-special");
             slotPartition = root.Q<VisualElement>("slot-partition");
             slotFusion = root.Q<VisualElement>("slot-fusion");
@@ -628,8 +619,6 @@ namespace Polymulator
         private void UpdateStoryTypewriter()
         {
             if (!storyShowing || storyTextLabel == null) return;
-
-            cursorBlinkTimer += Time.unscaledDeltaTime * 3.4f;
 
             if (storyTyping)
             {
