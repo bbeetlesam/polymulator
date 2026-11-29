@@ -35,7 +35,8 @@ namespace Polymulator.EditorTools
         private const string GhostFillMaterialPath = ResourcesFolder + "/Sim_PlacementGhostFill.mat";
         private const string PanelSettingsPath = UIFolder + "/PanelSettings.asset";
         private const string HudUxmlPath = UIFolder + "/SimulationHUD.uxml";
-        private const string MainMenuUxmlPath = UIFolder + "/MainMenuHUD.uxml";
+        private const string MainMenuUIFolder = UIFolder + "/MainMenu";
+        private const string MainMenuUxmlPath = MainMenuUIFolder + "/MainMenuHUD.uxml";
         private const string VolumeProfilePath = SettingsFolder + "/SampleSceneProfile.asset";
 
         private static float gridUnit = GridSettings.DefaultGridUnitSize;
@@ -243,7 +244,7 @@ namespace Polymulator.EditorTools
             EnsureSceneEventSystem(root.transform);
 
             PanelSettings panelSettings = EnsurePanelSettings();
-            AssetDatabase.ImportAsset(UIFolder + "/MainMenuHUD.uss");
+            AssetDatabase.ImportAsset(MainMenuUIFolder + "/MainMenuHUD.uss");
             AssetDatabase.ImportAsset(MainMenuUxmlPath);
             VisualTreeAsset menuUxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(MainMenuUxmlPath);
 
@@ -1638,6 +1639,7 @@ namespace Polymulator.EditorTools
         private static PanelSettings EnsurePanelSettings()
         {
             if (!AssetDatabase.IsValidFolder(UIFolder)) AssetDatabase.CreateFolder("Assets", "UI");
+            if (!AssetDatabase.IsValidFolder(MainMenuUIFolder)) AssetDatabase.CreateFolder(UIFolder, "MainMenu");
             string fontsFolder = UIFolder + "/Fonts";
             if (!AssetDatabase.IsValidFolder(fontsFolder)) AssetDatabase.CreateFolder(UIFolder, "Fonts");
 
