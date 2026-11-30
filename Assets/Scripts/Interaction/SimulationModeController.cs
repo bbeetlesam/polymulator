@@ -76,7 +76,7 @@ namespace Polymulator
                 levelAllowsPartition = info.AllowPartition;
                 levelAllowsFusion = info.AllowFusion;
             }
-            else if (sceneName == "LevelShowcase")
+            else if (sceneName == SimulationProgress.SandboxSceneName)
             {
                 levelAllowsPartition = true;
                 levelAllowsFusion = true;
@@ -146,7 +146,7 @@ namespace Polymulator
             OnStatusBanner?.Invoke(message, color);
         }
 
-        /// <summary>Executes Partition [1] when unlocked in this chamber or Showcase/Demo mode.</summary>
+        /// <summary>Executes Partition [1] when unlocked in this chamber or Sandbox/Demo mode.</summary>
         public void TriggerPartitionHook()
         {
             if (partitionFusionController != null && partitionFusionController.IsFusionStaging)

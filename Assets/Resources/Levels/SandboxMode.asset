@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2763873eddf04f878f13270a059f332a, type: 3}
-  m_Name: LevelShowcase
+  m_Name: SandboxMode
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LevelInfo
   levelTitle: 'Ruang Showcase: Semua Mekanik'
   chapterSubtitle: "SPECIAL SHOWCASE  \u2022  SEMUA FITUR"

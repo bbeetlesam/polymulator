@@ -51,7 +51,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Level5.2.unity
     guid: eae4bbe7d0e6f804498d39c0b2448eb5
   - enabled: 1
-    path: Assets/Scenes/LevelShowcase.unity
+    path: Assets/Scenes/SandboxMode.unity
     guid: 4825edf6a1287684f8db9f6bd3436397
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}

@@ -161,7 +161,7 @@ namespace Polymulator
             RefreshFusionStageBar();
             RefreshTargetAndPrompt(true);
 
-            string prefix = SimulationProgress.IsSpecialShowcase(SceneManager.GetActiveScene().name)
+            string prefix = SimulationProgress.IsSandboxScene(SceneManager.GetActiveScene().name)
                 ? L.T("ui.hud.start.showcase")
                 : L.T("ui.hud.start.room", levelNumberLabel);
             HandleStatusBanner(prefix + levelDisplayName, PaletteSettings.Sapphire);

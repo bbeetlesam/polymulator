@@ -307,11 +307,11 @@ namespace Polymulator
 
 
 
-        private void LaunchShowcase()
+        private void LaunchSandbox()
         {
             if (state == MenuState.Done || settingsOpen) return;
             selectedChapter = 5;
-            LaunchChamber(SimulationProgress.ShowcaseSceneName);
+            LaunchChamber(SimulationProgress.SandboxSceneName);
         }
 
 

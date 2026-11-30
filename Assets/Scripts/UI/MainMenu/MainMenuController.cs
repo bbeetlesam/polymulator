@@ -145,12 +145,12 @@ namespace Polymulator
             btnEnter = root.Q<Button>("btn-enter");
             btnEnterLabel = root.Q<Label>("btn-enter-label");
             btnChapters = root.Q<Button>("btn-chapters");
-            btnTitleShowcase = root.Q<Button>("btn-title-showcase");
+            btnTitleSandbox = root.Q<Button>("btn-title-sandbox");
             btnTitleSettings = root.Q<Button>("btn-title-settings");
             btnShutdown = root.Q<Button>("btn-shutdown");
             btnCredits = root.Q<Button>("btn-credits");
             BindTopActionButton(btnCredits);
-            titleNavButtons = new[] { btnEnter, btnChapters, btnTitleShowcase, btnTitleSettings, btnShutdown };
+            titleNavButtons = new[] { btnEnter, btnChapters, btnTitleSandbox, btnTitleSettings, btnShutdown };
 
             ribbonView = root.Q<VisualElement>("ribbon-view");
             if (ribbonView != null) ribbonView.pickingMode = PickingMode.Ignore;
@@ -198,7 +198,7 @@ namespace Polymulator
 
             if (btnEnter != null) btnEnter.clicked += LaunchActiveChamberFromTitle;
             if (btnChapters != null) btnChapters.clicked += OpenChapterIndex;
-            if (btnTitleShowcase != null) btnTitleShowcase.clicked += LaunchShowcase;
+            if (btnTitleSandbox != null) btnTitleSandbox.clicked += LaunchSandbox;
             if (btnTitleSettings != null) btnTitleSettings.clicked += () => OpenSettings(btnTitleSettings);
             if (btnShutdown != null) btnShutdown.clicked += BeginShutdown;
             if (btnCredits != null) btnCredits.clicked += () => OpenCredits(btnCredits);
