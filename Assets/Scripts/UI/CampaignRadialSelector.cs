@@ -482,27 +482,6 @@ namespace Polymulator
             return -1;
         }
 
-        private int PreferredLevel(int chapter)
-        {
-            CampaignRadialChapter data = FindChapter(chapter);
-            if (data == null || data.Levels.Count == 0) return 1;
-
-            for (int i = 0; i < data.Levels.Count; i++)
-            {
-                if (data.Levels[i].Current) return data.Levels[i].Level;
-            }
-            for (int i = 0; i < data.Levels.Count; i++)
-            {
-                CampaignRadialLevel level = data.Levels[i];
-                if (level.Unlocked && !level.Cleared) return level.Level;
-            }
-            for (int i = 0; i < data.Levels.Count; i++)
-            {
-                if (data.Levels[i].Unlocked) return data.Levels[i].Level;
-            }
-            return data.Levels[data.Levels.Count - 1].Level;
-        }
-
         private void AddWedge(Painter2D painter, RadialGeometry geo, float start, float end, float inner, float outer)
         {
             int steps = Mathf.Max(2, Mathf.CeilToInt((end - start) / 2f));
