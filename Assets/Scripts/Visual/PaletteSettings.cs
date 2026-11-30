@@ -126,6 +126,41 @@ namespace Polymulator
         public static Color Overlay1 => Instance.overlay1;
         public static Color Overlay2 => Instance.overlay2;
 
+        /// <summary>Resolves a palette role name used by UI components to its colour.</summary>
+        public static Color FromRole(string role)
+        {
+            switch (role)
+            {
+                case "Crust": return Crust;
+                case "Mantle": return Mantle;
+                case "Base": return Base;
+                case "Surface0": return Surface0;
+                case "Surface1": return Surface1;
+                case "Surface2": return Surface2;
+                case "Text": return Text;
+                case "Subtext1": return Subtext1;
+                case "Subtext0": return Subtext0;
+                case "Sapphire": return Sapphire;
+                case "Green": return Green;
+                case "Red": return Red;
+                case "Peach": return Peach;
+                case "Lavender": return Lavender;
+                case "Rosewater": return Rosewater;
+                case "Flamingo": return Flamingo;
+                case "Pink": return Pink;
+                case "Mauve": return Mauve;
+                case "Maroon": return Maroon;
+                case "Yellow": return Yellow;
+                case "Teal": return Teal;
+                case "Sky": return Sky;
+                case "Blue": return Blue;
+                case "Overlay0": return Overlay0;
+                case "Overlay1": return Overlay1;
+                case "Overlay2": return Overlay2;
+                default: return Base;
+            }
+        }
+
         public static void ClearCache()
         {
             cachedInstance = null;

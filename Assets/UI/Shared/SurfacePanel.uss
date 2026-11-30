@@ -1,14 +1,11 @@
-/* Shared surfaces used by both modal dialogs and always-on HUD panels. */
+/* Shared surface children; the panel's surface styling is applied by SurfacePanel.cs. */
 
 .surface-panel {
-    background-color: rgba(17, 17, 27, 0.92);
-    border-color: #6C7086;
-    border-width: 1px;
-    border-radius: 3px;
     flex-direction: column;
     overflow: hidden;
 }
 
+/* Opt-in accent strip: add a child with name="panel-accent" class="panel-accent" to bring it back. */
 .panel-accent {
     width: 100%;
     height: 3px;
@@ -36,10 +33,5 @@
 /* HUD surfaces use their own content and don't need the text slots. */
 .surface-panel--titleless .panel-title,
 .surface-panel--titleless .panel-subtitle {
-    display: none;
-}
-
-/* Content elements are adopted into a SurfacePanel at bind time. */
-.panel-content-source {
     display: none;
 }
