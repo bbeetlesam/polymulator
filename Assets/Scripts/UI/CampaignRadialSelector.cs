@@ -168,7 +168,6 @@ namespace Polymulator
         public RadialSelectionMode Mode => mode;
         public int FocusedChapter => focusedChapter;
         public int FocusedLevel => focusedLevel;
-        public int ExpandedChapter => expandedChapter;
         public int ActiveChapterIndex => ActiveChapter();
         public int ActiveLevelIndex => ActiveLevel();
 
@@ -259,21 +258,6 @@ namespace Polymulator
             focusedLevel = Mathf.Clamp(level, 1, ChapterLevelCount(focusedChapter));
             mode = expanded ? RadialSelectionMode.ChapterExpanded : RadialSelectionMode.ChapterOverview;
             expandedChapter = expanded ? focusedChapter : 0;
-            hoverChapter = 0;
-            hoverLevel = 0;
-            hasActive = true;
-            MarkDirtyRepaint();
-            UpdateOverlayLayout();
-            NotifyPreview();
-        }
-
-        public void ExpandChapter(int chapter)
-        {
-            int target = Mathf.Clamp(chapter, 1, Mathf.Max(1, chapters.Count));
-            mode = RadialSelectionMode.ChapterExpanded;
-            expandedChapter = target;
-            focusedChapter = target;
-            focusedLevel = PreferredLevel(target);
             hoverChapter = 0;
             hoverLevel = 0;
             hasActive = true;
@@ -496,27 +480,6 @@ namespace Polymulator
                 if (chapters[i].Index == chapter) return i;
             }
             return -1;
-        }
-
-        private int PreferredLevel(int chapter)
-        {
-            CampaignRadialChapter data = FindChapter(chapter);
-            if (data == null || data.Levels.Count == 0) return 1;
-
-            for (int i = 0; i < data.Levels.Count; i++)
-            {
-                if (data.Levels[i].Current) return data.Levels[i].Level;
-            }
-            for (int i = 0; i < data.Levels.Count; i++)
-            {
-                CampaignRadialLevel level = data.Levels[i];
-                if (level.Unlocked && !level.Cleared) return level.Level;
-            }
-            for (int i = 0; i < data.Levels.Count; i++)
-            {
-                if (data.Levels[i].Unlocked) return data.Levels[i].Level;
-            }
-            return data.Levels[data.Levels.Count - 1].Level;
         }
 
         private void AddWedge(Painter2D painter, RadialGeometry geo, float start, float end, float inner, float outer)

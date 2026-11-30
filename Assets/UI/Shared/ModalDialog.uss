@@ -1,0 +1,46 @@
+.modal-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(17, 17, 27, 0.84);
+    align-items: center;
+    justify-content: center;
+    transition-property: opacity;
+    transition-duration: 0.18s;
+}
+
+.modal-overlay--hidden {
+    display: none;
+    opacity: 0;
+}
+
+.modal-card {
+    width: 560px;
+    background-color: #1E1E2E;
+    border-color: #7F849C;
+    border-width: 1px;
+    border-top-width: 4px;
+    border-top-color: #74C7EC;
+    border-radius: 3px;
+    padding: 32px 34px 28px 34px;
+}
+
+.modal-title {
+    -unity-font-definition: url("/Assets/UI/Fonts/Font_AktBold.asset");
+    font-size: 28px;
+    color: #CDD6F4;
+    margin-bottom: 6px;
+}
+
+.modal-subtitle {
+    -unity-font-definition: url("/Assets/UI/Fonts/Font_AktRegular.asset");
+    font-size: 15px;
+    color: #BAC2DE;
+    margin-bottom: 24px;
+}
+
+.modal-content {
+    flex-direction: column;
+}

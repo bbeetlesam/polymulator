@@ -24,7 +24,9 @@ namespace Polymulator
         Volume,
         Language,
         ReduceMotion,
-        Camera
+        Camera,
+        Power,
+        Info
     }
 
     /// <summary>
@@ -316,6 +318,29 @@ namespace Polymulator
                     painter.BeginPath();
                     painter.MoveTo(P(5.5f, 18.5f)); painter.LineTo(P(18.5f, 5.5f));
                     painter.Stroke();
+                    break;
+
+                case UiIconKind.Power:
+                    // Broken circle with a vertical power stem
+                    painter.BeginPath();
+                    painter.Arc(P(12f, 12f), 6.2f * s, Angle.Degrees(300f), Angle.Degrees(240f), ArcDirection.Clockwise);
+                    painter.Stroke();
+                    painter.BeginPath();
+                    painter.MoveTo(P(12f, 4.5f)); painter.LineTo(P(12f, 11.5f));
+                    painter.Stroke();
+                    break;
+
+                case UiIconKind.Info:
+                    // Circle with an information stem and dot
+                    painter.BeginPath();
+                    painter.Arc(P(12f, 12f), 8f * s, Angle.Degrees(0f), Angle.Degrees(360f), ArcDirection.Clockwise);
+                    painter.Stroke();
+                    painter.BeginPath();
+                    painter.MoveTo(P(12f, 10.5f)); painter.LineTo(P(12f, 16.5f));
+                    painter.Stroke();
+                    painter.BeginPath();
+                    painter.Arc(P(12f, 7.6f), 0.8f * s, Angle.Degrees(0f), Angle.Degrees(360f), ArcDirection.Clockwise);
+                    painter.Fill();
                     break;
 
                 case UiIconKind.Camera:

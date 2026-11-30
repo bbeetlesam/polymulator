@@ -1,0 +1,36 @@
+<ui:UXML
+    xmlns:ui="UnityEngine.UIElements"
+    xmlns:poly="Polymulator"
+    editor-extension-mode="False"
+>
+    <Style src="MainMenuHUD.uss" />
+
+    <ui:Template src="/Assets/UI/Shared/ModalDialog.uxml" name="ModalDialog" />
+    <ui:Template src="MainMenuTitleView.uxml" name="MainMenuTitleView" />
+    <ui:Template src="MainMenuLevelView.uxml" name="MainMenuLevelView" />
+    <ui:Template src="MainMenuSettingsView.uxml" name="MainMenuSettingsView" />
+    <ui:Template src="MainMenuCreditsView.uxml" name="MainMenuCreditsView" />
+
+    <ui:VisualElement name="menu-root" class="menu-root">
+        <ui:VisualElement name="terminal-backdrop" class="terminal-backdrop" picking-mode="Ignore" />
+
+        <ui:VisualElement name="terminal-view" class="terminal-view terminal-view--idle">
+            <poly:CampaignRadialSelector
+                name="campaign-radial"
+                class="campaign-radial"
+                circle-radius="250"
+                arc-thickness="100"
+                outline-thickness="8"
+                level-pie-depth="175"
+                level-separator-thickness="2"
+                reveal-duration="0.08"
+            />
+        </ui:VisualElement>
+
+        <ui:Instance template="MainMenuTitleView" name="title-view-instance" class="title-view-instance" picking-mode="Ignore" />
+        <ui:Instance template="MainMenuLevelView" name="level-view-instance" class="level-view-instance" picking-mode="Ignore" />
+        <ui:Instance template="ModalDialog" name="modal-instance" class="modal-instance" picking-mode="Ignore" />
+        <ui:Instance template="MainMenuSettingsView" picking-mode="Ignore" />
+        <ui:Instance template="MainMenuCreditsView" name="credits-content-instance" class="credits-content-instance" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

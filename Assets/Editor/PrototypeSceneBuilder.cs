@@ -35,7 +35,8 @@ namespace Polymulator.EditorTools
         private const string GhostFillMaterialPath = ResourcesFolder + "/Sim_PlacementGhostFill.mat";
         private const string PanelSettingsPath = UIFolder + "/PanelSettings.asset";
         private const string HudUxmlPath = UIFolder + "/SimulationHUD.uxml";
-        private const string MainMenuUxmlPath = UIFolder + "/MainMenuHUD.uxml";
+        private const string MainMenuUIFolder = UIFolder + "/MainMenu";
+        private const string MainMenuUxmlPath = MainMenuUIFolder + "/MainMenuHUD.uxml";
         private const string VolumeProfilePath = SettingsFolder + "/SampleSceneProfile.asset";
 
         private static float gridUnit = GridSettings.DefaultGridUnitSize;
@@ -84,12 +85,11 @@ namespace Polymulator.EditorTools
             AssetDatabase.SaveAssets();
         }
 
-        [MenuItem("Tools/POLYMULATOR/Build MainMenu Diorama")]
+        [MenuItem("Tools/POLYMULATOR/Build MainMenu UI")]
         public static void BuildMainMenu()
         {
             if (!EnsureEditMode()) return;
-            Mats mats = PrepareSharedAssets();
-            BuildMainMenuScene(mats);
+            BuildMainMenuScene();
             AssetDatabase.SaveAssets();
         }
 
@@ -132,17 +132,17 @@ namespace Polymulator.EditorTools
             for (int i = 0; i < catalog.Count; i++)
                 BuildSingleCampaignScene(catalog[i], mats);
 
-            BuildMainMenuScene(mats);
+            BuildMainMenuScene();
             UpdateEditorBuildSettings(catalog);
 
             if (System.IO.File.Exists(MainMenuScenePath))
                 EditorSceneManager.OpenScene(MainMenuScenePath, OpenSceneMode.Single);
 
             AssetDatabase.SaveAssets();
-            Debug.Log("[POLYMULATOR] Built all " + catalog.Count + " campaign chambers + MainMenu diorama & updated EditorBuildSettings.");
+            Debug.Log("[POLYMULATOR] Built all " + catalog.Count + " campaign chambers + MainMenu UI & updated EditorBuildSettings.");
         }
 
-        private static void BuildMainMenuScene(Mats m)
+        private static void BuildMainMenuScene()
         {
             UnityEngine.SceneManagement.Scene scene;
             if (System.IO.File.Exists(MainMenuScenePath))
@@ -157,44 +157,6 @@ namespace Polymulator.EditorTools
             }
 
             GameObject root = new GameObject(RootName);
-            Transform env = Group("Diorama Environment", root.transform);
-            ChamberArchitectureBuilder.BuildMainMenuShowcase(
-                env, m.floor, m.plinth, m.platformLow, m.dark, m.trimMetal, m.accentTeal, m.accentLimited, gridUnit);
-
-            // Hero CORE-01 unit inside MainMenu diorama (CoreUnit.fbx scaled 1.15x rests flush at floor)
-            Transform menuCorePivot = new GameObject("Diorama CoreUnit").transform;
-            menuCorePivot.SetParent(env, false);
-            menuCorePivot.localPosition = new Vector3(-2.6f, W(0.51f), 1.5f);
-            menuCorePivot.localRotation = Quaternion.Euler(0f, 18f, 0f);
-            FbxModelLibrary.CreateSubMeshObject("Core Inner", "CoreUnit.fbx", "Core_InnerChamber", m.interactivePalette[2], menuCorePivot, W(1.15f), true);
-            FbxModelLibrary.CreateSubMeshObject("Core Cage Frame", "CoreUnit.fbx", "Core_CageFrame", m.trimMetal, menuCorePivot, W(1.15f), true);
-            FbxModelLibrary.CreateSubMeshObject("Core Front Visor", "CoreUnit.fbx", "Core_FrontVisor", m.accentLimited, menuCorePivot, W(1.15f), true);
-
-            // Decorative pulsing ANCHOR-01 pedestal + faceted crystal gem
-            var anchorSpec = new CampaignLevelCatalog.LevelSpec
-            {
-                anchorGrid = new Vector3(2.4f, 0.0f, 2.2f),
-                requireFacingAngle = false
-            };
-            GameObject showcaseAnchor = BuildAnchorStation(env, m, anchorSpec);
-            Object.DestroyImmediate(showcaseAnchor.GetComponent<AnchorSocketObjective>());
-            Object.DestroyImmediate(showcaseAnchor.GetComponent<SphereCollider>());
-            Object.DestroyImmediate(showcaseAnchor.GetComponent<BoxCollider>());
-            Object.DestroyImmediate(showcaseAnchor.GetComponent<InteractableObject>());
-
-            // Decorative idling RECT protagonist (no player input script on MainMenu)
-            GameObject showcaseBot = BuildPlayer(root.transform, m, new Vector3(-0.7f, 0f, -0.5f), out _, out _, out _, out var modeCtrl);
-            showcaseBot.name = "Showcase Rect";
-            showcaseBot.transform.localRotation = Quaternion.Euler(0f, 28f, 0f);
-            Object.DestroyImmediate(showcaseBot.GetComponent<ObjectInteractor>());
-            Object.DestroyImmediate(showcaseBot.GetComponent<TelekinesisController>());
-            Object.DestroyImmediate(showcaseBot.GetComponent<ObjectCarryController>());
-            Object.DestroyImmediate(modeCtrl);
-            Object.DestroyImmediate(showcaseBot.GetComponent<RectController>());
-            Object.DestroyImmediate(showcaseBot.GetComponent<CharacterController>());
-
-            ConfigureLighting(env, m, CampaignLevelCatalog.ChapterTheme.Translasi);
-            ConfigureVolume(env);
 
             GameObject camGo = GameObject.Find("Main Camera");
             if (camGo == null)
@@ -205,45 +167,27 @@ namespace Polymulator.EditorTools
                 camGo.AddComponent<AudioListener>();
             }
             Camera cam = camGo.GetComponent<Camera>();
-            cam.clearFlags = CameraClearFlags.Skybox;
+            cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = PaletteSettings.Crust;
-            cam.cullingMask = -1;
+            cam.cullingMask = 0;
             cam.orthographic = false;
             cam.fieldOfView = 30f;
             cam.nearClipPlane = 0.2f;
             cam.farClipPlane = 180f;
-            cam.allowHDR = true;
-            cam.allowMSAA = true;
+            cam.allowHDR = false;
+            cam.allowMSAA = false;
             var camData = cam.GetUniversalAdditionalCameraData();
-            if (camData != null)
-            {
-                camData.renderPostProcessing = true;
-                camData.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
-                camData.antialiasingQuality = AntialiasingQuality.High;
-            }
+            if (camData != null) camData.renderPostProcessing = false;
+            camGo.transform.SetPositionAndRotation(new Vector3(0f, 1f, -10f), Quaternion.identity);
+
             var oldRectCam = camGo.GetComponent<RectCameraController>();
             if (oldRectCam != null) Object.DestroyImmediate(oldRectCam);
-            MainMenuCameraOrbit orbit = camGo.GetComponent<MainMenuCameraOrbit>();
-            if (orbit == null) orbit = camGo.AddComponent<MainMenuCameraOrbit>();
-            orbit.focusPoint = new Vector3(-2.65f, 0.80f, 1.45f) * gridUnit;
-            orbit.rectFocusPoint = showcaseBot.transform.position + Vector3.up * W(0.70f);
-            orbit.baseYaw = 30f;
-            orbit.basePitch = 19f;
-            orbit.orbitDistance = 9.8f;
-            Quaternion initRot = Quaternion.Euler(orbit.basePitch, orbit.baseYaw, 0f);
-            camGo.transform.SetPositionAndRotation(orbit.focusPoint + initRot * (Vector3.back * orbit.orbitDistance), initRot);
 
-            GameObject services = new GameObject("Showcase VFX Services");
-            services.transform.SetParent(root.transform, false);
-            SimulationVisualBridge vBridge = services.AddComponent<SimulationVisualBridge>();
-            vBridge.playerTransform = showcaseBot.transform;
-            vBridge.anchorTransform = showcaseAnchor.transform;
-            services.AddComponent<SimulationVFX>();
 
             EnsureSceneEventSystem(root.transform);
 
             PanelSettings panelSettings = EnsurePanelSettings();
-            AssetDatabase.ImportAsset(UIFolder + "/MainMenuHUD.uss");
+            AssetDatabase.ImportAsset(MainMenuUIFolder + "/MainMenuHUD.uss");
             AssetDatabase.ImportAsset(MainMenuUxmlPath);
             VisualTreeAsset menuUxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(MainMenuUxmlPath);
 
@@ -258,7 +202,7 @@ namespace Polymulator.EditorTools
             PaletteSettings.ClearCache();
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, MainMenuScenePath);
-            Debug.Log("[POLYMULATOR] Built MainMenu 3D showcase + UI Toolkit scene.");
+            Debug.Log("[POLYMULATOR] Built MainMenu UI Toolkit scene.");
         }
 
         private static Mats PrepareSharedAssets()
@@ -1638,6 +1582,7 @@ namespace Polymulator.EditorTools
         private static PanelSettings EnsurePanelSettings()
         {
             if (!AssetDatabase.IsValidFolder(UIFolder)) AssetDatabase.CreateFolder("Assets", "UI");
+            if (!AssetDatabase.IsValidFolder(MainMenuUIFolder)) AssetDatabase.CreateFolder(UIFolder, "MainMenu");
             string fontsFolder = UIFolder + "/Fonts";
             if (!AssetDatabase.IsValidFolder(fontsFolder)) AssetDatabase.CreateFolder(UIFolder, "Fonts");
 

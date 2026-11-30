@@ -1,0 +1,17 @@
+<ui:UXML
+    xmlns:ui="UnityEngine.UIElements"
+    xmlns:poly="Polymulator"
+    editor-extension-mode="False"
+>
+    <ui:VisualElement name="credits-content" class="credits-content">
+        <ui:Label text="Samudra Azriel Pradana" class="credits-name" picking-mode="Ignore" />
+        <ui:Label text="Mahdi Habibi" class="credits-name" picking-mode="Ignore" />
+        <ui:Label text="Farah Wahida Putri" class="credits-name" picking-mode="Ignore" />
+
+        <ui:VisualElement class="credits-actions">
+            <ui:Button name="btn-credits-github" text="GitHub" class="modal-btn modal-btn--primary" />
+            <ui:Button name="btn-credits-itch" text="itch.io" class="modal-btn modal-btn--primary" />
+            <poly:LocalizedButton loc-key="ui.menu.settings.done" name="btn-credits-close" class="loc-text modal-btn modal-btn--danger" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
