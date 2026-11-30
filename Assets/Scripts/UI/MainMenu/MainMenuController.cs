@@ -135,6 +135,7 @@ namespace Polymulator
             for (int i = 0; i < menuArcLabels.Length; i++)
                 menuArcLabels[i] = root.Q<Label>("menu-arc-label-" + i);
             RefreshArcLabelText();
+            ApplyArcLabelColors();
             menuTitle = root.Q<VisualElement>("menu-title");
             shutdownPrompt = root.Q<VisualElement>("shutdown-prompt");
             shutdownPromptLabel = root.Q<Label>("shutdown-prompt-label");

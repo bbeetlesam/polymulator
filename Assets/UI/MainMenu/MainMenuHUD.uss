@@ -70,7 +70,6 @@
     translate: 0 -50%;
     -unity-font-definition: url("/Assets/UI/Fonts/Font_AktMedium.asset");
     font-size: 24px;
-    color: #CDD6F4;
     -unity-text-align: middle-left;
 }
 

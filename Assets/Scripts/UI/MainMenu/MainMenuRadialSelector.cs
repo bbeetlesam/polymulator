@@ -93,6 +93,11 @@ namespace Polymulator
 
         public bool InShutdownFlow => shutdownPhase != ShutdownPhase.None;
 
+        public Color GetArcColor(int index)
+        {
+            return ActiveColor(Mathf.Clamp(index, 0, arcGrowth.Length - 1));
+        }
+
         public Vector2 GetLabelPosition(int index)
         {
             int i = Mathf.Clamp(index, 0, arcGrowth.Length - 1);

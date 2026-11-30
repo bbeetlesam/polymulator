@@ -122,6 +122,15 @@ namespace Polymulator
             }
         }
 
+        private void ApplyArcLabelColors()
+        {
+            if (menuRadial == null) return;
+            for (int i = 0; i < menuArcLabels.Length; i++)
+            {
+                if (menuArcLabels[i] != null) menuArcLabels[i].style.color = menuRadial.GetArcColor(i);
+            }
+        }
+
         private void TickMenuArcLabels()
         {
             if (state != MenuState.Title || menuRadial == null) return;
@@ -170,9 +179,7 @@ namespace Polymulator
             if (menuTitle != null) menuTitle.style.opacity = 1f;
             for (int i = 0; i < menuArcLabels.Length; i++)
             {
-                if (menuArcLabels[i] == null) continue;
-                menuArcLabels[i].style.opacity = 1f;
-                menuArcLabels[i].style.display = DisplayStyle.Flex;
+                if (menuArcLabels[i] != null) menuArcLabels[i].style.display = DisplayStyle.Flex;
             }
         }
 
