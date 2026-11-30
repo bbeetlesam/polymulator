@@ -1,33 +1,31 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:poly="Polymulator" editor-extension-mode="False">
     <Style src="SimulationHUD.uss" />
+    <Style src="/Assets/UI/Shared/SurfacePanel.uss" />
+    <ui:Template src="/Assets/UI/Shared/SurfacePanel.uxml" name="SurfacePanel" />
     <ui:VisualElement name="hud-root" class="hud-root" picking-mode="Ignore">
 
         <!-- Top Row: Objective Status | Toast | Contextual Object Card -->
         <ui:VisualElement name="hud-top-row" class="hud-top-row" picking-mode="Ignore">
-            <ui:VisualElement name="identity-card" class="hud-card identity-card" picking-mode="Ignore">
-                <ui:VisualElement name="mode-accent-bar" class="card-top-rule" picking-mode="Ignore" />
-                <ui:VisualElement class="identity-content" picking-mode="Ignore">
-                    <ui:Label name="objective-label" text="" class="objective-line" picking-mode="Ignore" />
-                    <ui:Label name="objective-detail-label" text="" class="objective-detail-line" picking-mode="Ignore" />
-                </ui:VisualElement>
+            <ui:Instance template="SurfacePanel" name="identity-card" class="surface-panel--titleless identity-card" picking-mode="Ignore" />
+            <ui:VisualElement name="objective-content" class="panel-content-source identity-content" picking-mode="Ignore">
+                <ui:Label name="objective-label" text="" class="objective-line" picking-mode="Ignore" />
+                <ui:Label name="objective-detail-label" text="" class="objective-detail-line" picking-mode="Ignore" />
             </ui:VisualElement>
 
             <ui:VisualElement name="status-toast" class="status-toast status-toast--hidden" picking-mode="Ignore">
                 <ui:Label name="status-toast-label" text="" class="status-toast-label" picking-mode="Ignore" />
             </ui:VisualElement>
 
-            <ui:VisualElement name="target-card" class="hud-card target-card target-card--hidden" picking-mode="Ignore">
-                <ui:VisualElement name="target-accent-bar" class="card-top-rule" picking-mode="Ignore" />
-                <ui:VisualElement class="target-content" picking-mode="Ignore">
-                    <ui:Label name="target-name-label" text="" class="target-name-label" picking-mode="Ignore" />
-                    <ui:VisualElement class="target-metric-row" picking-mode="Ignore">
-                        <ui:Label name="target-meta-label" text="" class="target-meta-label" picking-mode="Ignore" />
-                        <poly:UiVectorIcon icon-kind="Weight" class="target-metric-icon" picking-mode="Ignore" />
-                    </ui:VisualElement>
-                    <ui:VisualElement class="target-metric-row" picking-mode="Ignore">
-                        <ui:Label name="target-rotation-label" text="" class="target-rotation-label" picking-mode="Ignore" />
-                        <poly:UiVectorIcon icon-kind="Rotasi" class="target-metric-icon" picking-mode="Ignore" />
-                    </ui:VisualElement>
+            <ui:Instance template="SurfacePanel" name="target-card" class="surface-panel--titleless target-card target-card--hidden" picking-mode="Ignore" />
+            <ui:VisualElement name="target-content" class="panel-content-source target-content" picking-mode="Ignore">
+                <ui:Label name="target-name-label" text="" class="target-name-label" picking-mode="Ignore" />
+                <ui:VisualElement class="target-metric-row" picking-mode="Ignore">
+                    <ui:Label name="target-meta-label" text="" class="target-meta-label" picking-mode="Ignore" />
+                    <poly:UiVectorIcon icon-kind="Weight" class="target-metric-icon" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="target-metric-row" picking-mode="Ignore">
+                    <ui:Label name="target-rotation-label" text="" class="target-rotation-label" picking-mode="Ignore" />
+                    <poly:UiVectorIcon icon-kind="Rotasi" class="target-metric-icon" picking-mode="Ignore" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
@@ -80,7 +78,8 @@
             </ui:VisualElement>
 
             <ui:VisualElement class="bottom-center-stack" picking-mode="Ignore">
-                <ui:VisualElement name="story-feed" class="story-feed story-feed--hidden">
+                <ui:Instance template="SurfacePanel" name="story-feed" class="surface-panel--titleless story-feed story-feed--hidden" />
+                <ui:VisualElement name="story-content" class="panel-content-source story-content" picking-mode="Ignore">
                     <ui:Label name="story-text-label" text="" class="story-text" picking-mode="Ignore" />
                     <ui:VisualElement class="story-footer-row" picking-mode="Ignore">
                         <ui:Label name="story-progress-label" text="" class="story-progress" picking-mode="Ignore" />
@@ -135,10 +134,11 @@
 
         <!-- Modal Overlay: Pause, Chamber Clear, Settings, Ending Epilogue -->
         <ui:VisualElement name="chamber-overlay" class="chamber-overlay chamber-overlay--hidden">
-            <ui:VisualElement name="modal-card" class="modal-card">
-                <ui:VisualElement name="modal-accent-bar" class="modal-top-bar" picking-mode="Ignore" />
-                <ui:Label name="modal-subtitle" text="" class="modal-subtitle" picking-mode="Ignore" />
-                <ui:Label name="modal-title" text="" class="modal-title" picking-mode="Ignore" />
+            <ui:VisualElement name="modal-card" class="surface-panel modal-card">
+                <ui:VisualElement name="modal-accent-bar" class="panel-accent" picking-mode="Ignore" />
+                <ui:Label name="modal-subtitle" text="" class="panel-subtitle modal-subtitle" picking-mode="Ignore" />
+                <ui:Label name="modal-title" text="" class="panel-title modal-title" picking-mode="Ignore" />
+                <ui:VisualElement name="modal-body" class="panel-content">
                 <ui:VisualElement name="modal-rank-label" class="modal-rank modal-rank--hidden" picking-mode="Ignore">
                     <poly:UiVectorIcon name="modal-star-0" icon-kind="StarOutline" class="modal-rank-star" picking-mode="Ignore" />
                     <poly:UiVectorIcon name="modal-star-1" icon-kind="StarOutline" class="modal-rank-star" picking-mode="Ignore" />
@@ -204,6 +204,7 @@
                     <ui:Button name="btn-pause-settings" text="" class="modal-btn" />
                     <ui:Button name="btn-replay" text="" class="modal-btn" />
                     <ui:Button name="btn-mainmenu" text="" class="modal-btn modal-btn--subtle" />
+                </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>

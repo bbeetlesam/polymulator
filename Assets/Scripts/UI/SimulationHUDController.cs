@@ -31,7 +31,7 @@ namespace Polymulator
 
         public static bool IsPointerOverInteractiveUI => interactiveHoverCount > 0;
 
-        private VisualElement modeAccentBar;
+        private SurfacePanelController objectivePanel;
         private Label objectiveLabel;
         private Label objectiveDetailLabel;
 
@@ -60,6 +60,7 @@ namespace Polymulator
         private Button btnMainMenu;
 
         private VisualElement storyFeed;
+        private SurfacePanelController storyPanel;
         private Label storyProgressLabel;
         private Label storyTextLabel;
 
@@ -69,7 +70,7 @@ namespace Polymulator
         private Label fusionStageHint;
 
         private VisualElement targetCard;
-        private VisualElement targetAccentBar;
+        private SurfacePanelController targetPanel;
         private Label targetNameLabel;
         private Label targetMetaLabel;
         private Label targetRotationLabel;
@@ -236,6 +237,15 @@ namespace Polymulator
             SimulationSettings.ApplyAudioVolume();
         }
 
+        private static SurfacePanelController BindSurfacePanel(VisualElement host, VisualElement content)
+        {
+            if (host == null) return null;
+            var controller = new SurfacePanelController();
+            controller.Bind(host);
+            controller.SetContent(content);
+            return controller;
+        }
+
         private void BindVisualTree()
         {
             if (uiDocument == null) uiDocument = GetComponent<UIDocument>();
@@ -246,7 +256,7 @@ namespace Polymulator
             hudRoot = root.Q<VisualElement>("hud-root");
             ApplyReduceMotionClass();
 
-            modeAccentBar = root.Q<VisualElement>("mode-accent-bar");
+            objectivePanel = BindSurfacePanel(root.Q<VisualElement>("identity-card"), root.Q<VisualElement>("objective-content"));
             objectiveLabel = root.Q<Label>("objective-label");
             objectiveDetailLabel = root.Q<Label>("objective-detail-label");
 
@@ -281,6 +291,7 @@ namespace Polymulator
             btnMainMenu = root.Q<Button>("btn-mainmenu");
 
             storyFeed = root.Q<VisualElement>("story-feed");
+            storyPanel = BindSurfacePanel(storyFeed, root.Q<VisualElement>("story-content"));
             storyProgressLabel = root.Q<Label>("story-progress-label");
             storyTextLabel = root.Q<Label>("story-text-label");
 
@@ -290,7 +301,7 @@ namespace Polymulator
             fusionStageHint = root.Q<Label>("fusion-stage-hint");
 
             targetCard = root.Q<VisualElement>("target-card");
-            targetAccentBar = root.Q<VisualElement>("target-accent-bar");
+            targetPanel = BindSurfacePanel(targetCard, root.Q<VisualElement>("target-content"));
             targetNameLabel = root.Q<Label>("target-name-label");
             targetMetaLabel = root.Q<Label>("target-meta-label");
             targetRotationLabel = root.Q<Label>("target-rotation-label");
@@ -609,7 +620,7 @@ namespace Polymulator
                 ? Mathf.Clamp(3.2f + currentFullLine.Length * 0.045f, 3.6f, 6.8f)
                 : 0f;
 
-            storyFeed.style.borderTopColor = SpeakerColor(currentSpeakerRaw);
+            storyPanel?.SetAccentColor(SpeakerColor(currentSpeakerRaw));
             storyFeed.RemoveFromClassList("story-feed--hidden");
             UpdateStoryProgressLabel();
             RenderStoryTextWithCaret();
@@ -817,7 +828,7 @@ namespace Polymulator
                     : L.T("ui.hud.objective.chapter_complete");
                 objectiveLabel.style.color = PaletteSettings.Green;
                 SetDetail(endingController != null ? string.Empty : L.T("ui.hud.objective.core_locked"), PaletteSettings.Green);
-                if (modeAccentBar != null) modeAccentBar.style.backgroundColor = PaletteSettings.Green;
+                objectivePanel?.SetAccentColor(PaletteSettings.Green);
                 return;
             }
 
@@ -826,7 +837,7 @@ namespace Polymulator
                 objectiveLabel.text = L.T("ui.hud.objective.final_choice");
                 objectiveLabel.style.color = PaletteSettings.Text;
                 SetDetail(L.T("ui.hud.objective.final_paths"), PaletteSettings.Teal);
-                if (modeAccentBar != null) modeAccentBar.style.backgroundColor = PaletteSettings.Teal;
+                objectivePanel?.SetAccentColor(PaletteSettings.Teal);
                 return;
             }
 
@@ -859,7 +870,7 @@ namespace Polymulator
                         activeCount, totalPlates, activeCount, totalSteps);
                     objectiveLabel.style.color = PaletteSettings.Green;
                     SetDetail(L.T("ui.hud.objective.bring_core"), PaletteSettings.Green);
-                    if (modeAccentBar != null) modeAccentBar.style.backgroundColor = PaletteSettings.Green;
+                    objectivePanel?.SetAccentColor(PaletteSettings.Green);
                 }
                 else
                 {
@@ -893,7 +904,7 @@ namespace Polymulator
                             PaletteSettings.Teal);
                     }
 
-                    if (modeAccentBar != null) modeAccentBar.style.backgroundColor = PaletteSettings.Teal;
+                    objectivePanel?.SetAccentColor(PaletteSettings.Teal);
                 }
                 return;
             }
@@ -901,7 +912,7 @@ namespace Polymulator
             objectiveLabel.text = L.T("ui.hud.objective.lock_core");
             objectiveLabel.style.color = PaletteSettings.Text;
             SetDetail(string.Empty, PaletteSettings.Teal);
-            if (modeAccentBar != null) modeAccentBar.style.backgroundColor = PaletteSettings.Teal;
+            objectivePanel?.SetAccentColor(PaletteSettings.Teal);
         }
 
         private void HandleStatusBanner(string message, Color color)
@@ -1435,7 +1446,7 @@ namespace Polymulator
                 targetRotationLabel.style.display = hasRotation ? DisplayStyle.Flex : DisplayStyle.None;
                 if (hasRotation) targetRotationLabel.text = rotationText;
             }
-            if (targetAccentBar != null) targetAccentBar.style.backgroundColor = barColor;
+            targetPanel?.SetAccentColor(barColor);
         }
 
         private static void RegisterInteractiveHover(VisualElement el)

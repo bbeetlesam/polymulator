@@ -234,22 +234,27 @@
     align-items: center;
 }
 
-/* Story Dialogue Card (reading order first, clean prompt bottom-right, no left stripe) */
+/* Story Dialogue Surface */
 .story-feed {
-    flex-direction: column;
     min-width: 660px;
     max-width: 880px;
-    background-color: rgba(24, 24, 37, 0.96);
-    border-color: #6C7086;
-    border-width: 1px;
-    border-top-width: 3px;
-    border-top-color: #74C7EC;
-    border-radius: 3px;
-    padding: 18px 24px 14px 24px;
     margin-bottom: 12px;
     transition-property: opacity, translate;
     transition-duration: 0.20s;
     transition-timing-function: ease-out-cubic;
+}
+
+.story-feed .surface-panel {
+    background-color: rgba(24, 24, 37, 0.96);
+}
+
+.story-feed .panel-accent {
+    background-color: #74C7EC;
+}
+
+.story-content {
+    padding: 18px 24px 14px 24px;
+    flex-direction: column;
 }
 
 .story-feed--hidden {
@@ -423,16 +428,19 @@
 
 .modal-card {
     width: 540px;
-    background-color: #1E1E2E;
-    border-color: #7F849C;
-    border-width: 1px;
-    border-radius: 3px;
     padding: 32px 34px 28px 34px;
-    align-items: stretch;
-    overflow: hidden;
     transition-property: opacity, translate;
     transition-duration: 0.18s;
     transition-timing-function: ease-out-cubic;
+}
+
+.modal-card .panel-accent {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 4px;
+    background-color: #74C7EC;
 }
 
 .modal-card--entering {
@@ -445,29 +453,13 @@
     padding: 34px 36px 28px 36px;
 }
 
-.modal-top-bar {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: 4px;
-    background-color: #74C7EC;
-}
-
 .modal-subtitle {
-    -unity-font-definition: url("/Assets/UI/Fonts/Font_AktMedium.asset");
-    font-size: 14px;
-    color: #94E2D5;
     margin-bottom: 4px;
-    -unity-text-align: middle-left;
 }
 
 .modal-title {
-    -unity-font-definition: url("/Assets/UI/Fonts/Font_AktBold.asset");
     font-size: 28px;
-    color: #CDD6F4;
     margin-bottom: 14px;
-    -unity-text-align: middle-left;
 }
 
 .modal-rank {

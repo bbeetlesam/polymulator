@@ -3,12 +3,14 @@
     editor-extension-mode="False"
 >
     <Style src="ModalDialog.uss" />
+    <Style src="/Assets/UI/Shared/SurfacePanel.uss" />
 
     <ui:VisualElement name="modal-overlay" class="modal-overlay modal-overlay--hidden">
-        <ui:VisualElement name="modal-card" class="modal-card">
-            <ui:Label name="modal-title" text="" class="modal-title" picking-mode="Ignore" />
-            <ui:Label name="modal-subtitle" text="" class="modal-subtitle" picking-mode="Ignore" />
-            <ui:VisualElement name="modal-content" class="modal-content" />
+        <ui:VisualElement name="surface-panel" class="surface-panel modal-card">
+            <ui:VisualElement name="panel-accent" class="panel-accent" picking-mode="Ignore" />
+            <ui:Label name="panel-title" text="" class="panel-title modal-title" picking-mode="Ignore" />
+            <ui:Label name="panel-subtitle" text="" class="panel-subtitle modal-subtitle" picking-mode="Ignore" />
+            <ui:VisualElement name="panel-content" class="panel-content" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

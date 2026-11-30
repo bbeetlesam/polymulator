@@ -20,17 +20,11 @@
     width: 560px;
     background-color: #1E1E2E;
     border-color: #7F849C;
-    border-width: 1px;
-    border-top-width: 4px;
-    border-top-color: #74C7EC;
-    border-radius: 3px;
     padding: 32px 34px 28px 34px;
 }
 
 .modal-title {
-    -unity-font-definition: url("/Assets/UI/Fonts/Font_AktBold.asset");
     font-size: 28px;
-    color: #CDD6F4;
     margin-bottom: 6px;
 }
 
@@ -39,8 +33,4 @@
     font-size: 15px;
     color: #BAC2DE;
     margin-bottom: 24px;
-}
-
-.modal-content {
-    flex-direction: column;
 }
