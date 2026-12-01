@@ -13,7 +13,7 @@ namespace Polymulator
     [RequireComponent(typeof(UIDocument))]
     public sealed partial class MainMenuController : MonoBehaviour
     {
-        private enum MenuState { Title, LevelMenu, Done }
+        private enum MenuState { Title, LevelMenu, Loading, Done }
 
         private const int ChapterCount = 5;
 
@@ -24,6 +24,7 @@ namespace Polymulator
         private VisualElement menuRoot;
         private ModalController modal;
         private VisualElement terminalView;
+        private SceneLoadTransition sceneLoadTransition;
 
         private enum RingTransition { None, ToLevel, ToMenu }
 
@@ -127,6 +128,8 @@ namespace Polymulator
             modal.Bind(root);
             menuRoot = root.Q<VisualElement>("menu-root");
             terminalView = root.Q<VisualElement>("terminal-view");
+            sceneLoadTransition = new SceneLoadTransition();
+            sceneLoadTransition.Bind(root.Q<VisualElement>("scene-load-transition"));
             ApplyReduceMotionClass();
 
             titleView = root.Q<VisualElement>("title-view");
@@ -163,6 +166,7 @@ namespace Polymulator
             BindTopActionButton(btnRibbonBack);
 
             chamberPreviewCard = root.Q<VisualElement>("chamber-preview-card");
+            previewDock = root.Q<VisualElement>("preview-dock");
             chapterFooterLabel = root.Q<Label>("chapter-footer-label");
             previewTitleLabel = root.Q<Label>("preview-title-label");
             for (int i = 0; i < previewStars.Length; i++) previewStars[i] = root.Q<UiVectorIcon>("preview-star-" + i);
@@ -376,6 +380,8 @@ namespace Polymulator
             Keyboard kb = Keyboard.current;
             if (kb == null) return;
 
+            if (state == MenuState.Loading) return;
+
             if (settingsOpen)
             {
                 if (kb.escapeKey.wasPressedThisFrame) CloseSettings();
@@ -439,12 +445,31 @@ namespace Polymulator
 
         private void LaunchChamber(string sceneName)
         {
-            if (state == MenuState.Done) return;
-            state = MenuState.Done;
+            if (state == MenuState.Done || state == MenuState.Loading) return;
+            state = MenuState.Loading;
             if (campaignRadial != null) campaignRadial.pickingMode = PickingMode.Ignore;
             SimulationAudio.PlayModeSwitch(true);
             HideTitleView();
-            SceneTransition.Begin(sceneName, 0.05f, 0.35f);
+
+            string text = BuildLoadingText(sceneName);
+            bool started = sceneLoadTransition != null &&
+                           sceneLoadTransition.Begin(terminalView, sceneName, text, BeginSceneLoadUi, RevealDuration);
+            if (!started)
+            {
+                state = MenuState.Done;
+                SceneTransition.Begin(sceneName, 0.05f, 0.35f);
+            }
+        }
+
+        private static string BuildLoadingText(string sceneName)
+        {
+            if (sceneName == SimulationProgress.SandboxSceneName)
+                return L.T("ui.menu.loading.sandbox");
+
+            SimulationProgress.CampaignEntry entry = System.Array.Find(
+                SimulationProgress.Catalog, candidate => candidate.sceneName == sceneName);
+            string title = !string.IsNullOrEmpty(entry.sceneName) ? SimulationProgress.CampaignTitle(entry) : sceneName;
+            return L.T("ui.menu.loading.level", entry.level, title);
         }
 
         private void CancelRibbonFade()
@@ -452,6 +477,14 @@ namespace Polymulator
             if (ribbonFadeSchedule == null) return;
             ribbonFadeSchedule.Pause();
             ribbonFadeSchedule = null;
+        }
+
+        private void BeginSceneLoadUi()
+        {
+            CancelRibbonFade();
+            if (ribbonView != null) ribbonView.AddToClassList("ribbon-view--fading");
+            if (previewDock != null) previewDock.style.opacity = 0f;
+            if (chapterFooterLabel != null) chapterFooterLabel.style.opacity = 0f;
         }
 
         private static Color ChapterAccentColor(int chapter)

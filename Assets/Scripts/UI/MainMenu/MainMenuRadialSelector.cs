@@ -11,16 +11,6 @@ namespace Polymulator
     [UxmlElement]
     public sealed partial class MainMenuRadialSelector : VisualElement
     {
-        private struct RadialGeometry
-        {
-            public Vector2 Center;
-            public float Scale;
-            public float Inner;
-            public float Outer;
-            public float Outline;
-            public float GapHalf;
-        }
-
         private float radius = 250f;
         private float thickness = 100f;
         private float outlineThickness = 8f;
@@ -101,10 +91,10 @@ namespace Polymulator
         public Vector2 GetLabelPosition(int index)
         {
             int i = Mathf.Clamp(index, 0, arcGrowth.Length - 1);
-            RadialGeometry geo = GetGeometry();
+            RadialDrawing.Geometry geo = GetGeometry();
             float angle = i * 90f + 45f;
             float radius = geo.Outer + arcGrowDepth * arcGrowth[i] * geo.Scale + labelPadding * geo.Scale;
-            return PolarPoint(geo.Center, radius, angle);
+            return RadialDrawing.PolarPoint(geo.Center, radius, angle);
         }
 
         public float GetArcGrowth(int index)
@@ -180,13 +170,6 @@ namespace Polymulator
             return t * t * (3f - 2f * t);
         }
 
-        private static Color WithAlpha(Color color, float alpha)
-        {
-            Color result = color;
-            result.a = alpha;
-            return result;
-        }
-
         private void TickShutdown(float deltaTime, bool reduceMotion, float duration)
         {
             duration = Mathf.Max(0.01f, duration);
@@ -259,41 +242,12 @@ namespace Polymulator
             PreviewChanged?.Invoke(activeIndex);
         }
 
-        private RadialGeometry GetGeometry()
+        private RadialDrawing.Geometry GetGeometry()
         {
-            Rect rect = contentRect;
-            float size = Mathf.Min(rect.width, rect.height);
-            float extent = radius + outlineThickness * 2f + 8f;
-            float scale = Mathf.Clamp(size * 0.5f / Mathf.Max(1f, extent), 0.2f, 1f);
+            RadialDrawing.Geometry geo = RadialDrawing.Fit(contentRect, radius, thickness, outlineThickness);
             float gap = Mathf.Min(10f, Mathf.Rad2Deg * outlineThickness / Mathf.Max(1f, radius));
-
-            return new RadialGeometry
-            {
-                Center = new Vector2(rect.width * 0.5f, rect.height * 0.5f),
-                Scale = scale,
-                Inner = Mathf.Max(radius - thickness, radius * 0.5f) * scale,
-                Outer = radius * scale,
-                Outline = Mathf.Max(1f, outlineThickness * scale),
-                GapHalf = gap * 0.5f
-            };
-        }
-
-        private static Vector2 PolarPoint(Vector2 center, float distance, float angle)
-        {
-            float radians = angle * Mathf.Deg2Rad;
-            return center + new Vector2(Mathf.Sin(radians), -Mathf.Cos(radians)) * distance;
-        }
-
-        private static void AddWedge(Painter2D painter, RadialGeometry geo, float start, float end, float outer)
-        {
-            int steps = Mathf.Max(2, Mathf.CeilToInt((end - start) / 2f));
-            painter.BeginPath();
-            painter.MoveTo(PolarPoint(geo.Center, outer, start));
-            for (int i = 1; i <= steps; i++)
-                painter.LineTo(PolarPoint(geo.Center, outer, Mathf.Lerp(start, end, i / (float)steps)));
-            for (int i = steps; i >= 0; i--)
-                painter.LineTo(PolarPoint(geo.Center, geo.Inner, Mathf.Lerp(start, end, i / (float)steps)));
-            painter.ClosePath();
+            geo.GapHalf = gap * 0.5f;
+            return geo;
         }
 
         private static Color BaseColor(int index)
@@ -314,7 +268,7 @@ namespace Polymulator
 
         private void OnGenerateVisualContent(MeshGenerationContext ctx)
         {
-            RadialGeometry geo = GetGeometry();
+            RadialDrawing.Geometry geo = GetGeometry();
             if (geo.Scale <= 0f) return;
 
             Painter2D painter = ctx.painter2D;
@@ -327,16 +281,16 @@ namespace Polymulator
                 float start = i * 90f + geo.GapHalf;
                 float end = (i + 1) * 90f - geo.GapHalf;
                 float outer = geo.Outer + arcGrowDepth * arcGrowth[i] * geo.Scale;
-                AddWedge(painter, geo, start, end, outer);
-                painter.fillColor = WithAlpha(i == activeIndex ? ActiveColor(i) : BaseColor(i), visible);
+                RadialDrawing.AddWedge(painter, geo.Center, geo.Inner, outer, start, end);
+                painter.fillColor = RadialDrawing.WithAlpha(i == activeIndex ? ActiveColor(i) : BaseColor(i), visible);
                 painter.Fill();
                 if (shutdownFill[i] > 0f)
                 {
-                    AddWedge(painter, geo, start, end, outer);
-                    painter.fillColor = WithAlpha(PaletteSettings.Red, shutdownFill[i] * visible);
+                    RadialDrawing.AddWedge(painter, geo.Center, geo.Inner, outer, start, end);
+                    painter.fillColor = RadialDrawing.WithAlpha(PaletteSettings.Red, shutdownFill[i] * visible);
                     painter.Fill();
                 }
-                painter.strokeColor = WithAlpha(PaletteSettings.Base, visible);
+                painter.strokeColor = RadialDrawing.WithAlpha(PaletteSettings.Base, visible);
                 painter.lineWidth = geo.Outline;
                 painter.Stroke();
             }
@@ -347,9 +301,9 @@ namespace Polymulator
                 painter.BeginPath();
                 painter.Arc(geo.Center, geo.Inner, Angle.Degrees(0f), Angle.Degrees(360f), ArcDirection.Clockwise);
                 painter.ClosePath();
-                painter.fillColor = WithAlpha(PaletteSettings.Crust, centerVisible);
+                painter.fillColor = RadialDrawing.WithAlpha(PaletteSettings.Crust, centerVisible);
                 painter.Fill();
-                painter.strokeColor = WithAlpha(PaletteSettings.Base, centerVisible);
+                painter.strokeColor = RadialDrawing.WithAlpha(PaletteSettings.Base, centerVisible);
                 painter.lineWidth = geo.Outline;
                 painter.Stroke();
             }
@@ -357,7 +311,7 @@ namespace Polymulator
 
         private int HitTest(Vector2 localPoint)
         {
-            RadialGeometry geo = GetGeometry();
+            RadialDrawing.Geometry geo = GetGeometry();
             Vector2 delta = localPoint - geo.Center;
 
             float angle = Mathf.Atan2(delta.x, -delta.y) * Mathf.Rad2Deg;

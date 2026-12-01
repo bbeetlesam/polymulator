@@ -16,6 +16,7 @@ namespace Polymulator
         private Button btnRibbonBack;
 
         private VisualElement chamberPreviewCard;
+        private VisualElement previewDock;
         private Label chapterFooterLabel;
         private Label previewTitleLabel;
         private readonly UiVectorIcon[] previewStars = new UiVectorIcon[3];

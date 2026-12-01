@@ -10,6 +10,7 @@
     <ui:Template src="MainMenuLevelView.uxml" name="MainMenuLevelView" />
     <ui:Template src="MainMenuSettingsView.uxml" name="MainMenuSettingsView" />
     <ui:Template src="MainMenuCreditsView.uxml" name="MainMenuCreditsView" />
+    <ui:Template src="/Assets/UI/Transitions/SceneLoadTransition.uxml" name="SceneLoadTransition" />
 
     <ui:VisualElement name="menu-root" class="menu-root">
         <ui:VisualElement name="terminal-backdrop" class="terminal-backdrop" picking-mode="Ignore" />
@@ -32,5 +33,6 @@
         <ui:Instance template="ModalDialog" name="modal-instance" class="modal-instance" picking-mode="Ignore" />
         <ui:Instance template="MainMenuSettingsView" picking-mode="Ignore" />
         <ui:Instance template="MainMenuCreditsView" name="credits-content-instance" class="credits-content-instance" picking-mode="Ignore" />
+        <ui:Instance template="SceneLoadTransition" name="scene-load-transition" class="scene-load-transition" picking-mode="Ignore" />
     </ui:VisualElement>
 </ui:UXML>

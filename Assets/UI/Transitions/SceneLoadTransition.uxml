@@ -1,0 +1,12 @@
+<ui:UXML
+    xmlns:ui="UnityEngine.UIElements"
+    xmlns:poly="Polymulator"
+    editor-extension-mode="False"
+>
+    <Style src="SceneLoadTransition.uss" />
+
+    <ui:VisualElement name="scene-load-overlay" class="scene-load-overlay scene-load-overlay--hidden">
+        <poly:LoadingRing name="loading-ring" class="loading-ring" />
+        <ui:Label name="loading-label" text="" class="loading-label" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>
