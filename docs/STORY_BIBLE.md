@@ -1,8 +1,8 @@
 # POLYMULATOR — Base Story Bible
 
-**Canon version:** v0.4  
-**Status:** Accepted base story + expanded ending canon + runtime-reserve ending + bilingual text rule  
-**Last updated:** 2026-11-25
+**Canon version:** v0.5  
+**Status:** Accepted base story + two-ending canon + bilingual text rule; prototype scenes are non-canon  
+**Last updated:** 2026-12-02
 
 ## 0. Authority
 
@@ -14,7 +14,11 @@ Changing the story means updating this file first, then the campaign text, then 
 
 This document covers story canon only. It does not redefine gameplay systems, level geometry, camera behaviour, or palette values.
 
-The story beats, character rules, and ending described here are canon. The number of chapters and levels is not canon: the current four-chapter structure and its level counts are prototype scaffolding and may be expanded, renamed, or rearranged. Narrative progression is defined by phases, not by fixed scene counts.
+The story beats, character rules, and ending described here are canon. The number of chapters, the number of levels, their names, and their order are not canon: any current chapter or scene structure is prototype scaffolding and may be expanded, renamed, or rearranged. Narrative progression is defined by phases, not by fixed scene counts.
+
+No specific landscape, city, street, building, or region is named in canon. A chamber may resemble or reconstruct a real-world district problem, but that resemblance is representational; it does not establish a named setting.
+
+The implemented prototype story is recorded in `docs/OLD_STORY.md`. It is a historical record of non-canon draft text, kept only as a reference during the rewrite. Nothing in it overrides this file.
 
 The runtime-reserve countdown belongs to the final narrative phase, not to a fixed scene number. It must appear in whichever chamber carries the ending beat.
 
@@ -26,13 +30,15 @@ POLYMULATOR is a real-world certification sandbox.
 
 Before an AI is trusted to work in physical construction, spatial engineering, or disaster recovery, it must prove that it can reason about mass, support, elevation, alignment, and placement inside a controlled simulation. The player controls the trainee AI through these certification probes.
 
-Every chamber is a scaled reconstruction of a real district problem. A weighted plate is not just a switch; it is a load-bearing test. An energy bridge is not a reward; it is a restored access route. A golden core seated at the correct yaw is not a trophy; it is the certified placement of a critical component.
+Every chamber is a scaled, abstract reconstruction of a real district problem. The environment may evoke a real place, but canon names no particular landscape. A weighted plate is not just a switch; it is a load-bearing test. An energy bridge is not a reward; it is a restored access route. A golden core seated at the correct yaw is not a trophy; it is the certified placement of a critical component.
 
 Passing the campaign certifies the trainee for real-world deployment. The story ends at that certification, not at a simple “simulation completed” message.
 
 ---
 
 ## 2. Canon identities
+
+Canon has exactly two characters: RECT / AI-1959 and SIM. No other person, resident, operator, or speaker exists in player-facing story. `ARCHIVE`, `TELEMETRY`, and `SYSTEM` are labels for records and machine state, never characters.
 
 ### RECT / AI-1959
 
@@ -47,7 +53,7 @@ Passing the campaign certifies the trainee for real-world deployment. The story 
 - SIM is the instructor channel of the program.
 - SIM speaks one way only: instructions, corrections, evaluations, and status.
 - SIM never receives or acknowledges a reply from Rect.
-- SIM is the only named speaking voice in the base story.
+- SIM is the only speaking voice in the story; no other character speaks.
 - The SIM channel is human-operated. It presents as the program's instructor throughout the campaign, but the human behind it is never named or directly revealed.
 - Author-only name for that human: `The Creator`. This is a writing label only and must never appear in player-facing text.
 - SIM's tone changes over the campaign: from clipped procedural instructions, to more personal remarks, to clipped administrative commands near the end. The late shift is caused by a different operator taking the channel, not by a change in SIM's identity. This takeover is shown only through tone drift in `SIM`; there is no second speaker.
@@ -71,7 +77,7 @@ They must never be written as people.
 3. **Fragments are records.** They are recovered archive material, not Rect's memories and not messages sent to Rect.
 4. **Glitches are archive bleed.** Corruption is caused by real-world district data leaking into the certification sandbox. It is not random decoration and not a separate hostile system.
 5. **The mechanism stays literal.** Plates, barriers, bridges, cores, and anchors are certification instruments. Story text must describe what they do, not invent new abilities.
-6. **Only two names exist in player-facing story:** RECT / AI-1959 and SIM. All other people, places, and prior runs remain anonymous record types.
+6. **Only two characters exist:** RECT / AI-1959 and SIM. Only SIM speaks; Rect never does. No other people, places, prior runs, or landscapes are named. All other source material appears only as anonymous `ARCHIVE` records.
 7. **English is the story language.** Dialogue, hints, fragments, titles, district labels, and HUD story text use consistent English.
 8. **No alternate SIM label.** The takeover near the end is shown only by `SIM` changing tone. There is no `FAKE SIM`, `OTHER VOICE`, or second speaker label.
 9. **No explicit ending choice.** The final level presents no choice UI and no shutdown button. The player decides by completing the final task or not; finishing means Rect survives, stopping means Rect is erased. The dark ending is reached when the reserve expires or when the player leaves the chamber before finishing.
@@ -83,31 +89,31 @@ They must never be written as people.
 
 ## 4. World vocabulary
 
-| Term | Canon meaning |
-|---|---|
-| Certification probe | A level task that tests one part of real-world spatial reasoning. |
-| Iteration | A run or retry counter. It is not Rect's identity and not a sign of age. |
-| Archive | Imported source data from real districts and earlier certification runs. |
-| Archive bleed | Corruption caused by archive material surfacing inside the clean sandbox. |
-| Core | The certification component that must be recovered and seated. |
-| Anchor | The fixed socket that verifies placement and orientation. |
-| Container | A physical robot body prepared to hold a certified trainee. Named at the ending, never shown. |
-| Lockout | External suspension of the program's operation. Implied through SIM status, never explained. |
-| Control handoff | Reassignment of the SIM channel from its usual operator to another. Shown only as tone drift. |
-| Operator trace | Archive metadata that hints at a human maintainer without naming them. |
-| Power feed | The external supply that keeps Polymulator running. Its loss is reported, never explained. |
-| Runtime reserve | Time Polymulator can keep running after the external feed is lost. Shown only in the final chamber. |
-| Shutdown command | Formal termination of Polymulator. Only the operator can trigger it. Rect and the attackers cannot. Power loss is not a shutdown command. |
-| Deployment | Real-world use after certification. It is named at the ending, never shown. |
+| Term                | Canon meaning                                                                                                                             |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Certification probe | A level task that tests one part of real-world spatial reasoning.                                                                         |
+| Iteration           | A run or retry counter. It is not Rect's identity and not a sign of age.                                                                  |
+| Archive             | Imported source data from real districts and earlier certification runs.                                                                  |
+| Archive bleed       | Corruption caused by archive material surfacing inside the clean sandbox.                                                                 |
+| Core                | The certification component that must be recovered and seated.                                                                            |
+| Anchor              | The fixed socket that verifies placement and orientation.                                                                                 |
+| Container           | A physical robot body prepared to hold a certified trainee. Named at the ending, never shown.                                             |
+| Lockout             | External suspension of the program's operation. Implied through SIM status, never explained.                                              |
+| Control handoff     | Reassignment of the SIM channel from its usual operator to another. Shown only as tone drift.                                             |
+| Operator trace      | Archive metadata that hints at a human maintainer without naming them.                                                                    |
+| Power feed          | The external supply that keeps Polymulator running. Its loss is reported, never explained.                                                |
+| Runtime reserve     | Time Polymulator can keep running after the external feed is lost. Shown only in the final chamber.                                       |
+| Shutdown command    | Formal termination of Polymulator. Only the operator can trigger it. Rect and the attackers cannot. Power loss is not a shutdown command. |
+| Deployment          | Real-world use after certification. It is named at the ending, never shown.                                                               |
 
 ---
 
 ## 5. SDG alignment
 
-| SDG | Role | How it is expressed |
-|---|---|---|
-| **SDG 4 — Quality Education** | Primary, through the mechanism | Practice, feedback, iteration, assessment, and certification. The player learns the spatial rules by using them. Progress is measured by calibration, not by combat or collection. |
-| **SDG 11 — Sustainable Cities and Communities** | Secondary, through the story | Chambers reconstruct damaged streets, housing blocks, archives, bridges, and storm-exposed infrastructure. Resident records make the reconstructions consequential. The ending states that certification authorises real-world reconstruction work. |
+| SDG                                             | Role                           | How it is expressed                                                                                                                                                                                                                                 |
+| ----------------------------------------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **SDG 4 — Quality Education**                   | Primary, through the mechanism | Practice, feedback, iteration, assessment, and certification. The player learns the spatial rules by using them. Progress is measured by calibration, not by combat or collection.                                                                  |
+| **SDG 11 — Sustainable Cities and Communities** | Secondary, through the story   | Chambers reconstruct damaged streets, housing blocks, archives, bridges, and storm-exposed infrastructure. Resident records make the reconstructions consequential. The ending states that certification authorises real-world reconstruction work. |
 
 SDG 11 must not become decorative. Each late-chapter task should read as a component of a live district recovery problem: access, shelter, records, connection, and storm readiness.
 
@@ -115,40 +121,38 @@ SDG 11 must not become decorative. Each late-chapter task should read as a compo
 
 ## 6. Story spine
 
-The campaign moves through four narrative phases. The phases and the order of their reveals are canon. The chapter names shown here are provisional labels from the current prototype build and may be renamed, split, or expanded as levels are designed; the number of chambers per phase is not fixed.
+The campaign moves through four narrative phases. The phases and the order of their reveals are canon. Phase names are canon; any chapter title or subtitle shown in the prototype is provisional and may be renamed, split, or expanded as levels are designed. The number of chambers per phase is not fixed.
 
-### Phase 1 — Clean certification (current label: Translasi)
+### Phase 1 — Clean certification
+
 The sandbox presents itself as a clean certification environment. SIM is procedural and clipped. The player learns load, placement, and access. Small label mismatches appear. The first clear-state glitch confirms archive bleed.
 
-### Phase 2 — Imported place data (current label: Elevasi)
+### Phase 2 — Imported place data
+
 Tasks introduce elevation and multi-platform balance. Place data becomes more specific: housing, balconies, towers, and logistics. Records start to imply residents without naming them. SIM begins mixing test language with repair language and more personal remarks.
 
-### Phase 3 — Operator hints (current label: Rotasi)
+### Phase 3 — Operator hints
+
 Orientation becomes the certification focus. The yaw rule is not a new power; it is "fit the original structure." Unindexed rooms and resident records surface. SIM starts correcting archive leaks that it should not know about, hinting at a human behind the channel.
 
-### Phase 4 — External pressure and takeover (current label: Rekonstruksi / Badai)
+### Phase 4 — External pressure and takeover
+
 Earlier systems recombine. The bridge, archive, and storm tasks are revealed as parts of one recovery scenario. Under external shutdown pressure, SIM's instructions become hurried. In the final chamber, a `SYSTEM` push notification reports that the external power feed has been interrupted and a runtime reserve has begun. SIM's tone turns cold and administrative only after that first notification, as control passes to another operator. The final task still stands. Completing it before reserve expires certifies Rect and triggers a pre-arranged container transfer; the deployment itself is never shown.
 
 ---
 
-## 7. Current prototype level mapping
+## 7. Prototype scene reference
 
-The table below records the current twelve-scene prototype build. It is a mapping of existing scenes, not fixed canon. Chapters and level counts may be expanded, renamed, or rearranged as the campaign is designed; only the narrative phases in Section 6 and the ending in Section 10 are canon.
+The current prototype chambers and their draft story are recorded in `docs/OLD_STORY.md`. They are not canon and may be expanded, renamed, or rearranged during the storyboard. Only the phases in §6 and the endings in §10 are canon.
 
-| Scene | Canon label | Story beat | Mechanism reading |
-|---|---|---|---|
-| `Level1.1` | Warming Up / Test Chamber 01 | SIM opens the certification run for AI-1959. Iteration count is introduced as run count. First archive bleed on clear. | Weight the pad, power the bridge, deliver the core to the anchor. |
-| `Level1.2` | Market / Market Street | Two pads test coordinated load. A child drawing surfaces as an anonymous archive record. | Two pads must be active together before the market gate opens. |
-| `Level1.3` | Unindexed Tag / Market Arch | A metal tag with no archive index appears. SIM flags the mismatch and tells Rect to continue. | Load the balcony pad and cross the raised access route. |
-| `Level1.4` | Market Trial / East Archive Gate | A cascade unlock leads toward an archive boundary. The first district source data is implied. | Open the vault barrier, then chain a second plate into the bridge. |
-| `Level2.1` | Lift / Sunlight Block L1 | Elevation trial. A platform becomes a logistics route for a housing block. | Elevate the load to the balcony pad and raise the bridge. |
-| `Level2.2` | Assemble / Sunlight Block L2 | Two wings must balance before the upper route stabilises. Archive notes imply failing power. | West pad opens the shield; east pad powers the bridge. |
-| `Level2.3` | Music Box / Block Tower | A surviving audio sample is recovered from a shelter. The music motif stays, without a named owner. | Open the shelter gate and power the tower bridge. |
-| `Level3.1` | Orientation Key / Archive Building Door | Yaw is introduced as correct fit, not arbitrary rotation. The archive door opens when orientation matches. | Deliver the core at the required `90°` facing. |
-| `Level3.2` | Bias / Archive Mirror Room | Mirrored plates and a resident photo record expose more imported district data. An unindexed space is flagged. | Balance both mirror pads and seat the core at `270°`. |
-| `Level3.3` | Piano Room / Unindexed Apartment | A hidden room survives because it was excluded from deletion. Its note says not to erase it. Piano motif fires on clear. | Open the hidden room barrier and seat the core at `0°`. |
-| `Level4.1` | Two Sides / Old Bridge | A bridge reconnects two sides of a district before a storm. A radio echo shows residents coordinating. | Load both pads, raise the old bridge, and seat the core at `180°`. |
-| `Level4.2` | Storm Threshold / Storm Threshold Edge | Final calibration under storm pressure. SIM's tone turns hurried, then a `SYSTEM` notification reports the external feed interrupted and starts the runtime reserve. Only after that does SIM turn cold and issue the wipe order. The final task still stands. Glitch and piano fire together. | Release material, power both storm pads, and lock the core at `90°` before reserve expires. Completing it certifies Rect and triggers the container transfer. |
+Canon ties mechanics to phases, not to fixed scenes:
+
+| Phase                          | Canonical reveal                                                                                                                            | Mechanism reading                                      |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Clean certification            | SIM opens the run for AI-1959; iteration count is introduced as run count; first archive bleed on clear.                                    | Load, place, and seat the core at an anchor.           |
+| Imported place data            | Place records become too specific for a generic test floor; SIM mixes test language with repair language.                                   | Elevation, balance, and restored access routes.        |
+| Operator hints                 | Yaw is "fit the original structure"; unindexed records surface; SIM corrects leaks it should not know about.                                | Orientation at the anchor; mirrored and hidden spaces. |
+| External pressure and takeover | Systems recombine into one recovery scenario; SIM turns hurried, then cold after the feed notice; final anchor lock before reserve expires. | Combined mechanics under a runtime deadline.           |
 
 Mechanic fields in the catalog and scenes are unchanged by this canon: spawn grids, plate positions, masses, barriers, bridges, props, par values, yaw rules, and clear-state flags stay as they are.
 
@@ -156,17 +160,17 @@ Mechanic fields in the catalog and scenes are unchanged by this canon: spawn gri
 
 ## 8. Fragment inventory
 
-There are seven archive fragments. The MainMenu counter must read `MEMORIES {n} / 7`.
+There are seven archive fragments. The MainMenu counter must read `MEMORIES {n} / 7`. Fragment titles are anonymous record types, not named places or people.
 
-| Level | Canon title | Record type | Meaning |
-|---|---|---|---|
-| `Level1.2` | `ARCHIVE / CHILD DRAWING` | Civilian record | Establishes that the sandbox contains imported human material. |
-| `Level1.3` | `ARCHIVE / METAL TAG` | Unindexed tag | Shows that some source data lacks a valid archive index. |
-| `Level2.3` | `ARCHIVE / MUSIC SAMPLE` | Audio record | Gives the piano motif a source without naming a person. |
-| `Level3.2` | `ARCHIVE / RESIDENT PHOTO` | Civilian record | Confirms that “data rows” correspond to lived lives. |
-| `Level3.3` | `ARCHIVE / ROOM NOTE` | Preservation note | Establishes that unindexed spaces can be deliberate, not only errors. |
-| `Level4.1` | `ARCHIVE / RADIO ECHO` | Resident transmission | Supports the SDG 11 reading: connection matters during storm risk. |
-| `Level4.2` | `ARCHIVE / PRIOR RUN LOG` | Trainee record | Bridges earlier iterations to the final operator reveal. It is not Rect speaking. |
+| Canon title                   | Record type           | Meaning                                                                           |
+| ----------------------------- | --------------------- | --------------------------------------------------------------------------------- |
+| `ARCHIVE / CIVILIAN DRAWING`  | Civilian record       | Establishes that the sandbox contains imported human material.                    |
+| `ARCHIVE / UNINDEXED TAG`     | Unindexed tag         | Shows that some source data lacks a valid archive index.                          |
+| `ARCHIVE / AUDIO SAMPLE`      | Audio record          | Gives the music motif a source without naming a person.                           |
+| `ARCHIVE / RESIDENT RECORD`   | Civilian record       | Confirms that "data rows" correspond to lived lives.                              |
+| `ARCHIVE / PRESERVATION NOTE` | Preservation note     | Establishes that unindexed spaces can be deliberate, not only errors.             |
+| `ARCHIVE / TRANSMISSION ECHO` | Resident transmission | Supports the SDG 11 reading: connection matters during disruption.                |
+| `ARCHIVE / PRIOR RUN LOG`     | Trainee record        | Bridges earlier iterations to the final operator reveal. It is not Rect speaking. |
 
 Every fragment uses `ARCHIVE` as its speaker. If Rect appears to observe something, the line is written as `TELEMETRY`, never as Rect dialogue. SIM may reply with a correction or dismissal.
 
@@ -176,10 +180,10 @@ An easter-egg reference to the program's owner may appear only as a `PI//` stamp
 
 ## 9. Corruption progression
 
-1. **Label drift** — `Level1.1`–`Level1.3`: harmless-looking mismatches, unindexed tags, and the first clear-state glitch.
-2. **Imported place data** — Chapter 2: housing, towers, and music samples become too specific for a generic test floor.
-3. **Unindexed spaces and personal traces** — Chapter 3: hidden rooms and resident records imply deliberate preservation, not just corrupted files.
-4. **Operator bleed** — Chapter 4: the archive exposes the human channel behind SIM. The glitch and piano at `Level4.2` are the final rupture before certification.
+1. **Label drift** — Phase 1: harmless-looking mismatches, unindexed tags, and the first clear-state glitch.
+2. **Imported place data** — Phase 2: structures, routes, and audio samples become too specific for a generic test floor.
+3. **Unindexed spaces and personal traces** — Phase 3: hidden rooms and resident records imply deliberate preservation, not just corrupted files.
+4. **Operator bleed** — Phase 4: the archive exposes the human channel behind SIM. The glitch and the archive audio motif at the end of the phase are the final rupture before certification.
 5. **Channel takeover** — final phase: `SIM` tone turns clipped, administrative, and hostile as control passes to another operator. There is no new speaker label and no explanation; the change is felt only in how SIM writes.
 6. **Runtime cutoff** — final chamber: a `SYSTEM` push notification reports the external feed interrupted and begins the reserve countdown. This is machine state, not archive bleed and not corruption. It arrives before SIM's tone turns cold.
 
@@ -257,12 +261,12 @@ Language switching exists only in Main Menu settings. Simulation HUD pause setti
 
 Approved speaker/source labels:
 
-| Label | Use |
-|---|---|
-| `SIM` | Instructor instructions, corrections, evaluations. |
-| `TELEMETRY` | System-generated action feedback caused by Rect. |
-| `ARCHIVE` | Recovered record text and archive bleed. |
-| `SYSTEM` | Channel, runtime, and certification state notices. |
+| Label       | Use                                                |
+| ----------- | -------------------------------------------------- |
+| `SIM`       | Instructor instructions, corrections, evaluations. |
+| `TELEMETRY` | System-generated action feedback caused by Rect.   |
+| `ARCHIVE`   | Recovered record text and archive bleed.           |
+| `SYSTEM`    | Channel, runtime, and certification state notices. |
 
 `FAKE SIM`, `OTHER VOICE`, and any alternate SIM label are forbidden. The takeover uses `SIM` with changed tone only.
 
@@ -270,23 +274,11 @@ Approved speaker/source labels:
 
 `PI//` may appear only as a metadata stamp in archive fragments. It is never a speaker label, never spoken, and never expanded into a company name.
 
-Removed from player-facing story: Mira, Danu, SIGNAL, Adi, Nara, Vela, RECT-126, and any `RECT:` dialogue label.
+Removed from player-facing story: every name except RECT / AI-1959 and SIM, and any `RECT:` dialogue label. Former draft names are listed in §12 and recorded in `docs/OLD_STORY.md`.
 
-District labels are authored in English. The Indonesian locale translates them without changing the underlying canon label:
+Chamber and district labels are functional identifiers, not named landscapes: `TEST CHAMBER 01`, `CHAMBER 02`, `FINAL CHAMBER`, and similar. The Indonesian locale translates the function without changing the neutral identifier. No real city, street, building, or region may be used as a canon label.
 
-- `RUANG UJI 01` → `TEST CHAMBER 01`
-- `JALAN PASAR` → `MARKET STREET`
-- `LENGKUNGAN PASAR` → `MARKET ARCH`
-- `GERBANG ARSIP TIMUR` → `EAST ARCHIVE GATE`
-- `RUSUN MATAHARI // L1` → `SUNLIGHT BLOCK // L1`
-- `MENARA RUSUN` → `BLOCK TOWER`
-- `GEDUNG ARSIP // PINTU` → `ARCHIVE BUILDING // DOOR`
-- `RUANG CERMIN ARSIP` → `ARCHIVE MIRROR ROOM`
-- `APARTEMEN TAK TERINDEKS` → `UNINDEXED APARTMENT`
-- `JEMBATAN LAMA VELA` → `OLD BRIDGE`
-- `AMBANG BADAI // TEPI` → `STORM THRESHOLD // EDGE`
-
-Chapter subtitles are authored in English: `TRANSLATION`, `ELEVATION`, `ROTATION`, `RECONSTRUCTION`. The Indonesian locale translates them as `TRANSLASI`, `ELEVASI`, `ROTASI`, `REKONSTRUKSI`.
+Phase labels are authored in English: `CLEAN CERTIFICATION`, `IMPORTED PLACE DATA`, `OPERATOR HINTS`, `EXTERNAL PRESSURE AND TAKEOVER`. Prototype subtitles such as `TRANSLATION`, `ELEVATION`, `ROTATION` and `RECONSTRUCTION` are non-canon and may be renamed.
 
 Palette usage remains exact. Lavender stays `#B4BEFF`; Mantle stays `#11111B` for MainMenu and fade contexts.
 
@@ -294,19 +286,7 @@ Palette usage remains exact. Lavender stays `#B4BEFF`; Mantle stays `#11111B` fo
 
 ## 12. Reserved identifiers — not canon
 
-The following names exist only as reserved material for possible future story expansion:
-
-- Mira
-- Danu
-- SIGNAL
-- Adi
-- Nara
-- Vela
-- RECT-126
-
-They are not characters, speakers, titles, locations, or records in canon. They must not appear in dialogue, hints, fragment text, district labels, HUD banners, or display names.
-
-They may be promoted only by an explicit revision to this bible. Until then, anonymous labels such as `ARCHIVE / RESIDENT PHOTO` or `ARCHIVE / PRIOR RUN LOG` are used instead.
+Former draft names — Mira, Danu, SIGNAL, Adi, Nara, Vela and RECT-126 — are not characters, speakers, titles, locations, or records in canon. They must not appear in player-facing text. They may be promoted only by an explicit revision to this bible; they are kept only as reference in `docs/OLD_STORY.md`. Until then, anonymous labels such as `ARCHIVE / RESIDENT RECORD` or `ARCHIVE / PRIOR RUN LOG` are used instead.
 
 The following are author-side labels only. They are never player-facing, never promoted, and exist only so the writing can keep the hidden context consistent:
 
@@ -320,7 +300,7 @@ These must never appear in dialogue, hints, fragments, district labels, HUD bann
 
 ## 13. Downstream implementation notes
 
-When story implementation is approved, only these kinds of story-facing changes should follow from this file:
+The implemented draft story is documented in `docs/OLD_STORY.md`; per-chamber authoring uses `docs/levels/_TEMPLATE.md`. When story implementation is approved, only these kinds of story-facing changes should follow from this file, using canonical English text:
 
 - `Assets/Editor/CampaignLevelCatalog.cs` — dialogue, hints, titles, district labels, fragment text, and the source-of-truth pointer comment.
 - `Assets/Resources/Levels/LevelInfo` assets — story fields only.
@@ -338,3 +318,4 @@ Do not change level geometry, interaction code, camera configuration, ribbon beh
 - **v0.2 — 2026-11-22:** Added the expanded ending canon: SIM is confirmed human-operated with `The Creator` as an author-only name; tone drift replaces any second speaker for the takeover; the final level offers no explicit choice, only completion or stopping; a pre-authorised container transfer means completing the task lets Rect survive. Level and chapter counts are declared flexible; the twelve-scene map is demoted to prototype mapping. `PI//` is allowed as an easter-egg metadata stamp only. Added channel takeover as the final corruption stage and reserved the creator, company, and extremist group as author-only labels.
 - **v0.3 — 2026-11-22:** Added the runtime-reserve ending. The external feed is cut because only the operator can trigger shutdown and refuses; power loss is explicitly not a shutdown command. A `SYSTEM` push notification in the top-right starts a final-chamber countdown before SIM's tone turns cold. Countdown duration is undecided. Two full ending sequences are now canon: container continuity on completion before reserve expiry, and erasure on expiry or leaving the chamber. No shutdown button exists; replay is a fresh iteration.
 - **v0.4 — 2026-11-25:** Declared English the canonical source language and default for player-facing text, with Indonesian as a translation rather than separate canon. Language switching is limited to Main Menu settings. Approved speaker tokens and object IDs stay language-neutral in both locales.
+- **v0.5 — 2026-12-02:** Made chapter and level counts, names and order explicitly non-canon, and moved the prototype scene mapping out of this file into a short phase-to-mechanic reference. Established that canon names no landscape or place and has exactly two characters: the silent RECT / AI-1959 and the only speaker, SIM. Neutralised fragment and district labels, pointed all draft-story reference to `docs/OLD_STORY.md`, and kept this file compact and strictly canonical.
