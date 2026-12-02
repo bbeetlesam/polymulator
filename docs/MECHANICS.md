@@ -1,7 +1,7 @@
 # POLYMULATOR — Mechanics Canon
 
-**Mechanics version:** v0.6  
-**Status:** Accepted base mechanism + variable authored objectives + final-chamber shutdown countdown + scanned properties + session log  
+**Mechanics version:** v0.7  
+**Status:** Accepted base mechanism + variable authored objectives + final-chamber shutdown countdown + session log + Sandbox Creative profile  
 **Last updated:** 2026-12-03  
 **Related story canon:** [`docs/STORY_BIBLE.md`](./STORY_BIBLE.md)
 
@@ -34,13 +34,14 @@ It does **not** redefine level geometry, camera configuration, ribbon behaviour,
 ## 1. Design principles
 
 1. **Two placement regimes, not two difficulties.** Freeform and Grid test different spatial competencies.
-2. **One mode per chamber.** A level is assigned exactly one mode; Freeform and Grid never mix inside a chamber.
-3. **Abilities are certification modules.** Rect earns them progressively; each level declares which modules are under assessment.
-4. **Defaults are not bans.** A mode's default rule can be overridden per level.
-5. **Information comes before action.** Scan and Blueprint let Rect read a problem before changing it.
-6. **Completion requires reflection.** Every chamber ends in Audit.
-7. **The mechanism stays literal.** Plates, barriers, bridges, cores, anchors and other authored objects remain certification instruments. Story text describes what they do; it never invents abilities.
-8. **Story and mechanism stay separate.** SDG 4 lives in the mechanism. SDG 11 lives in the district-recovery story.
+2. **Separate placement from tools.** Grid and Freeform define placement constraints; ability availability is controlled separately.
+3. **One placement mode per campaign chamber.** A campaign level uses exactly one of Grid or Freeform. Sandbox Creative is a separate, non-campaign profile, not a third placement regime.
+4. **Abilities are certification modules.** Rect earns campaign abilities progressively; each level declares which modules are under assessment.
+5. **Defaults are not bans.** A placement mode's default ability rule can be overridden per level within campaign constraints.
+6. **Information comes before action.** Scan and Blueprint let Rect read a problem before changing it.
+7. **Completion requires reflection.** Every certification chamber ends in Audit.
+8. **The mechanism stays literal.** Authored objects and abilities are certification instruments. Story text describes what they do; it never invents abilities.
+9. **Story and mechanism stay separate.** SDG 4 lives in the mechanism. SDG 11 lives in the infrastructure-recovery story.
 
 ---
 
@@ -48,9 +49,9 @@ It does **not** redefine level geometry, camera configuration, ribbon behaviour,
 
 Every chamber follows this loop:
 
-1. **Enter chamber** — SIM opens the certification probe and declares the chamber mode.
+1. **Enter chamber** — SIM opens the certification probe and declares its placement mode. A Sandbox session may additionally use the Creative profile.
 2. **Read the space** — Rect may use Scan and Blueprint to inspect objects and the chamber's objective requirements.
-3. **Accept the assigned mode** — Grid or Freeform is fixed for this chamber; Rect does not choose or switch it.
+3. **Accept the placement rules** — Grid or Freeform is fixed for this campaign chamber; Rect does not choose or switch it.
 4. **Manipulate** — Rect uses the abilities permitted by its global unlocks, the level allowlist, and the assigned chamber mode.
 5. **Satisfy the chamber** — complete the authored objective, which may involve placement, access, stability, routing, or a combination of those forms.
 6. **Clear** — the authored clear condition confirms the objective.
@@ -73,6 +74,10 @@ A chamber's objective and clear condition are authored per level. There is no un
 - The tutorial still records iteration count and still runs a minimal Audit after clear.
 - Later chambers reuse the same authored-objective model with more complex or combined objectives.
 
+#### Creative Sandbox profile
+
+Creative is a non-campaign tool profile available only in the Sandbox. It uses Freeform placement and enables the full set of sandbox tools, including telekinesis. It is not a certification placement mode, does not appear in the campaign's mode progression, and has no story or certification effect. Telekinesis is never available in campaign Grid or Freeform chambers.
+
 ### 2.1 Runtime reserve (final chamber only)
 
 The chamber that carries the ending beat adds one deadline that no other chamber has: a runtime reserve.
@@ -91,22 +96,23 @@ The chamber that carries the ending beat adds one deadline that no other chamber
 
 ---
 
-## 3. Modes
+## 3. Placement modes and Sandbox profile
 
-There are two manipulation modes. Every chamber uses exactly one of them.
+Campaign chambers use one of two placement modes: Grid or Freeform. The Sandbox may additionally use the Creative profile, which changes tool availability but not the placement regime.
 
 ### 3.1 Grid mode
 
-Grid mode is the **surveyed construction space**.
+Grid mode constrains placement to the chamber's horizontal platform grid.
 
-- Movable objects respect the world grid system.
+- The horizontal plane uses X/Z coordinates: placement snaps to grid cells and cannot settle at sub-cell X/Z positions.
+- Unity's Y axis is vertical. Y height is continuous and is not snapped to the horizontal grid; level bounds and physical support still apply.
 - The floor grid indicator is visible.
-- Placement ghosts show grid-aligned positions.
-- Rotation is allowed.
+- Placement ghosts show the snapped X/Z cell and the current Y height.
+- Rotation is allowed, using discrete steps or grid-defined angles.
 - Throw is **disabled by default**, because ballistic placement conflicts with surveyed placement.
-- A level may opt in to Throw in Grid mode if a future puzzle needs grid-respecting throws.
+- A level may opt in to Throw in Grid mode. The landing position must obey the same X/Z snapping rule; Y remains continuous.
 
-Story reading: Grid mode represents planned, measured work on a real construction site.
+Story reading: Grid mode represents planned, measured work. It constrains horizontal placement without forbidding elevation changes.
 
 Example status line:
 
@@ -116,18 +122,15 @@ SIM // GRID CERTIFICATION ACTIVE. PLACEMENT RESOLUTION LOCKED.
 
 ### 3.2 Freeform mode
 
-Freeform mode is the **continuous recovery space**.
+Freeform mode is the **continuous placement space**.
 
-- Movable objects can be placed freely.
-- There is no grid constraint.
-- The floor has no grid visual indicator.
-- Translation is continuous.
-- Rotation is allowed.
-- Throw is allowed by default.
+- Movable objects can be placed continuously on X, Y, and Z, subject to physical bounds and collision.
+- There is no grid constraint or floor grid indicator.
+- Rotation is allowed and may be continuous.
+- Throw is allowed by default as a physical way to transfer an object.
+- Telekinesis is not available in campaign Freeform mode.
 
-Earlier discussion considered disabling Rotation in Freeform. That is superseded. Rotation is enabled in Freeform because orientation still matters for asymmetric objects, shaped gaps, and yaw-locked anchors.
-
-Story reading: Freeform mode represents debris handling and loose material movement during recovery.
+Story reading: Freeform supports precise placement around irregular shapes and infrastructure constraints. It does not grant Rect an impossible ability.
 
 Example status line:
 
@@ -135,42 +138,51 @@ Example status line:
 SIM // FREEFORM CERTIFICATION ACTIVE. CONTINUOUS PLACEMENT ENABLED.
 ```
 
-### 3.3 One mode per chamber
+### 3.3 One placement mode per campaign chamber
 
-Freeform and Grid cannot be used at the same time. A chamber is assigned exactly one mode at scene load, and that mode stays fixed until the chamber ends.
+Grid and Freeform are mutually exclusive placement regimes. A campaign chamber is assigned exactly one at scene load, and that placement mode stays fixed until the chamber ends.
 
-- `chamberMode` is a level property with one value: `Freeform` or `Grid`.
-- Rect cannot choose or switch the mode during play.
-- Mode-switch input is removed from the chamber. If a legacy toggle input is pressed, TELEMETRY reports that the mode is locked by the certification probe.
-- The assigned mode applies to every movable object in the chamber. There is no per-object mode exception.
-- A level can still override specific mode rules, such as enabling Throw in Grid, without changing the chamber mode.
-- Different chambers may use different modes; consecutive levels are free to alternate.
-- If a concept needs both regimes, it must be split into two chambers rather than one mixed-mode level.
+- `chamberMode` is a level property with one value: `Grid` or `Freeform`.
+- Rect cannot choose or switch the placement mode during play.
+- Mode-switch input is removed from campaign chambers. If a legacy toggle input is pressed, TELEMETRY reports that the placement rules are fixed by the certification probe.
+- The assigned placement mode applies to every movable object in the chamber. There is no per-object mode exception.
+- A level can override an ability default, such as enabling Throw in Grid, without changing the placement mode.
+- Different campaign chambers may use different placement modes; consecutive levels are free to alternate.
+- If a concept needs both regimes, it must be split into two chambers rather than mixing them in one campaign probe.
 
-This constraint prevents state conflicts. A freely placed object would otherwise have to be snapped, rejected, or left off-grid when switching to Grid. None of those are clean outcomes.
+### 3.4 Creative Sandbox mode
 
-### 3.4 Mode rules table
+Creative is a non-campaign tool profile available only in the Sandbox. It uses Freeform placement rules and enables all sandbox tools, including Telekinesis. Creative does not combine Grid and Freeform placement in one chamber; it grants an unrestricted tool set while keeping one placement regime.
 
-| Rule | Freeform | Grid |
-|---|---|---|
-| Placement | Continuous | Grid-respecting |
-| Floor grid indicator | Hidden | Visible |
-| Translation | Yes | Yes |
-| Rotation | Yes | Yes |
-| Throw | Yes by default | No by default, opt-in |
-| Partition | Yes | Yes |
-| Fusion | Yes | Yes |
-| Scan | Yes | Yes |
-| Blueprint | Yes | Yes |
-| Audit | Mandatory after clear | Mandatory after clear |
+- `sandboxProfile: Creative` is valid only when `isSandboxChamber` is true.
+- Creative is outside certification progression: its tools do not count as campaign unlocks, certification results, stars, or story abilities.
+- Telekinesis is disabled in all campaign chambers, including campaign Freeform. It is enabled only by the Creative Sandbox profile.
+- Object capability flags still apply. Creative makes tools available; it does not make an ineligible object eligible for an operation.
+- The player may reposition objects continuously on X, Y, and Z because Creative uses Freeform placement.
+
+### 3.5 Placement-mode rules table
+
+| Rule | Freeform | Grid | Creative Sandbox |
+|---|---|---|---|
+| Placement X/Z | Continuous | Snapped to platform grid cells | Continuous |
+| Placement Y | Continuous height | Continuous height, not grid-snapped | Continuous height |
+| Floor grid indicator | Hidden | Visible | Hidden |
+| Translation | Yes | Yes, X/Z by grid cell | Yes |
+| Rotation | Yes | Yes, discrete/grid-defined steps | Yes |
+| Throw | Yes by default | No by default, opt-in with X/Z snap on landing | Yes |
+| Partition | If unlocked/allowed | If unlocked/allowed | Available for sandbox testing |
+| Fusion | If unlocked/allowed | If unlocked/allowed | Available for sandbox testing |
+| Telekinesis | No | No | Yes |
+| Scan / Blueprint | If available | If available | Available for sandbox testing |
+| Audit | Mandatory after clear | Mandatory after clear | Not a campaign certification phase |
 
 ---
 
 ## 4. Abilities and lenses
 
-The active mechanism has seven abilities plus one mandatory evaluation phase.
+The campaign mechanism has seven abilities plus one mandatory evaluation phase. Creative Sandbox adds Telekinesis as an optional non-campaign tool; it is not part of certification or the story.
 
-Scan, Blueprint, and Audit are **non-mutating**: they do not change object state. Translation, Rotation, Throw, Partition, and Fusion are **mutating**: they change object position, orientation, or identity.
+Scan, Blueprint, and Audit are **non-mutating**: they do not change object state. Translation, Rotation, Throw, Partition, and Fusion are **mutating**: they change object position, orientation, or identity. Sandbox Telekinesis is also mutating because it changes an object's position.
 
 ### 4.1 Translation
 
@@ -182,9 +194,10 @@ Rect moves an object from one position to another.
 Translation covers:
 
 - picking up an object,
-- carrying or tethering it,
-- placing it,
-- changing its elevation where the mode allows.
+- carrying and placing it,
+- changing its elevation where the placement mode allows.
+
+Remote tethering is the sandbox-only Telekinesis tool described in §3.4, not a campaign form of Translation.
 
 It is the simplest certification primitive and is available from the first chamber.
 
@@ -418,27 +431,28 @@ State transitions:
 
 Defaults are starting rules, not permanent bans.
 
-| Ability | Baseline / unlockable | Freeform default | Grid default | Level override |
-|---|---|---:|---:|---|
-| Translation | Baseline | Yes | Yes | Not needed |
-| Rotation | Unlockable | Yes | Yes | Yes |
-| Throw | Unlockable | Yes | No | Yes |
-| Partition | Unlockable | Yes | Yes | Yes |
-| Fusion | Unlockable | Yes | Yes | Yes |
-| Scan | Baseline lens | Yes | Yes | Not needed |
-| Blueprint | Baseline lens | Yes | Yes | Not needed |
-| Audit | Mandatory phase | Always after clear | Always after clear | Emphasis only |
+| Ability | Campaign status | Freeform default | Grid default | Creative Sandbox | Level override |
+|---|---|---:|---:|---:|---|
+| Translation | Baseline | Yes | Yes, X/Z by cell and Y continuous | Yes | Not needed |
+| Rotation | Unlockable | Yes | Yes, discrete/grid-defined | Yes | Yes |
+| Throw | Unlockable | Yes | No | Yes | Yes |
+| Partition | Unlockable | Yes, if unlocked/allowed | Yes, if unlocked/allowed | Yes | Yes |
+| Fusion | Unlockable | Yes, if unlocked/allowed | Yes, if unlocked/allowed | Yes | Yes |
+| Telekinesis | Not in campaign | No | No | Yes | Sandbox-only |
+| Scan | Baseline lens | Yes | Yes | Yes | Not needed |
+| Blueprint | Baseline lens | Yes | Yes | Yes | Not needed |
+| Audit | Mandatory campaign phase | After clear | After clear | Not a certification phase | Emphasis only |
 
-An ability is usable when:
+Campaign abilities are usable when:
 
 ```text
 globally unlocked or baseline
 AND allowed by the level ability allowlist
-AND allowed by the assigned chamber mode, either by default or by level override
+AND allowed by the assigned placement mode, either by default or by level override
 AND allowed by the targeted object's own capability flags
 ```
 
-The chamber mode is fixed. A level override changes a rule inside that mode; it does not switch the chamber to the other mode.
+Creative Sandbox uses a separate profile gate. It is valid only for the Sandbox, enables the sandbox toolset including Telekinesis, and does not change the Freeform placement rules. The placement mode remains fixed for the chamber; an ability override does not switch Grid to Freeform or vice versa.
 
 Audit runs after the chamber's clear condition, regardless of the objective form. It always runs.
 
@@ -457,7 +471,7 @@ Exact scene assignment is a level-design decision. The recommended rollout is:
 | Later probes | Fusion | Recombination completes the manipulation set. |
 | Every clear | Audit | Reflection is required from the first chamber onward. |
 
-Stage names are not chapter numbers. A chapter is ordinal grouping only and owns no ability or objective. Objective forms are introduced gradually and may be combined in later chambers; ability unlock order and level usability remain separate layers.
+Stage names are not chapter numbers. A chapter is ordinal grouping only and owns no ability or objective. Objective forms are introduced gradually and may be combined in later chambers; ability unlock order and level usability remain separate layers. Telekinesis is excluded from campaign unlocks and is enabled only by the Creative Sandbox profile.
 
 ---
 
@@ -469,7 +483,9 @@ Recommended fields:
 
 | Field | Purpose |
 |---|---|
-| `chamberMode` | Exactly one value: `Grid` or `Freeform`. Fixed at scene load. |
+| `chamberMode` | Placement regime: exactly one value, `Grid` or `Freeform`, fixed at scene load. |
+| `isSandboxChamber` | Marks the non-campaign Sandbox context. It does not change placement rules by itself. |
+| `sandboxProfile` | Optional tool profile. `Creative` is valid only when `isSandboxChamber` is true; it uses Freeform placement and enables sandbox tools including Telekinesis. |
 | `objective` | Objective family or families under assessment. Several may be combined in one chamber. |
 | `clearCondition` | Authored completion condition for the chamber. Anchor lock is only one possible condition. |
 | `tutorial` | When true, teaches controls with a minimal objective and minimal Audit. Does not change `chamberMode`. |
@@ -486,13 +502,14 @@ Recommended fields:
 
 Resolution order:
 
-1. Is the ability globally unlocked or baseline?
-2. Is it in the level allowlist?
-3. Is it allowed by the assigned chamber mode?
-4. Does a level override enable or disable it inside that mode?
-5. Does the target object allow that operation?
+1. Is this a Sandbox chamber with `sandboxProfile: Creative`? If so, use the Creative toolset.
+2. Otherwise, is the ability globally unlocked or baseline?
+3. Is it in the level ability allowlist?
+4. Is it allowed by the assigned placement mode?
+5. Does a level override enable or disable it inside that placement mode?
+6. Does the target object allow that operation?
 
-If any gate fails, the action is rejected with TELEMETRY feedback. SIM may add a short one-way correction.
+The Creative profile changes tool availability only. It does not change Freeform placement rules or make object-ineligible operations valid. If any applicable gate fails, the action is rejected with TELEMETRY feedback. SIM may add a short one-way correction.
 
 ---
 
@@ -500,11 +517,12 @@ If any gate fails, the action is rejected with TELEMETRY feedback. SIM may add a
 
 ### 8.1 Mode feedback
 
-- Grid mode shows the grid indicator.
-- Freeform mode hides the grid indicator.
-- The assigned mode is announced once at chamber open with a SIM status line.
-- There is no mode-switch input. If a legacy toggle input is pressed, TELEMETRY reports that the mode is fixed by the certification probe.
-- The HUD shows the chamber mode as a fixed badge, not a toggle.
+- Grid mode shows the platform grid and indicates snapped X/Z placement; the Y height remains continuous.
+- Freeform mode hides the grid indicator and allows continuous placement on X/Y/Z.
+- The campaign placement mode is announced once at chamber open with a SIM status line.
+- There is no placement-mode switch in a campaign chamber. If a legacy toggle input is pressed, TELEMETRY reports that placement rules are fixed by the certification probe.
+- The HUD shows Grid or Freeform as a fixed placement badge, not a toggle.
+- Sandbox Creative shows a separate Creative profile label. It does not replace the Freeform placement label or appear in campaign chambers.
 
 ### 8.2 Ability feedback
 
@@ -581,10 +599,11 @@ Log tags are event categories, not speaker labels:
 
 The mechanism supports the story without adding new characters or dialogue.
 
-- **Grid mode** is the measured construction layer.
-- **Freeform mode** is the recovery and debris layer.
-- **One assigned mode per chamber** is SIM's assessment condition; Rect does not choose the rules of the probe.
-- **Abilities** are certified manipulation modules.
+- **Grid mode** is measured placement: X/Z snap to platform cells while Y remains continuous for elevation.
+- **Freeform mode** allows continuous placement on X/Y/Z without a grid.
+- **One placement mode per campaign chamber** is SIM's assessment condition; Rect does not choose the probe's placement rules.
+- **Abilities** are certification modules, gated separately from placement rules.
+- **Creative Sandbox** is a non-campaign tool profile. It uses Freeform placement and includes Telekinesis without adding it to the story or campaign progression.
 - **Progressive unlocks** are the curriculum.
 - **Per-level allowlists** are the assessment scope.
 - **Audit** is the evaluation and decision trace.
@@ -602,13 +621,14 @@ SDG 11 remains story-facing. Broken crossings, unstable structures, blocked rout
 
 This section records the current code state as design debt, not as canon changes.
 
-- `SimulationMode.Limited` roughly maps to Grid.
-- `SimulationMode.Flexible` roughly maps to Freeform.
+- `SimulationMode.Limited` roughly maps to the target Grid placement mode.
+- `SimulationMode.Flexible` currently combines freeform placement with telekinesis; the target campaign Freeform mode keeps continuous placement but removes Telekinesis.
 - Current Limited has carry, 90° rotation, throw, and placement ghost.
 - Current Flexible has free-aim telekinesis, elevation, spin, and push.
 - The tutorial's direct pickup/drop on `E` is not implemented; current Flexible uses a telekinesis tether on `E`.
-- Throw is currently available in Limited and must be disabled by default for Grid.
-- Rotation is available in both conceptual modes, matching the updated rule.
+- Throw is currently available in Limited and must be disabled by default for Grid. If enabled by a level override, landing must snap X/Z while Y remains continuous.
+- Rotation is available in both conceptual placement modes, matching the updated rule.
+- The `SandboxMode` scene exists, but it does not yet have a separate Creative profile; move Telekinesis availability into that Sandbox-only profile.
 - `InteractableObject` already has capability flags for rotation, throw, telekinesis, Partition, and Fusion.
 - The object variables in §4.9 and §4.10 are specified but not implemented.
 - Partition and Fusion are placeholder hooks only and currently emit `MODULE LOCKED`.
@@ -653,7 +673,7 @@ These are not planned for the base mechanism:
 - Gravity toggle — trivialises plates and bridges.
 - Time rewind — breaks deterministic scoring and certification logic.
 - Duplicate / clone — undermines Fusion and most placement puzzles.
-- Extra manipulation modes — Freeform and Grid already cover the core distinction.
+- Extra campaign placement regimes — Grid and Freeform cover the certification placement distinction. Creative is a Sandbox-only tool profile, not another campaign placement regime.
 
 ---
 
@@ -665,3 +685,5 @@ These are not planned for the base mechanism:
 - **v0.3 — 2026-11-23:** Added scanned properties to the base mechanism: weight, facing, and fragility. Scan reports these three values and never reports internal IDs or tags. Fragility uses energy-based impact (`0.5 * mass * relativeSpeed²`) with two authored thresholds and three runtime states (`INTACT`, `CRACKED`, `BROKEN`). Cracked is a one-mistake warning. Required broken props respawn at origin; Audit records the break; `CORE-01` is never fragile. Added §4.10 as an implementation handoff listing the object variables, readout format, and state transitions. Capacity, center of mass, hinge, conductivity, material bundle, and buoyancy remain deferred until the base game is complete.
 - **v0.4 — 2026-11-24:** Added the tutorial chamber exception. A marked tutorial chamber keeps the fixed mode, ability gates, clear, Audit, and record flow but omits the plate/bridge/core/anchor chain in favor of authored object placement. Audit is minimal and reports movement, pickup, and placement. Added the `tutorial` level configuration field and recorded the direct-pickup implementation debt.
 - **v0.5 — 2026-12-02:** Aligned with story bible v0.6. Chapters are ordinal grouping only and own no mechanic or objective. The core loop now satisfies an authored objective with an authored clear condition; anchor lock is one possible condition, not a universal chain. Added `objective` and `clearCondition` level fields, generalised Audit and reserve wording, replaced chapter-keyed unlock stages with progressive stages, broadened the literal-mechanism rule, and rewrote SDG 11 around infrastructure references with no named place.
+- **v0.6 — 2026-12-03:** Added the read-only, per-session activity log. Defined local wall-clock timestamps, a 200-entry cap, event tags, localized interface and templates, non-blocking HUD behavior, and decorative non-blocking `[WAR]` entries. Clarified that the log is transient telemetry, not story content or persistent memory.
+- **v0.7 — 2026-12-03:** Defined Grid and Freeform as placement regimes, with Grid snapping only X/Z while Y stays continuous. Separated ability availability from placement mode and added Creative as a Sandbox-only profile using Freeform placement plus the complete sandbox toolset, including Telekinesis. Explicitly excluded Telekinesis from campaign abilities and updated mode tables, level configuration, UI guidance, story connection, and implementation debt.

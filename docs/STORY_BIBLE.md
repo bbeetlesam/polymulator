@@ -1,8 +1,8 @@
 # POLYMULATOR — Base Story Bible
 
-**Canon version:** v0.8  
-**Status:** Accepted base story + two-ending canon + bilingual text rule; no record or memory channel  
-**Last updated:** 2026-12-02
+**Canon version:** v0.9  
+**Status:** Accepted base story + two-ending canon + bilingual text rule; no record channel or telekinesis in the campaign  
+**Last updated:** 2026-12-03
 
 ## 0. Authority
 
@@ -88,6 +88,7 @@ They must never be written as people.
 10. **No named organisations or operators.** The company, the extremist group, and the human behind SIM are never named in player-facing text. Only RECT / AI-1959 and SIM are named.
 11. **The shutdown countdown notice is system state.** It is a `SYSTEM` runtime notice shown as a top-right push notification. It is not a new speaker, not a message from SIM, and not a character.
 12. **Replay is a new iteration.** Returning to the level menu after either ending starts a fresh iteration. A terminated run is one iteration, not a permanent death.
+13. **No telekinesis in the campaign.** Campaign actions must remain physically plausible. Telekinesis may exist only in the non-canonical Creative Sandbox profile; it is not part of Rect's certification abilities or story.
 
 ---
 
@@ -293,3 +294,4 @@ Implementation mapping is recorded in `docs/OLD_STORY.md` §8: the story-facing 
 - **v0.6 — 2026-12-02:** Declared chapters ordinal-only with no mechanic, objective, label or narrative meaning, and removed semantic chapter subtitles from the game. Broadened the premise, mechanism rule and vocabulary so a chamber's objective is authored per level, varies, and can combine several forms — not a fixed core-to-anchor chain. Rewrote SDG 11 around infrastructure references with no named place, stated that phases govern reveal order only, replaced the per-phase mechanism table with illustrative objective families, and realigned §13 with `docs/MECHANICS.md`.
 - **v0.7 — 2026-12-02:** Removed remaining non-canonical material. Dummy plate/bridge/core/anchor readings, phase-to-mechanic assignments and the named ending objects were replaced with generic certification wording; the ending sample no longer uses dummy object IDs. Prototype, UI-display, palette, counter and file-mapping details were moved to `docs/OLD_STORY.md`, which now holds the legacy record. §7 is now strictly objective families and §13 is a short pointer.
 - **v0.8 — 2026-12-02:** Removed the Memory/record concept entirely. There is no collectible, fragment counter, `ARCHIVE` channel, or personal material anywhere in canon; glitches are incidental simulation faults that SIM may acknowledge or ignore. Story progression is linear through SIM alone, with a false final instruction under extremist control kept as author-only context. The finale keeps two endings reached by player action — certification with deployment, or erasure via expiry, leaving, or following the false instruction — with no human trace. SDG 11 is anchored in infrastructure objectives only.
+- **v0.9 — 2026-12-03:** Clarified that campaign manipulation abilities must remain physically plausible and that telekinesis may appear only in the non-canonical Creative Sandbox profile, never as part of Rect's certification or story.
