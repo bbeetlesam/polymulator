@@ -31,13 +31,11 @@ namespace Polymulator
 
         public static bool IsPointerOverInteractiveUI => interactiveHoverCount > 0;
 
-        private VisualElement modeAccentBar;
         private Label objectiveLabel;
         private Label objectiveDetailLabel;
 
         private VisualElement chamberOverlay;
         private VisualElement modalCard;
-        private VisualElement modalAccentBar;
         private VisualElement modalMetrics;
         private Label modalTitle;
         private Label modalSubtitle;
@@ -64,12 +62,10 @@ namespace Polymulator
         private Label storyTextLabel;
 
         private VisualElement fusionStageBar;
-        private VisualElement fusionStageAccent;
         private Label fusionStageTitle;
         private Label fusionStageHint;
 
         private VisualElement targetCard;
-        private VisualElement targetAccentBar;
         private Label targetNameLabel;
         private Label targetMetaLabel;
         private Label targetRotationLabel;
@@ -118,7 +114,6 @@ namespace Polymulator
         private string lastTargetName = string.Empty;
         private string lastTargetWeight = string.Empty;
         private string lastTargetRotation = string.Empty;
-        private Color lastTargetBarColor;
         private int lastClearStars = 1;
         private bool fragmentCollectedThisRun;
         private readonly Queue<LevelInfo.StoryLine> storyQueue = new Queue<LevelInfo.StoryLine>();
@@ -166,7 +161,7 @@ namespace Polymulator
             RefreshFusionStageBar();
             RefreshTargetAndPrompt(true);
 
-            string prefix = SimulationProgress.IsSpecialShowcase(SceneManager.GetActiveScene().name)
+            string prefix = SimulationProgress.IsSandboxScene(SceneManager.GetActiveScene().name)
                 ? L.T("ui.hud.start.showcase")
                 : L.T("ui.hud.start.room", levelNumberLabel);
             HandleStatusBanner(prefix + levelDisplayName, PaletteSettings.Sapphire);
@@ -246,16 +241,14 @@ namespace Polymulator
             hudRoot = root.Q<VisualElement>("hud-root");
             ApplyReduceMotionClass();
 
-            modeAccentBar = root.Q<VisualElement>("mode-accent-bar");
             objectiveLabel = root.Q<Label>("objective-label");
             objectiveDetailLabel = root.Q<Label>("objective-detail-label");
 
             chamberOverlay = root.Q<VisualElement>("chamber-overlay");
             modalCard = root.Q<VisualElement>("modal-card");
-            modalAccentBar = root.Q<VisualElement>("modal-accent-bar");
             modalMetrics = root.Q<VisualElement>("modal-metrics");
-            modalTitle = root.Q<Label>("modal-title");
-            modalSubtitle = root.Q<Label>("modal-subtitle");
+            modalTitle = modalCard?.Q<Label>("panel-title");
+            modalSubtitle = modalCard?.Q<Label>("panel-subtitle");
             modalRank = root.Q<VisualElement>("modal-rank-label");
             for (int i = 0; i < modalRankStars.Length; i++) modalRankStars[i] = root.Q<UiVectorIcon>("modal-star-" + i);
             modalRankTag = root.Q<Label>("modal-rank-tag");
@@ -285,12 +278,10 @@ namespace Polymulator
             storyTextLabel = root.Q<Label>("story-text-label");
 
             fusionStageBar = root.Q<VisualElement>("fusion-stage-bar");
-            fusionStageAccent = root.Q<VisualElement>("fusion-stage-accent");
             fusionStageTitle = root.Q<Label>("fusion-stage-title");
             fusionStageHint = root.Q<Label>("fusion-stage-hint");
 
             targetCard = root.Q<VisualElement>("target-card");
-            targetAccentBar = root.Q<VisualElement>("target-accent-bar");
             targetNameLabel = root.Q<Label>("target-name-label");
             targetMetaLabel = root.Q<Label>("target-meta-label");
             targetRotationLabel = root.Q<Label>("target-rotation-label");
@@ -609,7 +600,6 @@ namespace Polymulator
                 ? Mathf.Clamp(3.2f + currentFullLine.Length * 0.045f, 3.6f, 6.8f)
                 : 0f;
 
-            storyFeed.style.borderTopColor = SpeakerColor(currentSpeakerRaw);
             storyFeed.RemoveFromClassList("story-feed--hidden");
             UpdateStoryProgressLabel();
             RenderStoryTextWithCaret();
@@ -669,21 +659,6 @@ namespace Polymulator
             storyProgressLabel.text = L.T("ui.hud.story.next");
         }
 
-        private static Color SpeakerColor(string speaker)
-        {
-            if (string.IsNullOrEmpty(speaker)) return PaletteSettings.Sapphire;
-            if (speaker.Contains("VELA")) return PaletteSettings.Teal;
-            if (speaker.Contains("MIRA")) return PaletteSettings.Peach;
-            if (speaker.Contains("NARA")) return PaletteSettings.Sky;
-            if (speaker.Contains("HALIM")) return PaletteSettings.Rosewater;
-            if (speaker.Contains("TEPI")) return PaletteSettings.Green;
-            if (speaker.Contains("TIM")) return PaletteSettings.Teal;
-            if (speaker.Contains("RECT")) return PaletteSettings.Lavender;
-            if (speaker.Contains("DANU")) return PaletteSettings.Yellow;
-            if (speaker.Contains("SIGNAL")) return PaletteSettings.Red;
-            return PaletteSettings.Sapphire;
-        }
-
         private void HandlePartitionPerformed(InteractableObject a, InteractableObject b) => RefreshTargetAndPrompt(true);
         private void HandleFusionPerformed(InteractableObject merged) => RefreshTargetAndPrompt(true);
         private void HandleCutAxisModeChanged(PartitionAxisMode mode)
@@ -706,8 +681,6 @@ namespace Polymulator
             string pairLabel = partitionFusionController.SelectedPairLabel;
             bool valid = partitionFusionController.IsSelectedSideValid;
             Color accent = valid ? partitionFusionController.SelectedPresetAccent : PaletteSettings.Red;
-
-            if (fusionStageAccent != null) fusionStageAccent.style.backgroundColor = accent;
 
             if (fusionStageTitle != null)
             {
@@ -817,7 +790,6 @@ namespace Polymulator
                     : L.T("ui.hud.objective.chapter_complete");
                 objectiveLabel.style.color = PaletteSettings.Green;
                 SetDetail(endingController != null ? string.Empty : L.T("ui.hud.objective.core_locked"), PaletteSettings.Green);
-                if (modeAccentBar != null) modeAccentBar.style.backgroundColor = PaletteSettings.Green;
                 return;
             }
 
@@ -826,7 +798,6 @@ namespace Polymulator
                 objectiveLabel.text = L.T("ui.hud.objective.final_choice");
                 objectiveLabel.style.color = PaletteSettings.Text;
                 SetDetail(L.T("ui.hud.objective.final_paths"), PaletteSettings.Teal);
-                if (modeAccentBar != null) modeAccentBar.style.backgroundColor = PaletteSettings.Teal;
                 return;
             }
 
@@ -859,8 +830,7 @@ namespace Polymulator
                         activeCount, totalPlates, activeCount, totalSteps);
                     objectiveLabel.style.color = PaletteSettings.Green;
                     SetDetail(L.T("ui.hud.objective.bring_core"), PaletteSettings.Green);
-                    if (modeAccentBar != null) modeAccentBar.style.backgroundColor = PaletteSettings.Green;
-                }
+                    }
                 else
                 {
                     objectiveLabel.text = L.T("ui.hud.objective.plates",
@@ -893,23 +863,20 @@ namespace Polymulator
                             PaletteSettings.Teal);
                     }
 
-                    if (modeAccentBar != null) modeAccentBar.style.backgroundColor = PaletteSettings.Teal;
-                }
+                    }
                 return;
             }
 
             objectiveLabel.text = L.T("ui.hud.objective.lock_core");
             objectiveLabel.style.color = PaletteSettings.Text;
             SetDetail(string.Empty, PaletteSettings.Teal);
-            if (modeAccentBar != null) modeAccentBar.style.backgroundColor = PaletteSettings.Teal;
         }
 
-        private void HandleStatusBanner(string message, Color color)
+        private void HandleStatusBanner(string message, Color _)
         {
             if (statusToast == null || statusToastLabel == null) return;
 
             statusToastLabel.text = message;
-            statusToast.style.borderTopColor = color;
 
             statusToast.RemoveFromClassList("status-toast--hidden");
             toastTimer = 2.2f;
@@ -1153,8 +1120,6 @@ namespace Polymulator
             if (modalCard != null) modalCard.RemoveFromClassList("modal-card--ending");
             if (endingEpilogueBox != null) endingEpilogueBox.AddToClassList("ending-epilogue-box--hidden");
 
-            if (modalAccentBar != null)
-                modalAccentBar.style.backgroundColor = completed ? PaletteSettings.Green : PaletteSettings.Sapphire;
             if (modalTitle != null)
                 modalTitle.text = completed
                     ? L.T("ui.hud.overlay.cleared_title", levelNumberLabel)
@@ -1236,15 +1201,7 @@ namespace Polymulator
             storyShowing = false;
             storyTyping = false;
             if (storyFeed != null) storyFeed.AddToClassList("story-feed--hidden");
-            Color accent = outcome.path switch
-            {
-                EndingPath.Archivist => PaletteSettings.Teal,
-                EndingPath.Restoration => PaletteSettings.Sapphire,
-                _ => PaletteSettings.Lavender
-            };
-
             if (modalCard != null) modalCard.AddToClassList("modal-card--ending");
-            if (modalAccentBar != null) modalAccentBar.style.backgroundColor = accent;
             if (modalTitle != null) modalTitle.text = outcome.title;
             if (modalSubtitle != null) modalSubtitle.text = outcome.badge;
             if (modalRank != null) modalRank.AddToClassList("modal-rank--hidden");
@@ -1397,18 +1354,11 @@ namespace Polymulator
                 ? L.T("ui.hud.target.rotation", Mathf.Repeat(Mathf.Round(activeObj.transform.eulerAngles.y), 360f))
                 : string.Empty;
 
-            bool isFlexible = modeController != null && modeController.IsFlexible;
-            Color modeColor = isFlexible ? PaletteSettings.ModeFlexible : PaletteSettings.ModeLimited;
-            Color barColor = showTargetCard
-                ? (activeObj.HasAssignedColor ? activeObj.AssignedColor : modeColor)
-                : PaletteSettings.Overlay0;
-
             if (!force &&
                 showTargetCard == lastTargetVisible &&
                 objName == lastTargetName &&
                 weightText == lastTargetWeight &&
-                rotationText == lastTargetRotation &&
-                barColor == lastTargetBarColor)
+                rotationText == lastTargetRotation)
             {
                 return;
             }
@@ -1417,7 +1367,6 @@ namespace Polymulator
             lastTargetName = objName;
             lastTargetWeight = weightText;
             lastTargetRotation = rotationText;
-            lastTargetBarColor = barColor;
 
             targetCard.EnableInClassList("target-card--hidden", !showTargetCard);
             if (!showTargetCard) return;
@@ -1435,7 +1384,6 @@ namespace Polymulator
                 targetRotationLabel.style.display = hasRotation ? DisplayStyle.Flex : DisplayStyle.None;
                 if (hasRotation) targetRotationLabel.text = rotationText;
             }
-            if (targetAccentBar != null) targetAccentBar.style.backgroundColor = barColor;
         }
 
         private static void RegisterInteractiveHover(VisualElement el)

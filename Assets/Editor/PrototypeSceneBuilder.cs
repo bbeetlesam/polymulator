@@ -564,7 +564,7 @@ namespace Polymulator.EditorTools
                 case CampaignLevelCatalog.ChapterTheme.Rotasi: return m.accentMaroon;
                 case CampaignLevelCatalog.ChapterTheme.Rekonstruksi: return m.accentTeal;
                 case CampaignLevelCatalog.ChapterTheme.Badai: return m.accentGreen;
-                case CampaignLevelCatalog.ChapterTheme.Showcase: return m.accentLavender;
+                case CampaignLevelCatalog.ChapterTheme.Sandbox: return m.accentLavender;
                 default: return m.accentLimited;
             }
         }
@@ -577,7 +577,7 @@ namespace Polymulator.EditorTools
                 case CampaignLevelCatalog.ChapterTheme.Rotasi: return PaletteSettings.Maroon;
                 case CampaignLevelCatalog.ChapterTheme.Rekonstruksi: return PaletteSettings.Teal;
                 case CampaignLevelCatalog.ChapterTheme.Badai: return PaletteSettings.Flamingo;
-                case CampaignLevelCatalog.ChapterTheme.Showcase: return PaletteSettings.Teal;
+                case CampaignLevelCatalog.ChapterTheme.Sandbox: return PaletteSettings.Teal;
                 default: return PaletteSettings.Sapphire;
             }
         }

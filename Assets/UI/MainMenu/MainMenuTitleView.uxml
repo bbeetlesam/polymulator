@@ -39,7 +39,7 @@
                 <ui:Label name="btn-enter-label" text="" class="cta-label" picking-mode="Ignore" />
             </ui:Button>
             <poly:LocalizedButton loc-key="ui.menu.buttons.chapters" name="btn-chapters" class="loc-text nav-row-btn" />
-            <poly:LocalizedButton loc-key="ui.menu.buttons.showcase" name="btn-title-showcase" class="loc-text nav-row-btn" />
+            <poly:LocalizedButton loc-key="ui.menu.buttons.showcase" name="btn-title-sandbox" class="loc-text nav-row-btn" />
             <ui:Button name="btn-title-settings" class="loc-text nav-row-btn" text="">
                 <poly:UiVectorIcon icon-kind="Settings" class="row-icon" picking-mode="Ignore" />
                 <poly:LocalizedText loc-key="ui.menu.settings.title" class="loc-text row-label" picking-mode="Ignore" />

@@ -16,6 +16,7 @@ namespace Polymulator
         private Button btnRibbonBack;
 
         private VisualElement chamberPreviewCard;
+        private VisualElement previewDock;
         private Label chapterFooterLabel;
         private Label previewTitleLabel;
         private readonly UiVectorIcon[] previewStars = new UiVectorIcon[3];
@@ -307,11 +308,11 @@ namespace Polymulator
 
 
 
-        private void LaunchShowcase()
+        private void LaunchSandbox()
         {
             if (state == MenuState.Done || settingsOpen) return;
             selectedChapter = 5;
-            LaunchChamber(SimulationProgress.ShowcaseSceneName);
+            LaunchChamber(SimulationProgress.SandboxSceneName);
         }
 
 

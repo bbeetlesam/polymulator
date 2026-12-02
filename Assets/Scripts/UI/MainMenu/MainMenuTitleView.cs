@@ -24,7 +24,7 @@ namespace Polymulator
         private Label btnEnterLabel;
         private Button btnEnter;
         private Button btnChapters;
-        private Button btnTitleShowcase;
+        private Button btnTitleSandbox;
         private Button btnTitleSettings;
         private Button btnShutdown;
         private Button[] titleNavButtons;
@@ -64,7 +64,7 @@ namespace Polymulator
             {
                 case 0: BeginMenuToLevelTransition(); break;
                 case 1: OpenSettings(btnTitleSettings); break;
-                case 2: LaunchShowcase(); break;
+                case 2: LaunchSandbox(); break;
                 case 3: BeginShutdown(); break;
             }
         }

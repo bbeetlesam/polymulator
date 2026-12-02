@@ -5,11 +5,11 @@ namespace Polymulator.EditorTools
 {
     /// <summary>
     /// Authoritative level catalog covering Chapters 1-5 of Kota Tepi (14 chambers)
-    /// plus the always-unlocked Special Showcase chamber (LevelShowcase).
+    /// plus the always-unlocked Sandbox chamber (SandboxMode).
     /// </summary>
     public static class CampaignLevelCatalog
     {
-        public enum ChapterTheme { Translasi, Elevasi, Rotasi, Badai, Rekonstruksi, Showcase }
+        public enum ChapterTheme { Translasi, Elevasi, Rotasi, Badai, Rekonstruksi, Sandbox }
 
         public struct PlatformSpec
         {
@@ -92,7 +92,7 @@ namespace Polymulator.EditorTools
             public bool allowPartition;
             public bool allowFusion;
             public bool isEndingChamber;
-            public bool isShowcaseChamber;
+            public bool isSandboxChamber;
 
             public Vector3 playerSpawnGrid;
             public Vector3 anchorGrid;
@@ -138,7 +138,7 @@ namespace Polymulator.EditorTools
                 Build3_1(), Build3_2(), Build3_3(),
                 Build4_1(), Build4_2(), Build4_3(),
                 Build5_1(), Build5_2(),
-                BuildShowcase()
+                BuildSandbox()
             };
         }
 
@@ -869,18 +869,18 @@ namespace Polymulator.EditorTools
         };
 
         // =====================================================================
-        // SPECIAL SHOWCASE — LEVEL SHOWCASE (Semua Mekanik Terbuka Untuk Demo)
+        // SPECIAL SANDBOX — SANDBOX MODE (Semua Mekanik Terbuka Untuk Demo)
         // =====================================================================
 
-        private static LevelSpec BuildShowcase() => new LevelSpec
+        private static LevelSpec BuildSandbox() => new LevelSpec
         {
             chapter = 0, level = 0,
-            customSceneName = SimulationProgress.ShowcaseSceneName,
+            customSceneName = SimulationProgress.SandboxSceneName,
             title = "Ruang Showcase: Semua Mekanik",
             chapterSubtitle = "SPECIAL SHOWCASE  •  SEMUA FITUR",
-            districtLabel = "SANDBOX & DEMO", theme = ChapterTheme.Showcase, parActions = 8,
+            districtLabel = "SANDBOX & DEMO", theme = ChapterTheme.Sandbox, parActions = 8,
             allowFusion = true, allowPartition = true,
-            isShowcaseChamber = true,
+            isSandboxChamber = true,
             addPianoRoomProp = true,
             requireFacingAngle = true, requiredFacingYaw = 0f, coreStartYaw = 90f,
             playerSpawnGrid = new Vector3(0f, 0.05f, -7.2f),

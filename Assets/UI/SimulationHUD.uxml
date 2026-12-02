@@ -1,23 +1,22 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:poly="Polymulator" editor-extension-mode="False">
     <Style src="SimulationHUD.uss" />
+    <Style src="/Assets/UI/Shared/SurfacePanel.uss" />
     <ui:VisualElement name="hud-root" class="hud-root" picking-mode="Ignore">
 
         <!-- Top Row: Objective Status | Toast | Contextual Object Card -->
         <ui:VisualElement name="hud-top-row" class="hud-top-row" picking-mode="Ignore">
-            <ui:VisualElement name="identity-card" class="hud-card identity-card" picking-mode="Ignore">
-                <ui:VisualElement name="mode-accent-bar" class="card-top-rule" picking-mode="Ignore" />
+            <poly:SurfacePanel name="identity-card" class="surface-panel--titleless identity-card" picking-mode="Ignore" bg-role="Base" bg-opacity="1" border-role="Surface0" border-size="3" border-radius="0">
                 <ui:VisualElement class="identity-content" picking-mode="Ignore">
                     <ui:Label name="objective-label" text="" class="objective-line" picking-mode="Ignore" />
                     <ui:Label name="objective-detail-label" text="" class="objective-detail-line" picking-mode="Ignore" />
                 </ui:VisualElement>
-            </ui:VisualElement>
+            </poly:SurfacePanel>
 
-            <ui:VisualElement name="status-toast" class="status-toast status-toast--hidden" picking-mode="Ignore">
+            <poly:SurfacePanel name="status-toast" class="surface-panel--titleless status-toast status-toast--hidden" picking-mode="Ignore" bg-role="Base" bg-opacity="1" border-role="Surface0" border-size="3" border-radius="0">
                 <ui:Label name="status-toast-label" text="" class="status-toast-label" picking-mode="Ignore" />
-            </ui:VisualElement>
+            </poly:SurfacePanel>
 
-            <ui:VisualElement name="target-card" class="hud-card target-card target-card--hidden" picking-mode="Ignore">
-                <ui:VisualElement name="target-accent-bar" class="card-top-rule" picking-mode="Ignore" />
+            <poly:SurfacePanel name="target-card" class="surface-panel--titleless target-card target-card--hidden" picking-mode="Ignore" bg-role="Base" bg-opacity="1" border-role="Surface0" border-size="3" border-radius="0">
                 <ui:VisualElement class="target-content" picking-mode="Ignore">
                     <ui:Label name="target-name-label" text="" class="target-name-label" picking-mode="Ignore" />
                     <ui:VisualElement class="target-metric-row" picking-mode="Ignore">
@@ -29,12 +28,12 @@
                         <poly:UiVectorIcon icon-kind="Rotasi" class="target-metric-icon" picking-mode="Ignore" />
                     </ui:VisualElement>
                 </ui:VisualElement>
-            </ui:VisualElement>
+            </poly:SurfacePanel>
         </ui:VisualElement>
 
         <!-- Bottom Row: Collapsible Controls | Story + Fusing Stage + Ability Dock | Spacer -->
         <ui:VisualElement name="hud-bottom-row" class="hud-bottom-row" picking-mode="Ignore">
-            <ui:VisualElement name="controls-card" class="hud-card controls-card" picking-mode="Ignore">
+            <poly:SurfacePanel name="controls-card" class="surface-panel--titleless controls-card" picking-mode="Ignore" bg-role="Base" bg-opacity="1" border-role="Surface0" border-size="3" border-radius="0">
                 <ui:VisualElement class="controls-content" picking-mode="Ignore">
                     <ui:VisualElement class="controls-header-row" picking-mode="Ignore">
                         <poly:LocalizedText loc-key="ui.hud.controls.title" class="loc-text controls-header" picking-mode="Ignore" />
@@ -77,23 +76,24 @@
                         <poly:LocalizedText loc-key="ui.hud.controls.pause" class="loc-text control-desc" picking-mode="Ignore" />
                     </ui:VisualElement>
                 </ui:VisualElement>
-            </ui:VisualElement>
+            </poly:SurfacePanel>
 
             <ui:VisualElement class="bottom-center-stack" picking-mode="Ignore">
-                <ui:VisualElement name="story-feed" class="story-feed story-feed--hidden">
-                    <ui:Label name="story-text-label" text="" class="story-text" picking-mode="Ignore" />
-                    <ui:VisualElement class="story-footer-row" picking-mode="Ignore">
-                        <ui:Label name="story-progress-label" text="" class="story-progress" picking-mode="Ignore" />
+                <poly:SurfacePanel name="story-feed" class="surface-panel--titleless story-feed story-feed--hidden" bg-role="Base" bg-opacity="1" border-role="Surface0" border-size="3" border-radius="0">
+                    <ui:VisualElement class="story-content" picking-mode="Ignore">
+                        <ui:Label name="story-text-label" text="" class="story-text" picking-mode="Ignore" />
+                        <ui:VisualElement class="story-footer-row" picking-mode="Ignore">
+                            <ui:Label name="story-progress-label" text="" class="story-progress" picking-mode="Ignore" />
+                        </ui:VisualElement>
                     </ui:VisualElement>
-                </ui:VisualElement>
+                </poly:SurfacePanel>
 
-                <ui:VisualElement name="fusion-stage-bar" class="fusion-stage-bar fusion-stage-bar--hidden" picking-mode="Ignore">
-                    <ui:VisualElement name="fusion-stage-accent" class="card-top-rule" picking-mode="Ignore" />
+                <poly:SurfacePanel name="fusion-stage-bar" class="surface-panel--titleless fusion-stage-bar fusion-stage-bar--hidden" picking-mode="Ignore" bg-role="Base" bg-opacity="1" border-role="Surface0" border-size="3" border-radius="0">
                     <ui:VisualElement class="fusion-stage-content" picking-mode="Ignore">
                         <ui:Label name="fusion-stage-title" text="" class="fusion-stage-title" picking-mode="Ignore" />
                         <ui:Label name="fusion-stage-hint" text="" class="fusion-stage-hint" picking-mode="Ignore" />
                     </ui:VisualElement>
-                </ui:VisualElement>
+                </poly:SurfacePanel>
 
                 <ui:VisualElement name="ability-dock" class="ability-dock" picking-mode="Ignore">
                     <ui:VisualElement name="slot-translasi" class="ability-slot ability-slot--active" picking-mode="Ignore">
@@ -135,10 +135,7 @@
 
         <!-- Modal Overlay: Pause, Chamber Clear, Settings, Ending Epilogue -->
         <ui:VisualElement name="chamber-overlay" class="chamber-overlay chamber-overlay--hidden">
-            <ui:VisualElement name="modal-card" class="modal-card">
-                <ui:VisualElement name="modal-accent-bar" class="modal-top-bar" picking-mode="Ignore" />
-                <ui:Label name="modal-subtitle" text="" class="modal-subtitle" picking-mode="Ignore" />
-                <ui:Label name="modal-title" text="" class="modal-title" picking-mode="Ignore" />
+            <poly:SurfacePanel name="modal-card" class="modal-card">
                 <ui:VisualElement name="modal-rank-label" class="modal-rank modal-rank--hidden" picking-mode="Ignore">
                     <poly:UiVectorIcon name="modal-star-0" icon-kind="StarOutline" class="modal-rank-star" picking-mode="Ignore" />
                     <poly:UiVectorIcon name="modal-star-1" icon-kind="StarOutline" class="modal-rank-star" picking-mode="Ignore" />
@@ -205,7 +202,7 @@
                     <ui:Button name="btn-replay" text="" class="modal-btn" />
                     <ui:Button name="btn-mainmenu" text="" class="modal-btn modal-btn--subtle" />
                 </ui:VisualElement>
-            </ui:VisualElement>
+            </poly:SurfacePanel>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

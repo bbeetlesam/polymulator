@@ -6,7 +6,7 @@
     <ui:VisualElement name="credits-content" class="credits-content">
         <ui:Label text="Samudra Azriel Pradana" class="credits-name" picking-mode="Ignore" />
         <ui:Label text="Mahdi Habibi" class="credits-name" picking-mode="Ignore" />
-        <ui:Label text="Farah Wahida Putri" class="credits-name" picking-mode="Ignore" />
+        <ui:Label text="Farah Wahida Rizkia Putri" class="credits-name" picking-mode="Ignore" />
 
         <ui:VisualElement class="credits-actions">
             <ui:Button name="btn-credits-github" text="GitHub" class="modal-btn modal-btn--primary" />

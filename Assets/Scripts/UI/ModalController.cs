@@ -3,34 +3,29 @@ using UnityEngine.UIElements;
 namespace Polymulator
 {
     /// <summary>
-    /// Reusable UI Toolkit modal shell. Owns visibility, title/subtitle and the content slot;
-    /// the caller supplies the content template and handles key/escape policy.
+    /// Reusable UI Toolkit modal wrapper. Owns the dim overlay; the SurfacePanelController
+    /// owns the card's title, subtitle and content. Key/escape policy stays with the caller.
     /// </summary>
     public sealed class ModalController
     {
+        private readonly SurfacePanelController panel = new SurfacePanelController();
         private VisualElement overlay;
-        private VisualElement content;
-        private Label titleLabel;
-        private Label subtitleLabel;
 
         public bool IsOpen { get; private set; }
 
         public void Bind(VisualElement root)
         {
             overlay = root.Q<VisualElement>("modal-overlay");
-            content = root.Q<VisualElement>("modal-content");
-            titleLabel = root.Q<Label>("modal-title");
-            subtitleLabel = root.Q<Label>("modal-subtitle");
+            panel.Bind(overlay);
         }
 
         public void Open(VisualElement contentElement, string title, string subtitle)
         {
-            if (overlay == null || content == null) return;
+            if (overlay == null) return;
 
-            content.Clear();
-            if (contentElement != null) content.Add(contentElement);
-            if (titleLabel != null) titleLabel.text = title ?? string.Empty;
-            if (subtitleLabel != null) subtitleLabel.text = subtitle ?? string.Empty;
+            panel.SetContent(contentElement);
+            panel.SetTitle(title);
+            panel.SetSubtitle(subtitle);
 
             overlay.RemoveFromClassList("modal-overlay--hidden");
             IsOpen = true;

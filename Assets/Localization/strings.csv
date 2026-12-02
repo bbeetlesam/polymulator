@@ -389,3 +389,5 @@ ui.mode.partition_locked,PARTITION [1] is not active in this chapter,PARTITION [
 ui.object.cannot_tether,{0} CANNOT BE TETHERED,{0} CANNOT BE TETHERED
 ui.object.returned,{0} returned to the test chamber,{0} dikembalikan ke ruang uji
 ui.object.static_anchor,{0} IS STATIC ANCHOR,{0} IS STATIC ANCHOR
+ui.menu.loading.level,Loading up level {0} - {1},Memuat level {0} - {1}
+ui.menu.loading.sandbox,Loading up Sandbox mode,Memuat mode Sandbox

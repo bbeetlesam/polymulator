@@ -403,6 +403,8 @@ MonoBehaviour:
   - ui.object.cannot_tether
   - ui.object.returned
   - ui.object.static_anchor
+  - ui.menu.loading.level
+  - ui.menu.loading.sandbox
   texts:
   - TRANSLASI
   - ELEVASI
@@ -794,3 +796,5 @@ MonoBehaviour:
   - '{0} CANNOT BE TETHERED'
   - '{0} dikembalikan ke ruang uji'
   - '{0} IS STATIC ANCHOR'
+  - Memuat level {0} - {1}
+  - Memuat mode Sandbox

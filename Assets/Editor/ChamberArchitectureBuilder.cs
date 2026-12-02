@@ -44,47 +44,6 @@ namespace Polymulator.EditorTools
             BuildChapterSpecificSetDressing(archRoot, am, platformMidMat, theme, gridUnit);
         }
 
-        public static void BuildMainMenuShowcase(
-            Transform env,
-            Material floorMat,
-            Material plinthMat,
-            Material platformLowMat,
-            Material darkMat,
-            Material trimMetalMat,
-            Material accentTeal,
-            Material accentSapphire,
-            float gridUnit)
-        {
-            ArchMats am = PrepareArchAssets(platformLowMat, darkMat, trimMetalMat, accentSapphire, plinthMat);
-            Transform root = CreateGroup("Diorama Architecture", env);
-
-            Box(root, "Showcase Floor", am.chamferSlab, floorMat, new Vector3(0f, -0.25f, 0f), new Vector3(14f, 0.5f, 14f), gridUnit);
-            Box(root, "Showcase Sub-Base", am.chamferSlab, plinthMat, new Vector3(0f, -0.82f, 0f), new Vector3(14.8f, 0.85f, 14.8f), gridUnit);
-
-            for (int i = -2; i <= 2; i++)
-            {
-                float pos = i * 2.8f;
-                Box(root, "Wall Panel N " + i, am.chamferSlab, platformLowMat, new Vector3(pos, 3.2f, 7.2f), new Vector3(2.65f, 6.4f, 0.5f), gridUnit);
-                Box(root, "Wall Panel E " + i, am.chamferSlab, platformLowMat, new Vector3(7.2f, 3.2f, pos), new Vector3(0.5f, 6.4f, 2.65f), gridUnit);
-            }
-
-            float[] pilasterOffsets = { -4.2f, 0f, 4.2f };
-            foreach (float p in pilasterOffsets)
-            {
-                Box(root, "Pilaster N " + p, am.chamferCube, darkMat, new Vector3(p, 3.4f, 6.95f), new Vector3(0.55f, 6.9f, 0.72f), gridUnit);
-                Box(root, "Pilaster E " + p, am.chamferCube, darkMat, new Vector3(6.95f, 3.4f, p), new Vector3(0.72f, 6.9f, 0.55f), gridUnit);
-            }
-
-            Box(root, "Corner Slit Light", am.chamferCube, accentTeal, new Vector3(6.75f, 2.8f, 6.75f), new Vector3(0.14f, 4.8f, 0.14f), gridUnit);
-            Box(root, "Booth Frame", am.chamferCube, trimMetalMat, new Vector3(-1.4f, 4.3f, 6.85f), new Vector3(4.2f, 1.85f, 0.35f), gridUnit);
-            Box(root, "Booth Back Glow", am.chamferSlab, am.warmWindow, new Vector3(-1.4f, 4.3f, 7.05f), new Vector3(3.8f, 1.45f, 0.10f), gridUnit);
-
-            Box(root, "Overhead Beam N", am.steelTruss, trimMetalMat, new Vector3(0f, 6.3f, 5.2f), new Vector3(13.5f, 0.48f, 0.65f), gridUnit);
-            GameObject shaft = MeshGo(root, "Menu Skylight Shaft", am.lightShaftCone, am.beamCool,
-                new Vector3(0.4f, 0.02f, 0.8f) * gridUnit, Quaternion.Euler(14f, 28f, -12f), new Vector3(2.8f, 7.6f, 2.8f) * gridUnit);
-            shaft.isStatic = false;
-        }
-
         private static ArchMats PrepareArchAssets(
             Material wallPanel, Material darkSteel, Material trimMetal, Material chapterAccent, Material trenchFloor)
         {
@@ -361,7 +320,7 @@ namespace Polymulator.EditorTools
                         new Vector3(-11.8f, 0f, 11.8f) * gu, 0f, gu * 1.15f);
                     break;
 
-                case CampaignLevelCatalog.ChapterTheme.Showcase:
+                case CampaignLevelCatalog.ChapterTheme.Sandbox:
                     PlaceFbxProp(g, "Showcase Pasar NW", "PasarStall.fbx",
                         new[] { ("Pasar_Frame", am.darkSteel), ("Pasar_Awning", am.warmWindow), ("Pasar_Lantern", objLight) },
                         new Vector3(-11.6f, 0f, 11.6f) * gu, 0f, gu * 1.05f);

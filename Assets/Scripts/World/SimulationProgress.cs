@@ -5,7 +5,7 @@ namespace Polymulator
 {
     /// <summary>
     /// Persistent campaign progression backed by PlayerPrefs tracking cleared levels,
-    /// best star ratings, collected memory fragments, showcase access, and chosen ending.
+    /// best star ratings, collected memory fragments, sandbox access, and chosen ending.
     /// </summary>
     public static class SimulationProgress
     {
@@ -25,7 +25,7 @@ namespace Polymulator
             }
         }
 
-        public const string ShowcaseSceneName = "LevelShowcase";
+        public const string SandboxSceneName = "SandboxMode";
         public const string EndingSceneName = "Level5.2";
 
         public static readonly string[] ChapterNames =
@@ -93,9 +93,9 @@ namespace Polymulator
             PlayerPrefs.Save();
         }
 
-        public static bool IsSpecialShowcase(string sceneName)
+        public static bool IsSandboxScene(string sceneName)
         {
-            return string.Equals(sceneName, ShowcaseSceneName, StringComparison.OrdinalIgnoreCase);
+            return string.Equals(sceneName, SandboxSceneName, StringComparison.OrdinalIgnoreCase);
         }
 
         public static bool IsEndingScene(string sceneName)
@@ -126,13 +126,13 @@ namespace Polymulator
             {
                 if (HasFragment(Catalog[i].sceneName)) total++;
             }
-            if (HasFragment(ShowcaseSceneName)) total++;
+            if (HasFragment(SandboxSceneName)) total++;
             return total;
         }
 
         public static bool IsUnlocked(string sceneName)
         {
-            if (IsSpecialShowcase(sceneName)) return true;
+            if (IsSandboxScene(sceneName)) return true;
             for (int i = 0; i < Catalog.Length; i++)
             {
                 if (Catalog[i].sceneName == sceneName) return IsUnlocked(Catalog[i].chapter, Catalog[i].level);
@@ -163,7 +163,7 @@ namespace Polymulator
 
         public static string GetNextSceneName(string currentScene)
         {
-            if (IsSpecialShowcase(currentScene)) return string.Empty;
+            if (IsSandboxScene(currentScene)) return string.Empty;
             for (int i = 0; i < Catalog.Length - 1; i++)
             {
                 if (Catalog[i].sceneName == currentScene) return Catalog[i + 1].sceneName;
@@ -220,9 +220,9 @@ namespace Polymulator
                 PlayerPrefs.DeleteKey(KeyStarsPrefix + id);
                 PlayerPrefs.DeleteKey(KeyFragPrefix + id);
             }
-            PlayerPrefs.DeleteKey(KeyClearedPrefix + ShowcaseSceneName);
-            PlayerPrefs.DeleteKey(KeyStarsPrefix + ShowcaseSceneName);
-            PlayerPrefs.DeleteKey(KeyFragPrefix + ShowcaseSceneName);
+            PlayerPrefs.DeleteKey(KeyClearedPrefix + SandboxSceneName);
+            PlayerPrefs.DeleteKey(KeyStarsPrefix + SandboxSceneName);
+            PlayerPrefs.DeleteKey(KeyFragPrefix + SandboxSceneName);
             PlayerPrefs.DeleteKey(KeyDemoUnlock);
             PlayerPrefs.DeleteKey(KeyEnding);
             PlayerPrefs.SetInt(KeyIteration, 127);

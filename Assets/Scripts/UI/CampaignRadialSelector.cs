@@ -429,12 +429,6 @@ namespace Polymulator
             };
         }
 
-        private static Vector2 PolarPoint(Vector2 center, float radius, float angle)
-        {
-            float radians = angle * Mathf.Deg2Rad;
-            return center + new Vector2(Mathf.Sin(radians), -Mathf.Cos(radians)) * radius;
-        }
-
         private float TotalLevels()
         {
             int total = 0;
@@ -485,18 +479,18 @@ namespace Polymulator
         private void AddWedge(Painter2D painter, RadialGeometry geo, float start, float end, float inner, float outer)
         {
             int steps = Mathf.Max(2, Mathf.CeilToInt((end - start) / 2f));
-            Vector2 point = PolarPoint(geo.Center, outer, start);
+            Vector2 point = RadialDrawing.PolarPoint(geo.Center, outer, start);
             painter.BeginPath();
             painter.MoveTo(point);
             for (int i = 1; i <= steps; i++)
             {
                 float angle = Mathf.Lerp(start, end, i / (float)steps);
-                painter.LineTo(PolarPoint(geo.Center, outer, angle));
+                painter.LineTo(RadialDrawing.PolarPoint(geo.Center, outer, angle));
             }
             for (int i = steps; i >= 0; i--)
             {
                 float angle = Mathf.Lerp(start, end, i / (float)steps);
-                painter.LineTo(PolarPoint(geo.Center, inner, angle));
+                painter.LineTo(RadialDrawing.PolarPoint(geo.Center, inner, angle));
             }
             painter.ClosePath();
         }
@@ -505,26 +499,19 @@ namespace Polymulator
         {
             int steps = Mathf.Max(2, Mathf.CeilToInt((end - start) / 2f));
             painter.BeginPath();
-            painter.MoveTo(PolarPoint(geo.Center, radius, start));
+            painter.MoveTo(RadialDrawing.PolarPoint(geo.Center, radius, start));
             for (int i = 1; i <= steps; i++)
             {
                 float angle = Mathf.Lerp(start, end, i / (float)steps);
-                painter.LineTo(PolarPoint(geo.Center, radius, angle));
+                painter.LineTo(RadialDrawing.PolarPoint(geo.Center, radius, angle));
             }
         }
 
         private void AddRadialLine(Painter2D painter, RadialGeometry geo, float angle, float inner, float outer)
         {
             painter.BeginPath();
-            painter.MoveTo(PolarPoint(geo.Center, inner, angle));
-            painter.LineTo(PolarPoint(geo.Center, outer, angle));
-        }
-
-        private static Color WithAlpha(Color color, float alpha)
-        {
-            Color result = color;
-            result.a = alpha;
-            return result;
+            painter.MoveTo(RadialDrawing.PolarPoint(geo.Center, inner, angle));
+            painter.LineTo(RadialDrawing.PolarPoint(geo.Center, outer, angle));
         }
 
         private enum PieLevelState
@@ -553,7 +540,7 @@ namespace Polymulator
                 case PieLevelState.Current: return PaletteSettings.Lavender;
                 case PieLevelState.LockedChapter: return PaletteSettings.Surface0;
                 case PieLevelState.LockedInUnlocked: return PaletteSettings.Surface1;
-                default: return WithAlpha(PaletteSettings.Subtext0, 0.2f);
+                default: return RadialDrawing.WithAlpha(PaletteSettings.Subtext0, 0.2f);
             }
         }
 
@@ -586,7 +573,7 @@ namespace Polymulator
             AddWedge(painter, geo, start, end, geo.ArcInner, outer);
             painter.fillColor = chapter.Locked
                 ? PaletteSettings.Surface0
-                : WithAlpha(PaletteSettings.Subtext0, 0.2f);
+                : RadialDrawing.WithAlpha(PaletteSettings.Subtext0, 0.2f);
             painter.Fill();
 
             if (!chapter.Locked && chapterProgress[arrayIndex] > 0f)
@@ -860,7 +847,7 @@ namespace Polymulator
                     if (!visible) continue;
 
                     float mid = angle + geo.GapHalf + (l + 0.5f) * insetSpan;
-                    Vector2 point = PolarPoint(geo.Center, labelRadius, mid);
+                    Vector2 point = RadialDrawing.PolarPoint(geo.Center, labelRadius, mid);
                     level.Label.style.left = Mathf.Clamp(point.x - 20f * geo.Scale, 0f, contentRect.width - 40f * geo.Scale);
                     level.Label.style.top = Mathf.Clamp(point.y - 14f * geo.Scale, 0f, contentRect.height - 28f * geo.Scale);
                     PieLevelState state = StateOf(chapter, level);
@@ -888,7 +875,7 @@ namespace Polymulator
                         continue;
                     }
 
-                    Vector2 iconPoint = PolarPoint(geo.Center, (geo.ArcInner + geo.Outer) * 0.5f, mid);
+                    Vector2 iconPoint = RadialDrawing.PolarPoint(geo.Center, (geo.ArcInner + geo.Outer) * 0.5f, mid);
                     level.Icon.style.left = iconPoint.x;
                     level.Icon.style.top = iconPoint.y;
                     level.Icon.style.opacity = chapterGrowth[c];
