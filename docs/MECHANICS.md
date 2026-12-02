@@ -1,15 +1,15 @@
 # POLYMULATOR — Mechanics Canon
 
-**Mechanics version:** v0.4  
-**Status:** Accepted base mechanism + runtime-reserve final chamber + scanned properties + tutorial chamber exception  
-**Last updated:** 2026-11-24  
+**Mechanics version:** v0.5  
+**Status:** Accepted base mechanism + variable authored objectives + runtime-reserve final chamber + scanned properties  
+**Last updated:** 2026-12-02  
 **Related story canon:** [`docs/STORY_BIBLE.md`](./STORY_BIBLE.md)
 
 ## 0. Authority and scope
 
 This file is the source of truth for POLYMULATOR's **mechanism design**.
 
-`docs/STORY_BIBLE.md` remains the source of truth for story, characters, language, fragments, and SDG placement. If a mechanic note here touches story, it does so only as a bridge between the two documents.
+`docs/STORY_BIBLE.md` remains the source of truth for story, characters, language, fragments, and SDG placement. If a mechanic note here touches story, it does so only as a bridge between the two documents. Both documents are aligned: neither assigns a mechanic, objective or label to a chapter. Chapters are ordinal grouping only; phases in the story bible define narrative reveal order, not mechanic rollout.
 
 If code, assets, or old design notes conflict with this file, this file describes the intended design. Code and assets are downstream and must be updated to match.
 
@@ -19,7 +19,7 @@ This document covers:
 - abilities and lenses,
 - unlock and level-gating rules,
 - the mandatory Audit phase,
-- the tutorial chamber exception,
+- authored objectives and tutorial chambers,
 - the final-chamber runtime reserve,
 - UI and visual language,
 - story connection,
@@ -38,7 +38,7 @@ It does **not** redefine level geometry, camera configuration, ribbon behaviour,
 4. **Defaults are not bans.** A mode's default rule can be overridden per level.
 5. **Information comes before action.** Scan and Blueprint let Rect read a problem before changing it.
 6. **Completion requires reflection.** Every chamber ends in Audit.
-7. **The mechanism stays literal.** Plates, barriers, bridges, cores, and anchors remain certification instruments.
+7. **The mechanism stays literal.** Plates, barriers, bridges, cores, anchors and other authored objects remain certification instruments. Story text describes what they do; it never invents abilities.
 8. **Story and mechanism stay separate.** SDG 4 lives in the mechanism. SDG 11 lives in the district-recovery story.
 
 ---
@@ -48,27 +48,29 @@ It does **not** redefine level geometry, camera configuration, ribbon behaviour,
 Every chamber follows this loop:
 
 1. **Enter chamber** — SIM opens the certification probe and declares the chamber mode.
-2. **Read the space** — Rect may use Scan and Blueprint to inspect objects and anchor requirements.
+2. **Read the space** — Rect may use Scan and Blueprint to inspect objects and the chamber's objective requirements.
 3. **Accept the assigned mode** — Grid or Freeform is fixed for this chamber; Rect does not choose or switch it.
 4. **Manipulate** — Rect uses the abilities permitted by its global unlocks, the level allowlist, and the assigned chamber mode.
-5. **Satisfy the chamber** — load plates, open barriers or bridges, recover CORE-01, and seat it in ANCHOR-01.
-6. **Clear** — anchor lock confirms the objective.
+5. **Satisfy the chamber** — complete the authored objective, which may involve placement, access, stability, routing, or a combination of those forms.
+6. **Clear** — the authored clear condition confirms the objective.
 7. **Audit** — the system reviews what Rect did and what it could have done.
 8. **Record** — calibration, stars, fragments, and iteration count are saved.
 9. **Continue** — next chamber, replay, or return to main menu.
 
 Audit is not optional. A chamber is not fully complete until Audit has run.
 
-#### Tutorial chamber exception
+#### Authored objectives and tutorial chambers
 
-A marked tutorial chamber teaches controls before it asks for a certification solve. It keeps the same mode, ability, clear, Audit, and record gates, but it does not use the normal plate → bridge → core → anchor chain.
+A chamber's objective and clear condition are authored per level. There is no universal plate → bridge → core → anchor chain; anchor lock is only one possible clear condition.
 
-- `tutorial: true` is a level declaration. It does not change `chamberMode`.
-- The chamber's clear condition is authored object placement, not anchor lock.
-- The first tutorial chamber teaches movement, pickup, and drop in one fixed `Freeform` chamber.
+- `objective` declares the objective family or families under assessment. Several may be combined in one chamber.
+- `clearCondition` is authored for the level and confirms completion.
+- A tutorial chamber teaches controls before it asks for a certification solve. It uses an authored placement objective and keeps the same mode, ability, clear, Audit and record gates.
+- `tutorial: true` is a level declaration about teaching scope. It does not change `chamberMode`.
+- The first tutorial chamber teaches movement, pickup and drop in one fixed `Freeform` chamber.
 - SIM speaks at the start of a beat and stays silent while the player performs the task.
 - The tutorial still records iteration count and still runs a minimal Audit after clear.
-- Later chambers return to the standard certification chain.
+- Later chambers reuse the same authored-objective model with more complex or combined objectives.
 
 ### 2.1 Runtime reserve (final chamber only)
 
@@ -80,7 +82,7 @@ The chamber that carries the ending beat adds one deadline that no other chamber
 - The first notification arrives while SIM's tone is still hurried and personal. SIM's tone turns cold only after it.
 - The reserve is machine state. It is not a story speaker, not SIM dialogue, and not archive corruption.
 - The player has no shutdown action. There is no button and no choice UI. The erasure ending is reached when the reserve expires or when the player leaves the chamber unfinished.
-- If anchor lock completes before expiry, the chamber clears normally and Audit runs.
+- If the chamber's clear condition completes before expiry, the chamber clears normally and Audit runs.
 - If the reserve expires first, the run ends in erasure. No certification is recorded and Audit does not run. The player returns to the level menu and can replay as a fresh iteration.
 - Leaving the chamber before finishing has the same result as expiry.
 - The reserve does not change the assigned chamber mode, object state, plate state, bridge state, or fragment state. It only bounds the time available to finish.
@@ -437,7 +439,7 @@ AND allowed by the targeted object's own capability flags
 
 The chamber mode is fixed. A level override changes a rule inside that mode; it does not switch the chamber to the other mode.
 
-Audit bypasses this chain after anchor lock. It always runs.
+Audit runs after the chamber's clear condition, regardless of the objective form. It always runs.
 
 ---
 
@@ -447,14 +449,14 @@ Exact scene assignment is a level-design decision. The recommended rollout is:
 
 | Stage | Ability introduced | Reason |
 |---|---|---|
-| First chamber | Translation, Scan, Blueprint | Rect must first move and read objects. |
-| Early Chapter 1 | Throw | Loose material handling before complex placement. |
-| Chapter 2 | Rotation formalised | Axis control becomes a graded skill. |
-| Chapter 3 | Partition | Decomposing imported components fits the archive and orientation chapters. |
-| Chapter 4 | Fusion | Recombination closes the campaign's mechanical arc. |
+| First chambers | Translation, Scan, Blueprint | Rect must first move and read objects. |
+| Early probes | Throw | Loose material handling before complex placement. |
+| Later probes | Rotation formalised | Axis control becomes a graded skill. |
+| Later probes | Partition | Decomposition supports multi-part objectives. |
+| Later probes | Fusion | Recombination completes the manipulation set. |
 | Every clear | Audit | Reflection is required from the first chamber onward. |
 
-A later level may reuse early abilities while withholding newer ones. Unlock order and level usability are separate layers.
+Stage names are not chapter numbers. A chapter is ordinal grouping only and owns no ability or objective. Objective forms are introduced gradually and may be combined in later chambers; ability unlock order and level usability remain separate layers.
 
 ---
 
@@ -467,7 +469,9 @@ Recommended fields:
 | Field | Purpose |
 |---|---|
 | `chamberMode` | Exactly one value: `Grid` or `Freeform`. Fixed at scene load. |
-| `tutorial` | When true, omits the plate/bridge/core/anchor chain and uses authored clear conditions. Audit remains mandatory. |
+| `objective` | Objective family or families under assessment. Several may be combined in one chamber. |
+| `clearCondition` | Authored completion condition for the chamber. Anchor lock is only one possible condition. |
+| `tutorial` | When true, teaches controls with a minimal objective and minimal Audit. Does not change `chamberMode`. |
 | `levelAbilityAllowlist` | Abilities usable in this chamber. |
 | `modeOverrides` | Rule exceptions inside the assigned mode, such as `allowThrowInGrid`. |
 | `auditEmphasis` | What Audit highlights: efficiency, orientation, fragments, mode-rule adherence, etc. |
@@ -522,7 +526,7 @@ Blueprint uses measurement visuals only. It must not look like a placement ghost
 
 ### 8.5 Audit feedback
 
-Audit appears after anchor lock and before or within the clear overlay.
+Audit appears after the chamber's clear condition and before or within the clear overlay.
 
 It should be readable as a certification record, not a conversation.
 
@@ -563,10 +567,11 @@ The mechanism supports the story without adding new characters or dialogue.
 - **Audit** is the evaluation and decision trace.
 - **The runtime reserve** is the final chamber's deadline. It is system state, not a second speaker and not a choice menu.
 - **Iteration, par, and stars** are certification metrics.
+- **Objective families** vary per chamber and may reference real infrastructure; the reference lives in the story, not in the abilities.
 
 SDG 4 stays primary through practice, feedback, iteration, and assessment.
 
-SDG 11 remains story-facing. Districts, bridges, housing, archives, and storm readiness give the certification consequence, but the abilities themselves are generic spatial tools.
+SDG 11 remains story-facing. Broken crossings, unstable structures, blocked routes, load requirements and storm readiness give the certification consequence, but the abilities themselves are generic spatial tools and no place is named.
 
 ---
 
@@ -591,6 +596,7 @@ This section records the current code state as design debt, not as canon changes
 - Global unlocks and per-level ability allowlists are not implemented.
 - `SimulationModeController.ToggleMode()` and its `TAB` binding support runtime switching; this must be removed or locked so each chamber keeps its assigned mode.
 - No runtime reserve, countdown, or `SYSTEM` push notification exists yet. The final chamber currently has no deadline.
+- Every implemented chamber uses the plate/bridge/core/anchor chain; authored objective variation and combined objective families are not implemented.
 
 Implementing this canon is a separate mechanics pass. It must not be mixed into the story-text pass.
 
@@ -635,3 +641,4 @@ These are not planned for the base mechanism:
 - **v0.2 — 2026-11-22:** Added the final-chamber runtime reserve. A `SYSTEM` push notification starts a deadline before SIM's tone turns cold. The reserve is machine state, has no shutdown button or choice UI, and duration is left undecided. Completion before expiry clears the chamber and runs Audit; expiry or leaving early ends the run in erasure with no certification or Audit, followed by replay as a fresh iteration. Added `runtimeReserve` and `reserveNotification` level fields and top-right notification UI rules.
 - **v0.3 — 2026-11-23:** Added scanned properties to the base mechanism: weight, facing, and fragility. Scan reports these three values and never reports internal IDs or tags. Fragility uses energy-based impact (`0.5 * mass * relativeSpeed²`) with two authored thresholds and three runtime states (`INTACT`, `CRACKED`, `BROKEN`). Cracked is a one-mistake warning. Required broken props respawn at origin; Audit records the break; `CORE-01` is never fragile. Added §4.10 as an implementation handoff listing the object variables, readout format, and state transitions. Capacity, center of mass, hinge, conductivity, material bundle, and buoyancy remain deferred until the base game is complete.
 - **v0.4 — 2026-11-24:** Added the tutorial chamber exception. A marked tutorial chamber keeps the fixed mode, ability gates, clear, Audit, and record flow but omits the plate/bridge/core/anchor chain in favor of authored object placement. Audit is minimal and reports movement, pickup, and placement. Added the `tutorial` level configuration field and recorded the direct-pickup implementation debt.
+- **v0.5 — 2026-12-02:** Aligned with story bible v0.6. Chapters are ordinal grouping only and own no mechanic or objective. The core loop now satisfies an authored objective with an authored clear condition; anchor lock is one possible condition, not a universal chain. Added `objective` and `clearCondition` level fields, generalised Audit and reserve wording, replaced chapter-keyed unlock stages with progressive stages, broadened the literal-mechanism rule, and rewrote SDG 11 around infrastructure references with no named place.
