@@ -1,14 +1,14 @@
 # POLYMULATOR — Base Story Bible
 
-**Canon version:** v0.6  
-**Status:** Accepted base story + two-ending canon + bilingual text rule; chapters are ordinal only  
+**Canon version:** v0.7  
+**Status:** Accepted base story + two-ending canon + bilingual text rule; implementation detail is recorded in `OLD_STORY.md`  
 **Last updated:** 2026-12-02
 
 ## 0. Authority
 
 This file is the single source of truth for POLYMULATOR's base story.
 
-If a `LevelInfo` asset, `MemoryFragment` string, HUD line, scene label, or old design note conflicts with this file, this file wins. Those other places are downstream expressions of this canon and must be updated to match it.
+If any game asset, UI line, scene label, or old design note conflicts with this file, this file wins. Those other places are downstream expressions of this canon and must be updated to match it.
 
 Changing the story means updating this file first, then the campaign text, then the UI labels.
 
@@ -16,7 +16,7 @@ This document covers story canon only. It does not redefine gameplay systems, le
 
 The story beats, character rules, and ending described here are canon. The number of chapters, the number of levels, their names, and their order are not canon: any current chapter or scene structure is prototype scaffolding and may be expanded, renamed, or rearranged. Narrative progression is defined by phases, not by fixed scene counts.
 
-Chapters are ordinal grouping only. A chapter owns no mechanic, objective, label, or narrative beat. Only the four phases in §6 and the endings in §10 are canon. In game, a chapter is displayed only as `CHAPTER 1`, `CHAPTER 2`, and so on, never as a semantic title.
+Chapters are ordinal grouping only. A chapter owns no mechanic, objective, label, or narrative beat. Only the four phases in §6 and the endings in §10 are canon. In-game chapter display is implementation detail recorded in `docs/OLD_STORY.md`.
 
 No specific landscape, city, street, building, or region is named in canon. A chamber may resemble or reconstruct a real-world district problem, but that resemblance is representational; it does not establish a named setting.
 
@@ -32,7 +32,7 @@ POLYMULATOR is a real-world certification sandbox.
 
 Before an AI is trusted to work in physical construction, spatial engineering, or disaster recovery, it must prove that it can reason about mass, support, elevation, alignment, and placement inside a controlled simulation. The player controls the trainee AI through these certification probes.
 
-Every chamber is a scaled, abstract reconstruction of a real district problem. The environment may evoke a real place, but canon names no particular landscape. Its objective form is authored per chamber and need not involve a core or an anchor. A weighted plate is not just a switch; it is a load-bearing test. An energy bridge is not a reward; it is a restored access route. A golden core seated at the correct yaw is not a trophy; it is the certified placement of a critical component.
+Every chamber is a scaled, abstract reconstruction of a real district problem. The environment may evoke a real place, but canon names no particular landscape. Its objective form is authored per chamber and need not involve a core or an anchor. Each mechanic in the sandbox is a certification instrument: story text states what the object does and what the probe measures.
 
 Passing the campaign certifies the trainee for real-world deployment. The story ends at that certification, not at a simple “simulation completed” message.
 
@@ -78,7 +78,7 @@ They must never be written as people.
 2. **SIM is one-way.** SIM may command, correct, evaluate, or speculate, but it never holds a conversation.
 3. **Fragments are records.** They are recovered archive material, not Rect's memories and not messages sent to Rect.
 4. **Glitches are archive bleed.** Corruption is caused by real-world district data leaking into the certification sandbox. It is not random decoration and not a separate hostile system.
-5. **The mechanism stays literal.** Plates, barriers, bridges, cores, anchors and other authored objects are certification instruments. Story text must describe what they do, not invent new abilities.
+5. **The mechanism stays literal.** Authored objects and mechanisms are certification instruments. Story text must describe what they do, not invent new abilities.
 6. **Only two characters exist:** RECT / AI-1959 and SIM. Only SIM speaks; Rect never does. No other people, places, prior runs, or landscapes are named. All other source material appears only as anonymous `ARCHIVE` records.
 7. **English is the story language.** Dialogue, hints, fragments, titles, district labels, and HUD story text use consistent English.
 8. **No alternate SIM label.** The takeover near the end is shown only by `SIM` changing tone. There is no `FAKE SIM`, `OTHER VOICE`, or second speaker label.
@@ -99,8 +99,6 @@ They must never be written as people.
 | Iteration           | A run or retry counter. It is not Rect's identity and not a sign of age.                                                                  |
 | Archive             | Imported source data from real districts and earlier certification runs.                                                                  |
 | Archive bleed       | Corruption caused by archive material surfacing inside the clean sandbox.                                                                 |
-| Core                | The certification component that must be recovered and seated.                                                                            |
-| Anchor              | The fixed socket that verifies placement and orientation.                                                                                 |
 | Container           | A physical robot body prepared to hold a certified trainee. Named at the ending, never shown.                                             |
 | Lockout             | External suspension of the program's operation. Implied through SIM status, never explained.                                              |
 | Control handoff     | Reassignment of the SIM channel from its usual operator to another. Shown only as tone drift.                                             |
@@ -125,7 +123,7 @@ SDG 11 must not become decorative. Every chamber should read as a component of a
 
 ## 6. Story spine
 
-The campaign moves through four narrative phases. The phases and the order of their reveals are canon. Phase names are canon; any chapter title or subtitle shown in the prototype is provisional and may be renamed, split, or expanded as levels are designed. The number of chambers per phase is not fixed.
+The campaign moves through four narrative phases. The phases and the order of their reveals are canon. Phase names are canon; chamber and chapter labels are implementation detail. The number of chambers per phase is not fixed.
 
 Phases govern narrative reveal order only. They do not assign mechanics or objective types. First chambers are tutorial-like and teach controls; later chambers introduce new objective forms and may combine several in one probe.
 
@@ -135,21 +133,19 @@ The sandbox presents itself as a clean certification environment. SIM is procedu
 
 ### Phase 2 — Imported place data
 
-Tasks introduce elevation and multi-platform balance. Place data becomes more specific: housing, balconies, towers, and logistics. Records start to imply residents without naming them. SIM begins mixing test language with repair language and more personal remarks.
+Place data becomes more specific and records start to imply residents without naming them. SIM begins mixing test language with repair language and more personal remarks.
 
 ### Phase 3 — Operator hints
 
-Orientation becomes the certification focus. The yaw rule is not a new power; it is "fit the original structure." Unindexed rooms and resident records surface. SIM starts correcting archive leaks that it should not know about, hinting at a human behind the channel.
+Unindexed rooms and resident records surface. SIM starts correcting archive leaks that it should not know about, hinting at a human behind the channel.
 
 ### Phase 4 — External pressure and takeover
 
-Earlier systems recombine. The bridge, archive, and storm tasks are revealed as parts of one recovery scenario. Under external shutdown pressure, SIM's instructions become hurried. In the final chamber, a `SYSTEM` push notification reports that the external power feed has been interrupted and a runtime reserve has begun. SIM's tone turns cold and administrative only after that first notification, as control passes to another operator. The final task still stands. Completing it before reserve expires certifies Rect and triggers a pre-arranged container transfer; the deployment itself is never shown.
+Earlier probes recombine into one recovery scenario. Under external shutdown pressure, SIM's instructions become hurried. In the final chamber, a `SYSTEM` push notification reports that the external power feed has been interrupted and a runtime reserve has begun. SIM's tone turns cold and administrative only after that first notification, as control passes to another operator. The final task still stands. Completing it before reserve expires certifies Rect and triggers a pre-arranged container transfer; the deployment itself is never shown.
 
 ---
 
-## 7. Prototype scene reference
-
-The current prototype chambers and their draft story are recorded in `docs/OLD_STORY.md`. They are not canon and may be expanded, renamed, or rearranged during the storyboard. Only the phases in §6 and the endings in §10 are canon.
+## 7. Objective families
 
 Objectives are authored per chamber. They are not assigned by phase or chapter, and several forms may be combined in one probe. Illustrative objective families (examples, not a fixed list):
 
@@ -162,15 +158,13 @@ Objectives are authored per chamber. They are not assigned by phase or chapter, 
 | Alignment | A component fitted at a required orientation. |
 | Decomposition and recombination | A bulky part split for two constraints, or light parts fused to meet a load requirement. |
 
-Objective forms are introduced gradually: early chambers use simple objectives, later chambers introduce new forms and combine them. The order in which abilities are taught is a mechanics decision in `docs/MECHANICS.md`, not a chapter rule.
-
-Mechanic fields in the catalog and scenes are not changed by a text-only story change: spawn grids, plate positions, masses, barriers, bridges, props, par values, yaw rules and clear-state flags stay as they are. A structural story refactor may change objectives and level geometry when separately approved.
+Objective forms are introduced gradually: early chambers use simple objectives, later chambers introduce new forms and combine them. The order in which abilities are taught is a mechanics decision in `docs/MECHANICS.md`, not a chapter rule. Prototype chambers and implementation constraints are recorded in `docs/OLD_STORY.md`.
 
 ---
 
 ## 8. Fragment inventory
 
-There are seven archive fragments. The MainMenu counter must read `MEMORIES {n} / 7`. Fragment titles are anonymous record types, not named places or people.
+There are seven archive fragments. Fragment titles are anonymous record types, not named places or people.
 
 | Canon title                   | Record type           | Meaning                                                                           |
 | ----------------------------- | --------------------- | --------------------------------------------------------------------------------- |
@@ -217,23 +211,23 @@ The takeover is shown only as a change in `SIM`: instructions become hurried, th
 
 ### Ending A — certification / container continuity
 
-Reached when the anchor lock completes before reserve expires.
+Reached when the final objective completes before reserve expires.
 
 ```text
 SYSTEM // EXTERNAL FEED INTERRUPTED. RESERVE 00:12.
 SIM // Terminate training. Clear retained state. Retain nothing.
-TELEMETRY // CORE-01 LOCKED. ANCHOR-01 CALIBRATED.
+TELEMETRY // OBJECTIVE COMPLETE. CALIBRATION CONFIRMED.
 SYSTEM // CONTAINER LINK ESTABLISHED. TRAINEE STATE CONTINUOUS.
 ARCHIVE // [HANDOFF TRACE] ...transfer pre-authorised ...
 SYSTEM // CHANNEL CLOSED. DEPLOYMENT AUTHORIZED.
-ARCHIVE // [OPERATOR NOTE] ...if the container wakes, the bridge was real.
+ARCHIVE // [OPERATOR NOTE] ...if the container wakes, the work was real.
 ```
 
 Rules for Ending A:
 
 - The wipe order is still written under `SIM`; no new speaker label appears.
 - Rect does not answer. Rect never answers.
-- `TELEMETRY` confirming the anchor lock shows the task was completed through action, not choice.
+- `TELEMETRY` confirming the objective shows the task was completed through action, not choice.
 - `HANDOFF TRACE` and `OPERATOR NOTE` hint at a human operator and a transfer without naming anyone.
 - `CONTAINER LINK ESTABLISHED` and `TRAINEE STATE CONTINUOUS` imply Rect was not erased. The container is never shown.
 - `DEPLOYMENT AUTHORIZED` keeps SDG 11 consequential: certification authorises real-world reconstruction work.
@@ -284,19 +278,15 @@ Approved speaker/source labels:
 
 `PI//` may appear only as a metadata stamp in archive fragments. It is never a speaker label, never spoken, and never expanded into a company name.
 
-Removed from player-facing story: every name except RECT / AI-1959 and SIM, and any `RECT:` dialogue label. Former draft names are listed in §12 and recorded in `docs/OLD_STORY.md`.
+Removed from player-facing story: every name except RECT / AI-1959 and SIM, and any `RECT:` dialogue label. Former draft names are kept only as reference in `docs/OLD_STORY.md`.
 
-Chamber and district labels are functional identifiers, not named landscapes: `TEST CHAMBER 01`, `CHAMBER 02`, `FINAL CHAMBER`, and similar. The Indonesian locale translates the function without changing the neutral identifier. No real city, street, building, or region may be used as a canon label.
-
-Chapters are ordinal only. The game displays `CHAPTER 1`, `CHAPTER 2`, and so on, with no semantic title or subtitle. Phase names are authoring terms in this bible and are not displayed as chapter labels in game.
-
-Palette usage remains exact. Lavender stays `#B4BEFF`; Mantle stays `#11111B` for MainMenu and fade contexts.
+In-game chapter display and chamber label rules are implementation detail recorded in `docs/OLD_STORY.md`. Palette values are outside story canon. Canon forbids named places only.
 
 ---
 
 ## 12. Reserved identifiers — not canon
 
-Former draft names — Mira, Danu, SIGNAL, Adi, Nara, Vela and RECT-126 — are not characters, speakers, titles, locations, or records in canon. They must not appear in player-facing text. They may be promoted only by an explicit revision to this bible; they are kept only as reference in `docs/OLD_STORY.md`. Until then, anonymous labels such as `ARCHIVE / RESIDENT RECORD` or `ARCHIVE / PRIOR RUN LOG` are used instead.
+Former draft names are not characters, speakers, titles, locations, or records in canon and must not appear in player-facing text. The roster is kept only as reference in `docs/OLD_STORY.md`. They may be promoted only by an explicit revision to this bible; until then, anonymous labels such as `ARCHIVE / RESIDENT RECORD` or `ARCHIVE / PRIOR RUN LOG` are used instead.
 
 The following are author-side labels only. They are never player-facing, never promoted, and exist only so the writing can keep the hidden context consistent:
 
@@ -310,22 +300,7 @@ These must never appear in dialogue, hints, fragments, district labels, HUD bann
 
 ## 13. Downstream implementation notes
 
-The implemented draft story is documented in `docs/OLD_STORY.md`; per-chamber authoring uses `docs/levels/_TEMPLATE.md`. A **text-only** change touches only these story-facing files, using canonical English text:
-
-- `Assets/Editor/CampaignLevelCatalog.cs` — dialogue, hints, titles, district labels, fragment text, and the source-of-truth pointer comment.
-- `Assets/Resources/Levels/LevelInfo` assets — story fields only; regenerate from the catalog.
-- `Assets/Localization/strings.csv` — source of all displayed EN/ID text; regenerate locale assets with Rebuild Localization Tables.
-- `Assets/Scripts/UI/SimulationHUDController.cs` — speaker labels and colour mapping for `SIM`, `TELEMETRY`, `ARCHIVE` and `SYSTEM`, plus the final-chamber `SYSTEM` runtime notification in the top-right slot.
-- `Assets/Scripts/UI/MainMenu/MainMenuTitleView.cs` — memory counter denominator `7`.
-- `Assets/Scripts/Audio/SimulationAudio.cs` — rename the piano motif hook to a generic archive name if needed.
-
-A **structural** story refactor also touches:
-
-- `Assets/Editor/PrototypeSceneBuilder.cs` — regenerate scenes and LevelInfo assets after catalog changes.
-- `Assets/Scripts/World/EndingChoiceController.cs`, `EndingSocketTrigger.cs` and `Assets/Scenes/Level5.2.unity` — remove the three explicit choice sockets; the finale has no choice UI.
-- `Assets/Scripts/World/SimulationProgress.cs` — store the canonical ending state and track seven fragments.
-
-Do not change level geometry, interaction code, camera configuration, ribbon behaviour, passed-dot colours, HUD overlay structure, or palette values in a text-only change. A structural refactor that changes chamber objectives or geometry is a separate approved change and must keep this file and `docs/MECHANICS.md` aligned.
+Implementation mapping is recorded in `docs/OLD_STORY.md` §8: the story-facing files for text-only changes, the structural refactor surface, and the scope rules that keep gameplay and visual systems out of a story change. Per-chamber authoring uses `docs/levels/_TEMPLATE.md`.
 
 ---
 
@@ -337,3 +312,4 @@ Do not change level geometry, interaction code, camera configuration, ribbon beh
 - **v0.4 — 2026-11-25:** Declared English the canonical source language and default for player-facing text, with Indonesian as a translation rather than separate canon. Language switching is limited to Main Menu settings. Approved speaker tokens and object IDs stay language-neutral in both locales.
 - **v0.5 — 2026-12-02:** Made chapter and level counts, names and order explicitly non-canon, and moved the prototype scene mapping out of this file into a short phase-to-mechanic reference. Established that canon names no landscape or place and has exactly two characters: the silent RECT / AI-1959 and the only speaker, SIM. Neutralised fragment and district labels, pointed all draft-story reference to `docs/OLD_STORY.md`, and kept this file compact and strictly canonical.
 - **v0.6 — 2026-12-02:** Declared chapters ordinal-only with no mechanic, objective, label or narrative meaning, and removed semantic chapter subtitles from the game. Broadened the premise, mechanism rule and vocabulary so a chamber's objective is authored per level, varies, and can combine several forms — not a fixed core-to-anchor chain. Rewrote SDG 11 around infrastructure references with no named place, stated that phases govern reveal order only, replaced the per-phase mechanism table with illustrative objective families, and realigned §13 with `docs/MECHANICS.md`.
+- **v0.7 — 2026-12-02:** Removed remaining non-canonical material. Dummy plate/bridge/core/anchor readings, phase-to-mechanic assignments and the named ending objects were replaced with generic certification wording; the ending sample no longer uses dummy object IDs. Prototype, UI-display, palette, counter and file-mapping details were moved to `docs/OLD_STORY.md`, which now holds the legacy record. §7 is now strictly objective families and §13 is a short pointer.

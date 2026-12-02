@@ -1,6 +1,6 @@
 # POLYMULATOR — Implemented Story (Legacy)
 
-**Status:** Historical record of the story currently represented by level assets, scene fragments, and ending implementation. Not canonical.
+**Status:** Historical record of the story currently represented by level assets, scene fragments, and ending implementation, plus legacy material moved out of `STORY_BIBLE.md`. Not canonical.
 **Authority:** This document records implementation; `STORY_BIBLE.md` remains the canonical story source.
 **Sources:** `Assets/Resources/Levels/*.asset`, `Assets/Scenes/*.unity`, `Assets/Localization/strings.csv`, and the ending scripts.
 
@@ -15,6 +15,16 @@ The implemented story is a reconstruction-and-disaster narrative about Tepi City
 Rect is the player-controlled unit moving through test and reconstruction spaces associated with Tepi City. The chambers start with basic object placement and progress through elevation, orientation, Fusion, and Partition. Their tasks are framed as infrastructure work: open a market gate, reconnect an archive bridge, reach apartment rooftops, unlock archive doors, and prepare the North Levee for a storm.
 
 The chambers contain signs of a city and its residents. Collectible fragments preserve everyday memories, notes, music, and warnings. By the final chapter, the player is told that the storm is reaching the control room and that the energy core must be directed toward one of three needs: the levee, the archive, or a transmitter.
+
+### Legacy mechanic reading (non-canon)
+
+The bible once described the certification instruments through the implemented chain only. That reading is legacy; canon now leaves objective forms authored per chamber:
+
+- A weighted plate is not just a switch; it is a load-bearing test.
+- An energy bridge is not a reward; it is a restored access route.
+- A golden core seated at the correct yaw is not a trophy; it is the certified placement of a critical component.
+
+The legacy vocabulary treated `Core` as “the certification component that must be recovered and seated” and `Anchor` as “the fixed socket that verifies placement and orientation.”
 
 ## 2. Voices and named identities in the implementation
 
@@ -61,6 +71,14 @@ The final chamber of the chapter is called “Harmoni Dua Arah” (Two-Way Harmo
 In “Ambang Badai” (Storm Threshold), stormwater has reached the outside of the control room. The player uses the full set of manipulation abilities to open the route to the levee control core. A fragment warns that all paths soon lead to the final decision chamber and reminds Rect that the remaining material can still be split or joined.
 
 “Pilihan Akhir Kota Tepi” (Tepi City’s Final Choice) presents three lit routes. Mira's dialogue describes the eastern North Levee as saving the physical city, the northern transmitter as requiring Partition, and the western archive vault as preserving the records. The final fragment says Rect will not be forced to choose, then names the three possible priorities: save the levee, lock the archive, or divide the energy so the residents' voices survive too.
+
+### Legacy phase-to-mechanic readings (non-canon)
+
+The bible once assigned mechanics to narrative phases. These assignments described the dummy campaign and are not canon; phases now govern reveal order only:
+
+- Imported place data introduced elevation and multi-platform balance, with place data becoming specific to housing, balconies, towers and logistics.
+- Orientation became the certification focus, with the yaw rule treated as "fit the original structure".
+- The bridge, archive and storm tasks were presented as parts of one recovery scenario.
 
 ### Exact in-engine chamber lines
 
@@ -180,6 +198,22 @@ Rect divides the core's power between the emergency floodgate and the community 
   - "Danu never returned to the control tower, but his piano score played across every district speaker before the storm subsided."
   - "You stand as Rect at the edge of the pier: the simulation system slowly opens, giving the city room to remember who it is."
 
+### Legacy ending sequence (non-canon)
+
+The bible once illustrated its certification ending with the implemented dummy objects. That sample is kept here for reference; canon now uses neutral objective wording:
+
+```text
+SYSTEM // EXTERNAL FEED INTERRUPTED. RESERVE 00:12.
+SIM // Terminate training. Clear retained state. Retain nothing.
+TELEMETRY // CORE-01 LOCKED. ANCHOR-01 CALIBRATED.
+SYSTEM // CONTAINER LINK ESTABLISHED. TRAINEE STATE CONTINUOUS.
+ARCHIVE // [HANDOFF TRACE] ...transfer pre-authorised ...
+SYSTEM // CHANNEL CLOSED. DEPLOYMENT AUTHORIZED.
+ARCHIVE // [OPERATOR NOTE] ...if the container wakes, the bridge was real.
+```
+
+The legacy condition was “reached when the anchor lock completes before reserve expires”, and the legacy rule read “`TELEMETRY` confirming the anchor lock shows the task was completed through action, not choice.”
+
 The `EndingPath` enum order is `Restoration = 0`, `Archivist = 1`, `Preservation = 2`. `Level5.2.unity` contains three `EndingSocketTrigger` components with those path values. The choice VFX colours are Sapphire for Restoration, Teal for Archivist and Lavender for Preservation, and every ending plays the same five-note piano motif.
 
 ## 6. Ending trade-offs
@@ -190,7 +224,7 @@ These are explicit physical choices in the final level. They are not the certifi
 
 ## 7. Implementation notes and ambiguities
 
-- The level assets divide the campaign into five chapters, including “Fusion & Partition” and “Storm & Final Choice.” This is the implemented chapter structure, not a claim about canonical structure. `CampaignLevelCatalog.ChapterTheme` enumerates `Translasi, Elevasi, Rotasi, Badai, Rekonstruksi, Sandbox`; chapter 4 is `Rekonstruksi` and chapter 5 is `Badai`.
+- The level assets divide the campaign into five chapters, including “Fusion & Partition” and “Storm & Final Choice.” This is the implemented chapter structure, not a claim about canonical structure. `CampaignLevelCatalog.ChamberVisualTheme` enumerates `MarketStalls, HousingBalconies, ArchiveRacks, ArchiveBanks, FloodTurbines, Sandbox`; chapters 4 and 5 used the `ArchiveBanks` and `FloodTurbines` variants before chapter subtitles became ordinal.
 - The code and localization implement three outcomes selected by placing CORE-01 in a socket. This is the basis for the endings above.
 - Speaker labels vary across assets and fragments. Their roles and identities are not consistently defined; this document does not infer that they are all residents, operators, or system channels.
 - The ending epilogues name Mira, Vela, and Danu, while the fragments leave most recorded voices anonymous. The project does not fully connect every named person to the records.
@@ -203,7 +237,7 @@ These are explicit physical choices in the final level. They are not the certifi
 
 ## 8. Rework surface — where the canonical story must land
 
-The canonical story lives in `docs/STORY_BIBLE.md` (v0.4), which declares that it wins over every other story source. `docs/levels/_TEMPLATE.md` and `docs/levels/Level1.1.md` are the new per-chamber authoring format: exact SIM lines, beat timelines and terminal state. The files below are the places where the implemented dummy story currently lives and must be rewritten to match that canon. Geometry, interaction code, camera, ribbon behaviour, passed-dot colours and palette values are out of scope for a story-only change (bible §13).
+The canonical story lives in `docs/STORY_BIBLE.md` (v0.7), which declares that it wins over every other story source. `docs/levels/_TEMPLATE.md` and `docs/levels/Level1.1.md` are the per-chamber authoring format: exact SIM lines, beat timelines and terminal state. The files below are the places where the implemented dummy story currently lives and must be rewritten to match that canon. Geometry, interaction code, camera, ribbon behaviour, passed-dot colours and palette values are out of scope for a story-only change; the bible now delegates this mapping here (§13).
 
 | Layer | Files | What must change |
 |---|---|---|
@@ -212,10 +246,29 @@ The canonical story lives in `docs/STORY_BIBLE.md` (v0.4), which declares that i
 | Scene generation | `Assets/Editor/PrototypeSceneBuilder.cs` | Rebuild scenes/assets after the catalog rewrite; no hand-edits to generated `.asset` files. |
 | Level data | `Assets/Resources/Levels/*.asset` | Regenerated story fields only. Keep mechanical fields as-is unless a level's role changes with the storyboard. |
 | Localization | `Assets/Localization/strings.csv` → `Assets/Resources/Localization/English.asset`, `Indonesian.asset` | Rewrite the `level.*` (149), `fragment.*` (39), `ending.*` (21) and relevant `ui.*` story keys; rebuild tables from the CSV. English is canonical; Indonesian translates it. Counter denominator becomes 7 fragments, not 12. |
-| Final choice | `Assets/Scripts/World/EndingChoiceController.cs`, `EndingSocketTrigger.cs`, `Assets/Scenes/Level5.2.unity` | Remove the three sockets and `EndingPath` choice entirely. The finale becomes "finish the anchor task before reserve expires" vs "reserve expires / leave unfinished". `RecordEnding` should store the canonical outcome, not a route name. |
+| Final choice | `Assets/Scripts/World/EndingChoiceController.cs`, `EndingSocketTrigger.cs`, `Assets/Scenes/Level5.2.unity` | Remove the three sockets and `EndingPath` choice entirely. The finale becomes "finish the final objective before reserve expires" vs "reserve expires / leave unfinished". `RecordEnding` should store the canonical outcome, not a route name. |
 | Ending presentation | `Assets/Scripts/UI/SimulationHUDController.cs`, `Assets/UI/SimulationHUD.uxml/.uss` | Replace the three-outcome epilogue overlay with the two canonical sequences; add the top-right `SYSTEM` reserve notification, visible speaker labels for `SIM`/`TELEMETRY`/`ARCHIVE`/`SYSTEM`, and no choice UI. |
-| Progress | `Assets/Scripts/World/SimulationProgress.cs`, `Assets/Scripts/UI/MainMenu/MainMenuController.cs` | Keep fragment tracking for seven records; store/read the canonical ending state; replay remains a fresh iteration. |
+| Progress | `Assets/Scripts/World/SimulationProgress.cs`, `Assets/Scripts/UI/MainMenu/MainMenuTitleView.cs` | Keep fragment tracking for seven records; store/read the canonical ending state; replay remains a fresh iteration. |
 | Audio | `Assets/Scripts/Audio/SimulationAudio.cs` | Rename the named `AdiPianoMotif` / `PlayAdiPianoMotif` hooks to a generic archive motif; drop the `MIRA` / `RECT` / `SIGNAL` speaker-pitch special cases. |
 | Ending text keys | `ending.*` in `strings.csv` | Replace the three-route summaries/epilogues with the two canonical line sequences from bible §10, keeping `SYSTEM`, `SIM`, `TELEMETRY` and `ARCHIVE` tokens language-neutral. |
 
-Implementation order follows the bible's own rule: update `STORY_BIBLE.md`, then the per-level docs, then the campaign text and UI keys, then regenerate assets and verify in Play Mode. Nothing in this section has been changed yet; it is a map for the rework.
+Implementation order follows the bible's own rule: update `STORY_BIBLE.md`, then the per-level docs, then the campaign text and UI keys, then regenerate assets and verify in Play Mode. This section is the working map for that rework.
+
+### Prototype and scope notes (moved from the bible)
+
+- The current prototype chambers and their draft story are recorded here. They are not canon and may be expanded, renamed or rearranged during the storyboard. Only the phases in bible §6 and the endings in §10 are canon.
+- Mechanic fields in the catalog and scenes are not changed by a text-only story change: spawn grids, plate positions, masses, barriers, bridges, props, par values, yaw rules and clear-state flags stay as they are. A structural story refactor may change objectives and level geometry when separately approved.
+- A **text-only** change touches only `Assets/Editor/CampaignLevelCatalog.cs`, `Assets/Resources/Levels/LevelInfo` assets, `Assets/Localization/strings.csv`, `Assets/Scripts/UI/SimulationHUDController.cs`, `Assets/Scripts/UI/MainMenu/MainMenuTitleView.cs` and `Assets/Scripts/Audio/SimulationAudio.cs`. Use canonical English text; regenerate the locale catalogs from the CSV.
+- A **structural** refactor also touches `Assets/Editor/PrototypeSceneBuilder.cs`, `Assets/Scripts/World/EndingChoiceController.cs`, `EndingSocketTrigger.cs`, `Assets/Scenes/Level5.2.unity` and `Assets/Scripts/World/SimulationProgress.cs`.
+- Do not change level geometry, interaction code, camera configuration, ribbon behaviour, passed-dot colours, HUD overlay structure or palette values in a text-only change.
+
+### Display and label details (moved from the bible)
+
+- The game displays chapters only as `CHAPTER 1`, `CHAPTER 2`, and so on, with no semantic title or subtitle. Phase names are authoring terms in the bible and are not displayed as chapter labels.
+- Chamber and district labels are functional identifiers, not named landscapes: `TEST CHAMBER 01`, `CHAMBER 02`, `FINAL CHAMBER`, and similar. The Indonesian locale translates the function without changing the neutral identifier.
+- The Main Menu counter reads `MEMORIES {n} / 7`.
+- Palette values are implementation data: Lavender stays `#B4BEFF`; Mantle stays `#11111B` for MainMenu and fade contexts.
+
+### Former draft names (moved from the bible)
+
+The reserved roster is Mira, Danu, SIGNAL, Adi, Nara, Vela and RECT-126. They are not characters, speakers, titles, locations or records in canon and must not appear in player-facing text. They may be promoted only by an explicit revision to the bible; until then, anonymous labels such as `ARCHIVE / RESIDENT RECORD` or `ARCHIVE / PRIOR RUN LOG` are used instead.
