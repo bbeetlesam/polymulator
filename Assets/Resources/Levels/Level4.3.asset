@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Level4.3
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LevelInfo
   levelTitle: Harmoni Dua Arah
-  chapterSubtitle: "CHAPTER 4  \u2022  FUSION & PARTITION"
+  chapterSubtitle: CHAPTER 4
   districtLabel: SIMPUL REKONSTRUKSI
   parActions: 12
   requireFacingAngle: 1

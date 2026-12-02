@@ -1,9 +1,4 @@
 key,en,id
-chapter.1,TRANSLATION,TRANSLASI
-chapter.2,ELEVATION,ELEVASI
-chapter.3,ROTATION,ROTASI
-chapter.4,FUSION & PARTITION,FUSION & PARTITION
-chapter.5,STORM & FINAL CHOICE,BADAI & PILIHAN AKHIR
 ending.archivist.badge,Ending C  •  Open Archive,Akhir Cerita C  •  Arsip Terbuka
 ending.archivist.epilogue.0,Vela climbs the observation fence as an old radio signal comes back. It is not the SIM system voice but a recording of residents who once planted a message in the silent room.,"Vela memanjat pagar observasi saat sinyal radio lama menyala lagi. Bukan suara sistem SIM, melainkan rekaman suara warga yang dulu menanam pesan di ruang sunyi."
 ending.archivist.epilogue.1,"Danu never returned to the control tower, but his piano score played across every district speaker before the storm subsided.","Danu tidak pernah kembali ke menara kendali, namun partitur pianonya berbunyi di seluruh pengeras suara Kota Tepi sebelum badai reda."
@@ -105,7 +100,7 @@ fusion.side.right,RIGHT,KANAN
 fusion.side.top,TOP,ATAS
 fusion.side_blocked,Side {0} is blocked. Choose another side [WASD / Q / 3],Sisi {0} terhalang. Pilih sisi lain [WASD / Q / 3]
 fusion.stage_cancelled,Fusion stage cancelled,Tahap Fusing dibatalkan
-level.level_1_1.chapter_subtitle,CHAPTER 1  •  TRANSLATION,CHAPTER 1  •  TRANSLASI
+level.level_1_1.chapter_subtitle,CHAPTER 1,CHAPTER 1
 level.level_1_1.clearDialogue.0.text,Main key installed. The door to the Market District is open.,Kunci utama terpasang. Pintu menuju Distrik Pasar terbuka.
 level.level_1_1.clearDialogue.1.text,"Behind the light on this chamber's walls, shadows of the old streets begin to appear.","Di balik cahaya dinding ruangan ini, bayangan jalanan lama mulai terlihat."
 level.level_1_1.district_label,TEST CHAMBER 01,RUANG UJI 01
@@ -116,7 +111,7 @@ level.level_1_1.hints.2,The pink crystal on the left side is optional — touch 
 level.level_1_1.openingDialogue.0.text,Simulation session starting. Unit Rect is back online in Test Chamber 01.,Sesi simulasi dimulai. Unit Rect aktif kembali di Ruang Uji 01.
 level.level_1_1.openingDialogue.1.text,A yellow core glows in the middle of the floor. Someone left it right on your path.,Sebuah inti kuning menyala di tengah lantai. Seseorang meninggalkannya tepat di jalurmu.
 level.level_1_1.title,Build in an Empty Chamber,Bangun di Ruangan Kosong
-level.level_1_2.chapter_subtitle,CHAPTER 1  •  TRANSLATION,CHAPTER 1  •  TRANSLASI
+level.level_1_2.chapter_subtitle,CHAPTER 1,CHAPTER 1
 level.level_1_2.clearDialogue.0.text,"Good, the path is open again. Let's keep going toward the archive building.","Bagus, jalannya terbuka lagi. Ayo terus ke arah gedung arsip."
 level.level_1_2.district_label,OLD MARKET STREET,JALAN PASAR LAMA
 level.level_1_2.fragment_title,Morning Bread Stall,Gerai Roti Pagi
@@ -126,7 +121,7 @@ level.level_1_2.hints.2,Tip: press [Left Click] while holding a block if you wan
 level.level_1_2.openingDialogue.0.text,The red gate ahead is locked by the weight plate on the left floor.,Gerbang merah di depan dikunci pelat beban di lantai kiri.
 level.level_1_2.openingDialogue.1.text,Find a weight block around the hallway to turn off the barrier.,Cari balok pemberat di sekitar lorong agar pagarnya padam.
 level.level_1_2.title,Market Street,Jalan Pasar
-level.level_1_3.chapter_subtitle,CHAPTER 1  •  TRANSLATION,CHAPTER 1  •  TRANSLASI
+level.level_1_3.chapter_subtitle,CHAPTER 1,CHAPTER 1
 level.level_1_3.clearDialogue.0.text,Translation Sector complete. Access to the apartment building's elevation level is open.,Sektor Translasi selesai. Akses ke tingkat elevasi rusun dibuka.
 level.level_1_3.district_label,ARCHIVE GATE,GERBANG ARSIP
 level.level_1_3.fragment_title,Shift Closing Letter,Surat Penutup Shift
@@ -136,7 +131,7 @@ level.level_1_3.hints.2,Carry CORE-01 up along the bridge stairs to ANCHOR-01.,B
 level.level_1_3.openingDialogue.0.text,The stairs to the archive deck are broken in the middle.,Tangga menuju dek arsip terputus di tengah.
 level.level_1_3.openingDialogue.1.text,Activate both floor plates so the energy bridge connects fully.,Aktifkan kedua pelat lantai agar jembatan energinya tersambung penuh.
 level.level_1_3.title,East Archive Gate,Gerbang Arsip Timur
-level.level_2_1.chapter_subtitle,CHAPTER 2  •  ELEVATION,CHAPTER 2  •  ELEVASI
+level.level_2_1.chapter_subtitle,CHAPTER 2,CHAPTER 2
 level.level_2_1.clearDialogue.0.text,"Slowly, this old building is starting to respond to our steps again.","Pelan-pelan, bangunan lama ini mulai merespons langkah kita lagi."
 level.level_2_1.district_label,MATAHARI APARTMENTS // L1,RUSUN MATAHARI // L1
 level.level_2_1.fragment_title,Second-Floor Clothesline,Jemuran Lantai Dua
@@ -146,7 +141,7 @@ level.level_2_1.hints.2,"Once the right bridge is active, bring CORE-01 up to th
 level.level_2_1.openingDialogue.0.text,The bridge trigger plate is on the left balcony!,Pelat pemicu jembatan berada di atas balkon kiri!
 level.level_2_1.openingDialogue.1.text,Press [TAB] to switch to Flexible Mode so Rect can jump and use [F] telekinesis.,Tekan [TAB] untuk beralih ke Mode Fleksibel agar Rect bisa melompat dan memakai telekinesis [F].
 level.level_2_1.title,Matahari Apartments Stairs,Tangga Rusun Matahari
-level.level_2_2.chapter_subtitle,CHAPTER 2  •  ELEVATION,CHAPTER 2  •  ELEVASI
+level.level_2_2.chapter_subtitle,CHAPTER 2,CHAPTER 2
 level.level_2_2.clearDialogue.0.text,Your telekinesis beam is getting steadier. The tower top is one step away.,Sinar telekinesismu makin stabil. Puncak menara tinggal selangkah lagi.
 level.level_2_2.district_label,MATAHARI APARTMENTS // L2,RUSUN MATAHARI // L2
 level.level_2_2.hints.0,Press [TAB] to switch to Flexible Mode so Telekinesis is active.,Tekan [TAB] ke Mode Fleksibel agar Telekinesis aktif.
@@ -155,7 +150,7 @@ level.level_2_2.hints.2,"Aim at CORE-01 on the upper-left tower, press [F] to lo
 level.level_2_2.openingDialogue.0.text,CORE-01 is stuck on top of the west pole with no stairs!,CORE-01 terjebak di puncak tiang barat tanpa tangga!
 level.level_2_2.openingDialogue.1.text,"In Flexible Mode [TAB], use the [F] Telekinesis beam to lower objects from high places.","Di Mode Fleksibel [TAB], gunakan sinar [F] Telekinesis untuk menurunkan benda dari tempat tinggi."
 level.level_2_2.title,Apartment Upper Terrace,Teras Atas Rusun
-level.level_2_3.chapter_subtitle,CHAPTER 2  •  ELEVATION,CHAPTER 2  •  ELEVASI
+level.level_2_3.chapter_subtitle,CHAPTER 2,CHAPTER 2
 level.level_2_3.clearDialogue.0.text,Elevation Sector connected. The Archive Building door is starting to register.,Sektor Elevasi terhubung. Pintu Gedung Arsip mulai terbaca.
 level.level_2_3.district_label,APARTMENT TOWER,MENARA RUSUN
 level.level_2_3.fragment_title,Nara's Transmitter Antenna,Antena Pemancar Nara
@@ -165,7 +160,7 @@ level.level_2_3.hints.2,"Once the bridge to the top is active, bring CORE-01 up 
 level.level_2_3.openingDialogue.0.text,The tower top is guarded by a middle barrier and broken stairs.,Puncak menara dijaga pagar tengah sekaligus tangga putus.
 level.level_2_3.openingDialogue.1.text,"Open the barrier with the left plate first, then bring the second weight to the right balcony.","Buka pagar dengan pelat kiri dulu, lalu bawa pemberat kedua ke balkon kanan."
 level.level_2_3.title,Top of the Apartment Tower,Puncak Menara Rusun
-level.level_3_1.chapter_subtitle,CHAPTER 3  •  ROTATION,CHAPTER 3  •  ROTASI
+level.level_3_1.chapter_subtitle,CHAPTER 3,CHAPTER 3
 level.level_3_1.clearDialogue.0.text,Exactly right. The door to the inner archive chamber clicks immediately.,Pas sekali. Pintu menuju ruang dalam arsip langsung berbunyi klik.
 level.level_3_1.district_label,ARCHIVE LOBBY,LOBI ARSIP
 level.level_3_1.fragment_title,Archive Chamber Twist Lock,Kunci Putar Ruang Arsip
@@ -175,7 +170,7 @@ level.level_3_1.hints.2,Place the aligned CORE-01 right into the center of ANCHO
 level.level_3_1.openingDialogue.0.text,This Anchor socket has a direction lock. Pay attention to the arrow on the Anchor mount.,Soket Anchor ini memiliki pengunci arah. Perhatikan panah pada dudukan Anchor.
 level.level_3_1.openingDialogue.1.text,Press [R] while holding or pulling the cube to rotate it 90 degrees.,Tekan [R] saat memegang atau menarik kubus untuk memutarnya 90 derajat.
 level.level_3_1.title,Archive Direction Lock,Kunci Arah Arsip
-level.level_3_2.chapter_subtitle,CHAPTER 3  •  ROTATION,CHAPTER 3  •  ROTASI
+level.level_3_2.chapter_subtitle,CHAPTER 3,CHAPTER 3
 level.level_3_2.clearDialogue.0.text,The city's archive recordings are hidden in a unit never recorded on any official map...,Rekaman arsip kota tersembunyi di unit yang tidak pernah dicatat peta resmi...
 level.level_3_2.district_label,ARCHIVE MIRROR CHAMBER,RUANG CERMIN ARSIP
 level.level_3_2.hints.0,Bring PRISMA-BERAT to PAD-CERMIN on the left to turn on the upward stairs.,Bawa PRISMA-BERAT ke PAD-CERMIN di kiri untuk menyalakan tangga naik.
@@ -184,7 +179,7 @@ level.level_3_2.hints.2,Bring CORE-01 up the bridge to ANCHOR-01.,Bawa CORE-01 n
 level.level_3_2.openingDialogue.0.text,This socket flips to SOUTH — opposite the direction you came from.,Soket kali ini membalik ke arah SELATAN — berlawanan dari arah kedatanganmu.
 level.level_3_2.openingDialogue.1.text,Rotate CORE-01 twice before installing it.,Putar CORE-01 dua kali sebelum memasangnya.
 level.level_3_2.title,Archive Mirror Chamber,Ruang Cermin Arsip
-level.level_3_3.chapter_subtitle,CHAPTER 3  •  ROTATION,CHAPTER 3  •  ROTASI
+level.level_3_3.chapter_subtitle,CHAPTER 3,CHAPTER 3
 level.level_3_3.clearDialogue.0.text,The final tone sounds. The keys to the Reconstruction system — Fusion and Partition — are now open to you.,Nada terakhir berbunyi. Kunci sistem Rekonstruksi — Fusion dan Partition — kini terbuka untukmu.
 level.level_3_3.district_label,DANU PIANO UNIT,UNIT PIANO DANU
 level.level_3_3.fragment_title,Untitled Score,Partitur Tanpa Judul
@@ -194,7 +189,7 @@ level.level_3_3.hints.2,Climb the bridge stairs in the middle and install CORE-0
 level.level_3_3.openingDialogue.0.text,"That room in the left corner is Danu's old apartment... even in the simulation, his piano is still there.","Ruangan di sudut kiri itu apartemen lama Danu... bahkan di dalam simulasi, pianonya masih ada."
 level.level_3_3.openingDialogue.1.text,"Activate both plates to raise the bridge, then lock the core facing WEST (270°).","Aktifkan kedua pelat agar jembatan naik, lalu kunci inti menghadap BARAT (270°)."
 level.level_3_3.title,Unindexed Apartment,Apartemen Tak Terindeks
-level.level_4_1.chapter_subtitle,CHAPTER 4  •  FUSION & PARTITION,CHAPTER 4  •  FUSION & PARTITION
+level.level_4_1.chapter_subtitle,CHAPTER 4,CHAPTER 4
 level.level_4_1.clearDialogue.0.text,Success! Now you've mastered FUSION [2] to combine heavy loads.,Berhasil! Sekarang kamu menguasai FUSION [2] untuk menggabungkan beban berat.
 level.level_4_1.district_label,FUSION WORKSHOP // 01,BENGKEL FUSION // 01
 level.level_4_1.fragment_title,Law of Conservation of Space,Hukum Kekekalan Ruang
@@ -204,7 +199,7 @@ level.level_4_1.hints.2,"Bring the combined 2.4 t block to PAD-BERAT so the red 
 level.level_4_1.openingDialogue.0.text,The PAD-BERAT plate needs at least 2.2 t. In front of you are the RINGAN-A cube (1.2 t) and the RINGAN-B prism (1.2 t).,Pelat PAD-BERAT butuh minimal 2.2 ton. Di depanmu ada Kubus RINGAN-A (1.2 t) dan Prisma RINGAN-B (1.2 t).
 level.level_4_1.openingDialogue.1.text,"Bring one near its pair until the green curved line lights up, then press [2] FUSION to merge the different shapes.","Bawa salah satu mendekati pasangannya hingga garis lengkung hijau menyala, lalu tekan [2] FUSION untuk menyatukan bentuk yang berbeda."
 level.level_4_1.title,Two Weights Become One,Dua Beban Jadi Satu
-level.level_4_2.chapter_subtitle,CHAPTER 4  •  FUSION & PARTITION,CHAPTER 4  •  FUSION & PARTITION
+level.level_4_2.chapter_subtitle,CHAPTER 4,CHAPTER 4
 level.level_4_2.clearDialogue.0.text,One object becomes two keys. A fair split saves this path.,Satu benda jadi dua kunci. Pembagian yang adil menyelamatkan jalur ini.
 level.level_4_2.district_label,PARTITION CHAMBER // 02,RUANG PARTITION // 02
 level.level_4_2.fragment_title,Controlled Fragments,Pecahan yang Terkendali
@@ -214,7 +209,7 @@ level.level_4_2.hints.2,"Place each fragment on PAD-KIRI and PAD-KANAN, then bri
 level.level_4_2.openingDialogue.0.text,There is only one MONOLIT block weighing 2.4 t. The orange laser plane shows where the pieces will fall.,Hanya ada satu blok MONOLIT seberat 2.4 ton. Bidang laser oranye menunjukkan ke mana belahan akan jatuh.
 level.level_4_2.openingDialogue.1.text,"By default the cut direction follows Rect's facing; press [3] to rotate the cutting plane (Left|Right, Front|Back, Top|Bottom), then [1] PARTITION.","Secara otomatis arah potong mengikuti hadap Rect; tekan [3] untuk memutar bidang potong (Kiri|Kanan, Depan|Belakang, Atas|Bawah), lalu [1] PARTITION."
 level.level_4_2.title,One Split into Two,Satu Dibelah Dua
-level.level_4_3.chapter_subtitle,CHAPTER 4  •  FUSION & PARTITION,CHAPTER 4  •  FUSION & PARTITION
+level.level_4_3.chapter_subtitle,CHAPTER 4,CHAPTER 4
 level.level_4_3.clearDialogue.0.text,All basic mechanics have been mastered. The main storm in Tepi City is right in front of us.,Semua mekanik dasar telah dikuasai. Badai utama di Kota Tepi sudah di depan mata.
 level.level_4_3.district_label,RECONSTRUCTION JUNCTION,SIMPUL REKONSTRUKSI
 level.level_4_3.fragment_title,Final Laboratory Notes,Catatan Terakhir Laboratorium
@@ -224,7 +219,7 @@ level.level_4_3.hints.2,Step 3: Rotate CORE-01 with [R] twice until it faces 180
 level.level_4_3.openingDialogue.0.text,"Combined test: left plate needs >= 1.0 t, right plate needs >= 2.2 t.","Uji gabungan: pelat kiri butuh >= 1.0 t, pelat kanan butuh >= 2.2 t."
 level.level_4_3.openingDialogue.1.text,"Use Partition [1] then Fusion [2] in sequence, then rotate CORE-01 [R] to 180°.","Gunakan Partition [1] lalu Fusion [2] secara berurutan, lalu putar CORE-01 [R] ke arah 180°."
 level.level_4_3.title,Harmony of Two Directions,Harmoni Dua Arah
-level.level_5_1.chapter_subtitle,CHAPTER 5  •  STORM & FINAL CHOICE,CHAPTER 5  •  BADAI & PILIHAN AKHIR
+level.level_5_1.chapter_subtitle,CHAPTER 5,CHAPTER 5
 level.level_5_1.clearDialogue.0.text,Warning: Final Choice Chamber reached. Prepare to make a decision for Tepi City.,Peringatan: Ruang Pilihan Akhir telah dicapai. Bersiaplah mengambil keputusan untuk Kota Tepi.
 level.level_5_1.district_label,NORTH LEVEE THRESHOLD,AMBANG TANGGUL UTARA
 level.level_5_1.fragment_title,North Levee Wave,Gelombang Tanggul Utara
@@ -234,7 +229,7 @@ level.level_5_1.hints.2,"Rotate CORE-01 with [R] to 90° (East), then bring it p
 level.level_5_1.openingDialogue.0.text,An energy barrier and a broken bridge block the door to the levee control core.,Satu pagar energi dan jembatan rusak menghalangi pintu menuju inti pengendali tanggul.
 level.level_5_1.openingDialogue.1.text,"Use all your abilities: Partition [1], Fusion [2], Telekinesis [F], and Rotation [R].","Gunakan seluruh kemampuanmu: Partition [1], Fusion [2], Telekinesis [F], dan Rotasi [R]."
 level.level_5_1.title,Storm Threshold,Ambang Badai
-level.level_5_2.chapter_subtitle,CHAPTER 5  •  FINAL CHOICE,CHAPTER 5  •  PILIHAN AKHIR
+level.level_5_2.chapter_subtitle,CHAPTER 5,CHAPTER 5
 level.level_5_2.clearDialogue.0.text,The decision has been recorded in the history of Tepi City.,Keputusan telah tercatat di sejarah Kota Tepi.
 level.level_5_2.district_label,TEPI CITY CENTER JUNCTION,SIMPUL PUSAT KOTA TEPI
 level.level_5_2.fragment_title,Voices of Tepi City Residents,Suara Warga Kota Tepi
@@ -244,7 +239,7 @@ level.level_5_2.hints.2,Choice C (Archivist — North): Press [1] Partition on C
 level.level_5_2.openingDialogue.0.text,Three final paths light up before you. Decide where CORE-01 will be channeled:,Tiga jalur terakhir menyala di hadapanmu. Tentukan ke mana CORE-01 akan disalurkan:
 level.level_5_2.openingDialogue.1.text,East: NORTH LEVEE (save the physical city)  •  North: TRANSMITTER (split with Partition [1])  •  West: ARCHIVE VAULT.,Timur: TANGGUL UTARA (selamatkan kota fisik)  •  Utara: PEMANCAR (pecah dengan Partition [1])  •  Barat: BRANKAS ARSIP.
 level.level_5_2.title,Tepi City's Final Choice,Pilihan Akhir Kota Tepi
-level.levelshowcase.chapter_subtitle,SPECIAL SHOWCASE  •  ALL FEATURES,SPECIAL SHOWCASE  •  SEMUA FITUR
+level.levelshowcase.chapter_subtitle,SANDBOX,SANDBOX
 level.levelshowcase.clearDialogue.0.text,Showcase demo complete! All mechanic and audio-visual systems verified working.,Demo Showcase selesai! Semua sistem mekanik dan audio-visual terverifikasi berfungsi.
 level.levelshowcase.district_label,SANDBOX & DEMO,SANDBOX & DEMO
 level.levelshowcase.fragment_title,POLYMULATOR Demo Archive,Arsip Demo POLYMULATOR
@@ -357,7 +352,7 @@ ui.menu.radial.train,Continue Training,Lanjutkan Pelatihan
 ui.menu.radial.settings,Settings,Pengaturan
 ui.menu.radial.sandbox,Sandbox Mode,Mode Kotak Pasir
 ui.menu.radial.quit,Shutdown the Simulation,Matikan Simulasi
-ui.menu.chapter_footer,Chapter {0} - {1},Bab {0} - {1}
+ui.menu.chapter_footer,Chapter {0},Bab {0}
 ui.menu.continue,Continue Chamber {0}.{1},Lanjutkan Ruangan {0}.{1}
 ui.menu.preview.launch.locked,Locked,Terkunci
 ui.menu.preview.launch.replay,Replay,Main Ulang
@@ -382,10 +377,10 @@ ui.menu.start,Start Simulation  1.1,Mulai Simulasi  1.1
 ui.mode.active,{0} MODE ACTIVE,{0} MODE ACTIVE
 ui.mode.flexible,FLEXIBLE,FLEXIBLE
 ui.mode.flexible_summary,Free Movement  /  Telekinesis,Gerak Bebas  /  Telekinesis
-ui.mode.fusion_locked,FUSION [2] is not active in this chapter,FUSION [2] belum aktif di chapter ini
+ui.mode.fusion_locked,FUSION [2] is not active in this chamber,FUSION [2] belum aktif di ruangan ini
 ui.mode.limited,LIMITED,LIMITED
 ui.mode.limited_summary,Lift  /  Rotate 90°  /  Throw,Angkat  /  Putar 90°  /  Lempar
-ui.mode.partition_locked,PARTITION [1] is not active in this chapter,PARTITION [1] belum aktif di chapter ini
+ui.mode.partition_locked,PARTITION [1] is not active in this chamber,PARTITION [1] belum aktif di ruangan ini
 ui.object.cannot_tether,{0} CANNOT BE TETHERED,{0} CANNOT BE TETHERED
 ui.object.returned,{0} returned to the test chamber,{0} dikembalikan ke ruang uji
 ui.object.static_anchor,{0} IS STATIC ANCHOR,{0} IS STATIC ANCHOR

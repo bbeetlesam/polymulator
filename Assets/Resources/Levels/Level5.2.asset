@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Level5.2
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LevelInfo
   levelTitle: Pilihan Akhir Kota Tepi
-  chapterSubtitle: "CHAPTER 5  \u2022  PILIHAN AKHIR"
+  chapterSubtitle: CHAPTER 5
   districtLabel: SIMPUL PUSAT KOTA TEPI
   parActions: 6
   requireFacingAngle: 0

@@ -28,22 +28,6 @@ namespace Polymulator
         public const string SandboxSceneName = "SandboxMode";
         public const string EndingSceneName = "Level5.2";
 
-        public static readonly string[] ChapterNames =
-        {
-            "",
-            "TRANSLASI",
-            "ELEVASI",
-            "ROTASI",
-            "FUSION & PARTITION",
-            "BADAI & PILIHAN AKHIR"
-        };
-
-        public static string ChapterName(int chapter)
-        {
-            if (chapter <= 0 || chapter >= ChapterNames.Length) return string.Empty;
-            return L.TOr("chapter." + chapter, ChapterNames[chapter]);
-        }
-
         public static string CampaignTitle(CampaignEntry entry)
         {
             return L.TOr(LocalizationKeys.Level(entry.sceneName, "title"), entry.fallbackTitle);

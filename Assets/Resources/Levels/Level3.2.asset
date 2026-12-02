@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Level3.2
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LevelInfo
   levelTitle: Ruang Cermin Arsip
-  chapterSubtitle: "CHAPTER 3  \u2022  ROTASI"
+  chapterSubtitle: CHAPTER 3
   districtLabel: RUANG CERMIN ARSIP
   parActions: 10
   requireFacingAngle: 1

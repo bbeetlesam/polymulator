@@ -29,7 +29,7 @@ namespace Polymulator.EditorTools
             Material darkMat,
             Material trimMetalMat,
             Material chapterAccentMat,
-            CampaignLevelCatalog.ChapterTheme theme,
+            CampaignLevelCatalog.ChamberVisualTheme theme,
             float gridUnit)
         {
             ArchMats am = PrepareArchAssets(platformLowMat, darkMat, trimMetalMat, chapterAccentMat, plinthMat);
@@ -161,7 +161,7 @@ namespace Polymulator.EditorTools
             wgE.shadows = LightShadows.None;
         }
 
-        private static void BuildObservationControlBay(Transform root, ArchMats am, CampaignLevelCatalog.ChapterTheme theme, float gu)
+        private static void BuildObservationControlBay(Transform root, ArchMats am, CampaignLevelCatalog.ChamberVisualTheme theme, float gu)
         {
             Transform g = CreateGroup("Observation Control Booth", root);
             const float centerZ = 16.65f;
@@ -175,7 +175,7 @@ namespace Polymulator.EditorTools
             for (int m = -2; m <= 2; m++)
                 Box(g, "Booth Mullion " + m, am.chamferCube, am.trimMetal, new Vector3(m * 1.9f, centerY, centerZ - 0.38f), new Vector3(0.11f, 2.5f, 0.18f), gu);
 
-            Material boothGlowMat = theme == CampaignLevelCatalog.ChapterTheme.Badai ? am.coolWindow : am.warmWindow;
+            Material boothGlowMat = theme == CampaignLevelCatalog.ChamberVisualTheme.FloodTurbines ? am.coolWindow : am.warmWindow;
             Box(g, "Booth Interior Backdrop", am.chamferSlab, boothGlowMat, new Vector3(0f, centerY + 0.1f, centerZ + 0.42f), new Vector3(8.5f, 2.3f, 0.12f), gu);
             Box(g, "Booth Glazing", am.chamferSlab, am.glassPane, new Vector3(0f, centerY, centerZ - 0.32f), new Vector3(8.6f, 2.35f, 0.06f), gu);
             Box(g, "Booth Console", am.chamferCube, am.darkSteel, new Vector3(0f, 4.02f, centerZ + 0.15f), new Vector3(6.8f, 0.55f, 0.52f), gu);
@@ -185,7 +185,7 @@ namespace Polymulator.EditorTools
             lightGo.transform.localPosition = new Vector3(0f, 4.75f, 14.3f) * gu;
             Light boothLight = lightGo.AddComponent<Light>();
             boothLight.type = LightType.Point;
-            boothLight.color = theme == CampaignLevelCatalog.ChapterTheme.Badai ? PaletteSettings.Teal : PaletteSettings.Peach;
+            boothLight.color = theme == CampaignLevelCatalog.ChamberVisualTheme.FloodTurbines ? PaletteSettings.Teal : PaletteSettings.Peach;
             boothLight.range = 13.5f * gu;
             boothLight.intensity = 3.2f;
             boothLight.shadows = LightShadows.None;
@@ -217,7 +217,7 @@ namespace Polymulator.EditorTools
             Box(g, "Deep Truss W", am.steelTruss, am.trenchFloor, new Vector3(-16.2f, -7.6f, 0f), new Vector3(0.9f, 1.1f, 31.5f), gu);
         }
 
-        private static void BuildSkylightGantriesAndShafts(Transform root, ArchMats am, CampaignLevelCatalog.ChapterTheme theme, float gu)
+        private static void BuildSkylightGantriesAndShafts(Transform root, ArchMats am, CampaignLevelCatalog.ChamberVisualTheme theme, float gu)
         {
             Transform g = CreateGroup("Overhead Skylight Gantries", root);
             for (int i = -2; i <= 2; i++)
@@ -226,7 +226,7 @@ namespace Polymulator.EditorTools
             Box(g, "Main Roof Tie N", am.chamferCube, am.trimMetal, new Vector3(0f, 9.75f, 11.2f), new Vector3(32.0f, 0.42f, 0.72f), gu);
             Box(g, "Main Roof Tie E", am.chamferCube, am.trimMetal, new Vector3(11.2f, 9.75f, 0f), new Vector3(0.72f, 0.42f, 32.0f), gu);
 
-            Material shaftMat = theme == CampaignLevelCatalog.ChapterTheme.Rotasi ? am.beamWarm : am.beamCool;
+            Material shaftMat = theme == CampaignLevelCatalog.ChamberVisualTheme.ArchiveRacks ? am.beamWarm : am.beamCool;
             MeshGo(g, "Skylight Shaft Center", am.lightShaftCone, shaftMat,
                 new Vector3(0f, 0.05f, 7.6f) * gu, Quaternion.Euler(14f, 16f, -14f), new Vector3(3.2f, 10.2f, 3.2f) * gu);
             MeshGo(g, "Skylight Shaft East", am.lightShaftCone, am.beamWarm,
@@ -236,7 +236,7 @@ namespace Polymulator.EditorTools
         }
 
         private static void BuildChapterSpecificSetDressing(
-            Transform root, ArchMats am, Material platformMidMat, CampaignLevelCatalog.ChapterTheme theme, float gu)
+            Transform root, ArchMats am, Material platformMidMat, CampaignLevelCatalog.ChamberVisualTheme theme, float gu)
         {
             Transform g = CreateGroup("Thematic Environment Dressing", root);
             Material accentTeal = LoadMatByName("Sim_Accent_Teal", am.chapterAccent);
@@ -245,7 +245,7 @@ namespace Polymulator.EditorTools
 
             switch (theme)
             {
-                case CampaignLevelCatalog.ChapterTheme.Translasi:
+                case CampaignLevelCatalog.ChamberVisualTheme.MarketStalls:
                     Box(g, "Crane Bridge Rail", am.chamferCube, am.trimMetal, new Vector3(4.5f, 7.4f, 12.8f), new Vector3(16.0f, 0.36f, 0.65f), gu);
                     Box(g, "Crane Trolley", am.chamferCube, am.darkSteel, new Vector3(7.5f, 7.1f, 12.8f), new Vector3(1.6f, 0.72f, 1.0f), gu);
                     Box(g, "Crane Indicator", am.chamferCube, am.chapterAccent, new Vector3(7.5f, 6.72f, 12.8f), new Vector3(0.95f, 0.08f, 0.35f), gu);
@@ -261,7 +261,7 @@ namespace Polymulator.EditorTools
                         new Vector3(12.2f, 0f, -6.8f) * gu, -90f, gu * 1.10f);
                     break;
 
-                case CampaignLevelCatalog.ChapterTheme.Elevasi:
+                case CampaignLevelCatalog.ChamberVisualTheme.HousingBalconies:
                     for (int lvl = 0; lvl < 2; lvl++)
                     {
                         float by = 2.6f + lvl * 3.1f;
@@ -279,7 +279,7 @@ namespace Polymulator.EditorTools
                         new Vector3(12.2f, 0f, -6.2f) * gu, -90f, gu * 1.15f);
                     break;
 
-                case CampaignLevelCatalog.ChapterTheme.Rotasi:
+                case CampaignLevelCatalog.ChamberVisualTheme.ArchiveRacks:
                     for (int k = 0; k < 2; k++)
                     {
                         float kz = (k == 0) ? -6.0f : 11.0f;
@@ -294,7 +294,7 @@ namespace Polymulator.EditorTools
                     Box(g, "Archive Gimbal Frame", am.chamferCube, am.chapterAccent, new Vector3(13.2f, 7.6f, 13.2f), new Vector3(2.8f, 0.14f, 2.8f), gu);
                     break;
 
-                case CampaignLevelCatalog.ChapterTheme.Rekonstruksi:
+                case CampaignLevelCatalog.ChamberVisualTheme.ArchiveBanks:
                     PlaceFbxProp(g, "Archive Bank NW", "ArchiveMonolithRack.fbx",
                         new[] { ("Archive_Cabinet", am.darkSteel), ("Archive_TapeModules", am.trimMetal), ("Archive_IndicatorNodes", accentTeal) },
                         new Vector3(-11.8f, 0f, 11.8f) * gu, 0f, gu * 1.12f);
@@ -306,7 +306,7 @@ namespace Polymulator.EditorTools
                         new Vector3(12.2f, 0f, -6.2f) * gu, 90f, gu * 1.12f);
                     break;
 
-                case CampaignLevelCatalog.ChapterTheme.Badai:
+                case CampaignLevelCatalog.ChamberVisualTheme.FloodTurbines:
                     Box(g, "Broken Span Girder 1", am.steelTruss, am.darkSteel, new Vector3(18.8f, 0.4f, -3.5f), new Vector3(4.8f, 0.85f, 1.4f), gu);
                     Box(g, "Broken Span Girder 2", am.chamferCube, am.trimMetal, new Vector3(19.6f, 1.2f, 6.2f), new Vector3(3.6f, 0.42f, 1.1f), gu);
                     PlaceFbxProp(g, "Flood Turbine E1", "FloodTurbinePylon.fbx",
@@ -320,7 +320,7 @@ namespace Polymulator.EditorTools
                         new Vector3(-11.8f, 0f, 11.8f) * gu, 0f, gu * 1.15f);
                     break;
 
-                case CampaignLevelCatalog.ChapterTheme.Sandbox:
+                case CampaignLevelCatalog.ChamberVisualTheme.Sandbox:
                     PlaceFbxProp(g, "Showcase Pasar NW", "PasarStall.fbx",
                         new[] { ("Pasar_Frame", am.darkSteel), ("Pasar_Awning", am.warmWindow), ("Pasar_Lantern", objLight) },
                         new Vector3(-11.6f, 0f, 11.6f) * gu, 0f, gu * 1.05f);

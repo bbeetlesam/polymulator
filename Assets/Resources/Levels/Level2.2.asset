@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Level2.2
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LevelInfo
   levelTitle: Teras Atas Rusun
-  chapterSubtitle: "CHAPTER 2  \u2022  ELEVASI"
+  chapterSubtitle: CHAPTER 2
   districtLabel: RUSUN MATAHARI // L2
   parActions: 10
   requireFacingAngle: 0

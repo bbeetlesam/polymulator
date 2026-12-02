@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Level5.1
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LevelInfo
   levelTitle: Ambang Badai
-  chapterSubtitle: "CHAPTER 5  \u2022  BADAI & PILIHAN AKHIR"
+  chapterSubtitle: CHAPTER 5
   districtLabel: AMBANG TANGGUL UTARA
   parActions: 13
   requireFacingAngle: 1

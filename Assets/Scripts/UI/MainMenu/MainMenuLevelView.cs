@@ -45,9 +45,7 @@ namespace Polymulator
         private void UpdateChapterFooter(int chapter)
         {
             if (chapterFooterLabel == null) return;
-            string theme = chapter > 0 && chapter < SimulationProgress.ChapterNames.Length
-                ? SimulationProgress.ChapterName(chapter) : L.T("ui.menu.archive_short");
-            chapterFooterLabel.text = L.T("ui.menu.chapter_footer", chapter, theme);
+            chapterFooterLabel.text = L.T("ui.menu.chapter_footer", chapter);
         }
 
 

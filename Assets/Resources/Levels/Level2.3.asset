@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Level2.3
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LevelInfo
   levelTitle: Puncak Menara Rusun
-  chapterSubtitle: "CHAPTER 2  \u2022  ELEVASI"
+  chapterSubtitle: CHAPTER 2
   districtLabel: MENARA RUSUN
   parActions: 11
   requireFacingAngle: 0

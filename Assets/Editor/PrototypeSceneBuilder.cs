@@ -556,28 +556,28 @@ namespace Polymulator.EditorTools
             return m;
         }
 
-        private static Material ThemeBorderAccent(Mats m, CampaignLevelCatalog.ChapterTheme theme)
+        private static Material ThemeBorderAccent(Mats m, CampaignLevelCatalog.ChamberVisualTheme theme)
         {
             switch (theme)
             {
-                case CampaignLevelCatalog.ChapterTheme.Elevasi: return m.accentLavender;
-                case CampaignLevelCatalog.ChapterTheme.Rotasi: return m.accentMaroon;
-                case CampaignLevelCatalog.ChapterTheme.Rekonstruksi: return m.accentTeal;
-                case CampaignLevelCatalog.ChapterTheme.Badai: return m.accentGreen;
-                case CampaignLevelCatalog.ChapterTheme.Sandbox: return m.accentLavender;
+                case CampaignLevelCatalog.ChamberVisualTheme.HousingBalconies: return m.accentLavender;
+                case CampaignLevelCatalog.ChamberVisualTheme.ArchiveRacks: return m.accentMaroon;
+                case CampaignLevelCatalog.ChamberVisualTheme.ArchiveBanks: return m.accentTeal;
+                case CampaignLevelCatalog.ChamberVisualTheme.FloodTurbines: return m.accentGreen;
+                case CampaignLevelCatalog.ChamberVisualTheme.Sandbox: return m.accentLavender;
                 default: return m.accentLimited;
             }
         }
 
-        private static Color ThemeLightColor(CampaignLevelCatalog.ChapterTheme theme)
+        private static Color ThemeLightColor(CampaignLevelCatalog.ChamberVisualTheme theme)
         {
             switch (theme)
             {
-                case CampaignLevelCatalog.ChapterTheme.Elevasi: return PaletteSettings.Lavender;
-                case CampaignLevelCatalog.ChapterTheme.Rotasi: return PaletteSettings.Maroon;
-                case CampaignLevelCatalog.ChapterTheme.Rekonstruksi: return PaletteSettings.Teal;
-                case CampaignLevelCatalog.ChapterTheme.Badai: return PaletteSettings.Flamingo;
-                case CampaignLevelCatalog.ChapterTheme.Sandbox: return PaletteSettings.Teal;
+                case CampaignLevelCatalog.ChamberVisualTheme.HousingBalconies: return PaletteSettings.Lavender;
+                case CampaignLevelCatalog.ChamberVisualTheme.ArchiveRacks: return PaletteSettings.Maroon;
+                case CampaignLevelCatalog.ChamberVisualTheme.ArchiveBanks: return PaletteSettings.Teal;
+                case CampaignLevelCatalog.ChamberVisualTheme.FloodTurbines: return PaletteSettings.Flamingo;
+                case CampaignLevelCatalog.ChamberVisualTheme.Sandbox: return PaletteSettings.Teal;
                 default: return PaletteSettings.Sapphire;
             }
         }
@@ -1432,7 +1432,7 @@ namespace Polymulator.EditorTools
             return cameraObject;
         }
 
-        private static void ConfigureLighting(Transform env, Mats m, CampaignLevelCatalog.ChapterTheme theme)
+        private static void ConfigureLighting(Transform env, Mats m, CampaignLevelCatalog.ChamberVisualTheme theme)
         {
             GameObject lightObject = GameObject.Find("Directional Light");
             if (lightObject == null)

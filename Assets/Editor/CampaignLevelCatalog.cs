@@ -9,7 +9,7 @@ namespace Polymulator.EditorTools
     /// </summary>
     public static class CampaignLevelCatalog
     {
-        public enum ChapterTheme { Translasi, Elevasi, Rotasi, Badai, Rekonstruksi, Sandbox }
+        public enum ChamberVisualTheme { MarketStalls, HousingBalconies, ArchiveRacks, ArchiveBanks, FloodTurbines, Sandbox }
 
         public struct PlatformSpec
         {
@@ -86,7 +86,7 @@ namespace Polymulator.EditorTools
             public string title;
             public string chapterSubtitle;
             public string districtLabel;
-            public ChapterTheme theme;
+            public ChamberVisualTheme theme;
             public int parActions;
 
             public bool allowPartition;
@@ -150,8 +150,8 @@ namespace Polymulator.EditorTools
         {
             chapter = 1, level = 1,
             title = "Bangun di Ruangan Kosong",
-            chapterSubtitle = "CHAPTER 1  •  TRANSLASI",
-            districtLabel = "RUANG UJI 01", theme = ChapterTheme.Translasi, parActions = 5,
+            chapterSubtitle = "CHAPTER 1",
+            districtLabel = "RUANG UJI 01", theme = ChamberVisualTheme.MarketStalls, parActions = 5,
             playerSpawnGrid = new Vector3(0f, 0.05f, -6.5f),
             coreSpawnGrid = new Vector3(0f, 0.48f, -1.6f),
             anchorGrid = new Vector3(0f, 0f, 5.4f),
@@ -184,8 +184,8 @@ namespace Polymulator.EditorTools
         {
             chapter = 1, level = 2,
             title = "Jalan Pasar",
-            chapterSubtitle = "CHAPTER 1  •  TRANSLASI",
-            districtLabel = "JALAN PASAR LAMA", theme = ChapterTheme.Translasi, parActions = 8,
+            chapterSubtitle = "CHAPTER 1",
+            districtLabel = "JALAN PASAR LAMA", theme = ChamberVisualTheme.MarketStalls, parActions = 8,
             playerSpawnGrid = new Vector3(0f, 0.05f, -7.2f),
             coreSpawnGrid = new Vector3(4.0f, 0.48f, -2.4f),
             anchorGrid = new Vector3(0f, 0f, 6.8f),
@@ -234,8 +234,8 @@ namespace Polymulator.EditorTools
         {
             chapter = 1, level = 3,
             title = "Gerbang Arsip Timur",
-            chapterSubtitle = "CHAPTER 1  •  TRANSLASI",
-            districtLabel = "GERBANG ARSIP", theme = ChapterTheme.Translasi, parActions = 10,
+            chapterSubtitle = "CHAPTER 1",
+            districtLabel = "GERBANG ARSIP", theme = ChamberVisualTheme.MarketStalls, parActions = 10,
             playerSpawnGrid = new Vector3(0f, 0.05f, -7.5f),
             coreSpawnGrid = new Vector3(0f, 0.48f, -4.4f),
             anchorGrid = new Vector3(0f, 1.40f, 6.2f),
@@ -291,8 +291,8 @@ namespace Polymulator.EditorTools
         {
             chapter = 2, level = 1,
             title = "Tangga Rusun Matahari",
-            chapterSubtitle = "CHAPTER 2  •  ELEVASI",
-            districtLabel = "RUSUN MATAHARI // L1", theme = ChapterTheme.Elevasi, parActions = 8,
+            chapterSubtitle = "CHAPTER 2",
+            districtLabel = "RUSUN MATAHARI // L1", theme = ChamberVisualTheme.HousingBalconies, parActions = 8,
             playerSpawnGrid = new Vector3(0f, 0.05f, -7.2f),
             coreSpawnGrid = new Vector3(2.8f, 0.48f, -4.5f),
             anchorGrid = new Vector3(4.2f, 1.40f, 6.0f),
@@ -343,8 +343,8 @@ namespace Polymulator.EditorTools
         {
             chapter = 2, level = 2,
             title = "Teras Atas Rusun",
-            chapterSubtitle = "CHAPTER 2  •  ELEVASI",
-            districtLabel = "RUSUN MATAHARI // L2", theme = ChapterTheme.Elevasi, parActions = 10,
+            chapterSubtitle = "CHAPTER 2",
+            districtLabel = "RUSUN MATAHARI // L2", theme = ChamberVisualTheme.HousingBalconies, parActions = 10,
             playerSpawnGrid = new Vector3(0f, 0.05f, -7.2f),
             coreSpawnGrid = new Vector3(-5.5f, 1.82f, 2.5f),
             anchorGrid = new Vector3(0f, 0f, 7.2f),
@@ -391,8 +391,8 @@ namespace Polymulator.EditorTools
         {
             chapter = 2, level = 3,
             title = "Puncak Menara Rusun",
-            chapterSubtitle = "CHAPTER 2  •  ELEVASI",
-            districtLabel = "MENARA RUSUN", theme = ChapterTheme.Elevasi, parActions = 11,
+            chapterSubtitle = "CHAPTER 2",
+            districtLabel = "MENARA RUSUN", theme = ChamberVisualTheme.HousingBalconies, parActions = 11,
             playerSpawnGrid = new Vector3(0f, 0.05f, -7.6f),
             coreSpawnGrid = new Vector3(0f, 0.48f, -5.0f),
             anchorGrid = new Vector3(0f, 1.50f, 7.0f),
@@ -458,8 +458,8 @@ namespace Polymulator.EditorTools
         {
             chapter = 3, level = 1,
             title = "Kunci Arah Arsip",
-            chapterSubtitle = "CHAPTER 3  •  ROTASI",
-            districtLabel = "LOBI ARSIP", theme = ChapterTheme.Rotasi, parActions = 7,
+            chapterSubtitle = "CHAPTER 3",
+            districtLabel = "LOBI ARSIP", theme = ChamberVisualTheme.ArchiveRacks, parActions = 7,
             requireFacingAngle = true, requiredFacingYaw = 0f, coreStartYaw = 90f,
             playerSpawnGrid = new Vector3(0f, 0.05f, -6.5f),
             coreSpawnGrid = new Vector3(0f, 0.48f, -2.0f),
@@ -492,8 +492,8 @@ namespace Polymulator.EditorTools
         {
             chapter = 3, level = 2,
             title = "Ruang Cermin Arsip",
-            chapterSubtitle = "CHAPTER 3  •  ROTASI",
-            districtLabel = "RUANG CERMIN ARSIP", theme = ChapterTheme.Rotasi, parActions = 10,
+            chapterSubtitle = "CHAPTER 3",
+            districtLabel = "RUANG CERMIN ARSIP", theme = ChamberVisualTheme.ArchiveRacks, parActions = 10,
             requireFacingAngle = true, requiredFacingYaw = 180f, coreStartYaw = 0f,
             playerSpawnGrid = new Vector3(0f, 0.05f, -7.2f),
             coreSpawnGrid = new Vector3(4.4f, 0.48f, -3.8f),
@@ -537,8 +537,8 @@ namespace Polymulator.EditorTools
         {
             chapter = 3, level = 3,
             title = "Apartemen Tak Terindeks",
-            chapterSubtitle = "CHAPTER 3  •  ROTASI",
-            districtLabel = "UNIT PIANO DANU", theme = ChapterTheme.Rotasi, parActions = 11,
+            chapterSubtitle = "CHAPTER 3",
+            districtLabel = "UNIT PIANO DANU", theme = ChamberVisualTheme.ArchiveRacks, parActions = 11,
             requireFacingAngle = true, requiredFacingYaw = 270f, coreStartYaw = 90f,
             addPianoRoomProp = true, playPianoOnClear = true,
             playerSpawnGrid = new Vector3(0f, 0.05f, -7.2f),
@@ -597,8 +597,8 @@ namespace Polymulator.EditorTools
         {
             chapter = 4, level = 1,
             title = "Dua Beban Jadi Satu",
-            chapterSubtitle = "CHAPTER 4  •  FUSION & PARTITION",
-            districtLabel = "BENGKEL FUSION // 01", theme = ChapterTheme.Rekonstruksi, parActions = 7,
+            chapterSubtitle = "CHAPTER 4",
+            districtLabel = "BENGKEL FUSION // 01", theme = ChamberVisualTheme.ArchiveBanks, parActions = 7,
             allowFusion = true, allowPartition = false,
             playerSpawnGrid = new Vector3(0f, 0.05f, -7.2f),
             coreSpawnGrid = new Vector3(4.8f, 0.48f, -4.6f),
@@ -649,8 +649,8 @@ namespace Polymulator.EditorTools
         {
             chapter = 4, level = 2,
             title = "Satu Dibelah Dua",
-            chapterSubtitle = "CHAPTER 4  •  FUSION & PARTITION",
-            districtLabel = "RUANG PARTITION // 02", theme = ChapterTheme.Rekonstruksi, parActions = 8,
+            chapterSubtitle = "CHAPTER 4",
+            districtLabel = "RUANG PARTITION // 02", theme = ChamberVisualTheme.ArchiveBanks, parActions = 8,
             allowFusion = false, allowPartition = true,
             playerSpawnGrid = new Vector3(0f, 0.05f, -7.2f),
             coreSpawnGrid = new Vector3(5.2f, 0.48f, -4.8f),
@@ -702,8 +702,8 @@ namespace Polymulator.EditorTools
         {
             chapter = 4, level = 3,
             title = "Harmoni Dua Arah",
-            chapterSubtitle = "CHAPTER 4  •  FUSION & PARTITION",
-            districtLabel = "SIMPUL REKONSTRUKSI", theme = ChapterTheme.Rekonstruksi, parActions = 12,
+            chapterSubtitle = "CHAPTER 4",
+            districtLabel = "SIMPUL REKONSTRUKSI", theme = ChamberVisualTheme.ArchiveBanks, parActions = 12,
             allowFusion = true, allowPartition = true,
             requireFacingAngle = true, requiredFacingYaw = 180f, coreStartYaw = 0f,
             playerSpawnGrid = new Vector3(0f, 0.05f, -7.6f),
@@ -761,8 +761,8 @@ namespace Polymulator.EditorTools
         {
             chapter = 5, level = 1,
             title = "Ambang Badai",
-            chapterSubtitle = "CHAPTER 5  •  BADAI & PILIHAN AKHIR",
-            districtLabel = "AMBANG TANGGUL UTARA", theme = ChapterTheme.Badai, parActions = 13,
+            chapterSubtitle = "CHAPTER 5",
+            districtLabel = "AMBANG TANGGUL UTARA", theme = ChamberVisualTheme.FloodTurbines, parActions = 13,
             allowFusion = true, allowPartition = true,
             requireFacingAngle = true, requiredFacingYaw = 90f, coreStartYaw = 270f,
             triggerGlitchOnClear = true,
@@ -827,8 +827,8 @@ namespace Polymulator.EditorTools
         {
             chapter = 5, level = 2,
             title = "Pilihan Akhir Kota Tepi",
-            chapterSubtitle = "CHAPTER 5  •  PILIHAN AKHIR",
-            districtLabel = "SIMPUL PUSAT KOTA TEPI", theme = ChapterTheme.Badai, parActions = 6,
+            chapterSubtitle = "CHAPTER 5",
+            districtLabel = "SIMPUL PUSAT KOTA TEPI", theme = ChamberVisualTheme.FloodTurbines, parActions = 6,
             allowFusion = true, allowPartition = true,
             isEndingChamber = true,
             playerSpawnGrid = new Vector3(0f, 0.05f, -6.8f),
@@ -877,8 +877,8 @@ namespace Polymulator.EditorTools
             chapter = 0, level = 0,
             customSceneName = SimulationProgress.SandboxSceneName,
             title = "Ruang Showcase: Semua Mekanik",
-            chapterSubtitle = "SPECIAL SHOWCASE  •  SEMUA FITUR",
-            districtLabel = "SANDBOX & DEMO", theme = ChapterTheme.Sandbox, parActions = 8,
+            chapterSubtitle = "SANDBOX",
+            districtLabel = "SANDBOX & DEMO", theme = ChamberVisualTheme.Sandbox, parActions = 8,
             allowFusion = true, allowPartition = true,
             isSandboxChamber = true,
             addPianoRoomProp = true,

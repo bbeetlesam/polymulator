@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SandboxMode
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LevelInfo
   levelTitle: 'Ruang Showcase: Semua Mekanik'
-  chapterSubtitle: "SPECIAL SHOWCASE  \u2022  SEMUA FITUR"
+  chapterSubtitle: SANDBOX
   districtLabel: SANDBOX & DEMO
   parActions: 8
   requireFacingAngle: 1
