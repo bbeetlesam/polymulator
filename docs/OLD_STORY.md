@@ -129,7 +129,9 @@ These are the Indonesian fallback strings authored in `CampaignLevelCatalog.cs` 
 
 The Sandbox chamber is outside the narrative: `BuildSandbox` presents "Ruang Showcase: Semua Mekanik" with a TIM 8 welcome and a demo-complete line. It is the always-unlocked practice room, not a story beat.
 
-## 4. Memory fragment thread
+## 4. Memory fragment thread (legacy — no longer in canon)
+
+The canon has no record, memory, or collectible channel. The material below is kept only as a record of the implemented dummy story.
 
 The localization and scene assets contain fragments across the campaign. Together, they move from familiar civic life toward preserving the city's identity under threat:
 
@@ -148,7 +150,7 @@ The presentation mixes personal recordings with direct gameplay guidance. Some f
 
 ### Exact fragment text
 
-`strings.csv` carries twelve fragments (the canon calls for seven). Each has a title, a line and a reply line; the reply frequently explains a control instead of extending the record.
+`strings.csv` carries twelve fragments. Canon now has no fragments at all. Each legacy fragment has a title, a line and a reply line; the reply frequently explains a control instead of extending the record.
 
 | Fragment | Line | Reply |
 |---|---|---|
@@ -245,7 +247,7 @@ The canonical story lives in `docs/STORY_BIBLE.md` (v0.7), which declares that i
 | Campaign authoring | `Assets/Editor/CampaignLevelCatalog.cs` | Replace all `title`, `chapterSubtitle`, `districtLabel`, `fragmentTitle`, `openingDialogue`, `clearDialogue`, `hints`, `FragmentSpec` text and the `isEndingChamber` beat with canonical English text. Use only `SIM`, `TELEMETRY`, `ARCHIVE`, `SYSTEM` speakers; remove Mira, Vela, Nara, Danu, Halim and TEPI. |
 | Scene generation | `Assets/Editor/PrototypeSceneBuilder.cs` | Rebuild scenes/assets after the catalog rewrite; no hand-edits to generated `.asset` files. |
 | Level data | `Assets/Resources/Levels/*.asset` | Regenerated story fields only. Keep mechanical fields as-is unless a level's role changes with the storyboard. |
-| Localization | `Assets/Localization/strings.csv` → `Assets/Resources/Localization/English.asset`, `Indonesian.asset` | Rewrite the `level.*` (149), `fragment.*` (39), `ending.*` (21) and relevant `ui.*` story keys; rebuild tables from the CSV. English is canonical; Indonesian translates it. Counter denominator becomes 7 fragments, not 12. |
+| Localization | `Assets/Localization/strings.csv` → `Assets/Resources/Localization/English.asset`, `Indonesian.asset` | Rewrite the `level.*` (149), `ending.*` (21) and relevant `ui.*` story keys; rebuild tables from the CSV. English is canonical; Indonesian translates it. Fragment keys and the memory counter are removed entirely in canon. |
 | Final choice | `Assets/Scripts/World/EndingChoiceController.cs`, `EndingSocketTrigger.cs`, `Assets/Scenes/Level5.2.unity` | Remove the three sockets and `EndingPath` choice entirely. The finale becomes "finish the final objective before reserve expires" vs "reserve expires / leave unfinished". `RecordEnding` should store the canonical outcome, not a route name. |
 | Ending presentation | `Assets/Scripts/UI/SimulationHUDController.cs`, `Assets/UI/SimulationHUD.uxml/.uss` | Replace the three-outcome epilogue overlay with the two canonical sequences; add the top-right `SYSTEM` reserve notification, visible speaker labels for `SIM`/`TELEMETRY`/`ARCHIVE`/`SYSTEM`, and no choice UI. |
 | Progress | `Assets/Scripts/World/SimulationProgress.cs`, `Assets/Scripts/UI/MainMenu/MainMenuTitleView.cs` | Keep fragment tracking for seven records; store/read the canonical ending state; replay remains a fresh iteration. |
@@ -261,14 +263,19 @@ Implementation order follows the bible's own rule: update `STORY_BIBLE.md`, then
 - A **text-only** change touches only `Assets/Editor/CampaignLevelCatalog.cs`, `Assets/Resources/Levels/LevelInfo` assets, `Assets/Localization/strings.csv`, `Assets/Scripts/UI/SimulationHUDController.cs`, `Assets/Scripts/UI/MainMenu/MainMenuTitleView.cs` and `Assets/Scripts/Audio/SimulationAudio.cs`. Use canonical English text; regenerate the locale catalogs from the CSV.
 - A **structural** refactor also touches `Assets/Editor/PrototypeSceneBuilder.cs`, `Assets/Scripts/World/EndingChoiceController.cs`, `EndingSocketTrigger.cs`, `Assets/Scenes/Level5.2.unity` and `Assets/Scripts/World/SimulationProgress.cs`.
 - Do not change level geometry, interaction code, camera configuration, ribbon behaviour, passed-dot colours, HUD overlay structure or palette values in a text-only change.
+- Implementation may expose the countdown as an optional level setting so future levels can use timers, but canon assigns it only to the chamber carrying the ending beat. All other chambers are relaxed and untimed.
 
 ### Display and label details (moved from the bible)
 
 - The game displays chapters only as `CHAPTER 1`, `CHAPTER 2`, and so on, with no semantic title or subtitle. Phase names are authoring terms in the bible and are not displayed as chapter labels.
 - Chamber and district labels are functional identifiers, not named landscapes: `TEST CHAMBER 01`, `CHAMBER 02`, `FINAL CHAMBER`, and similar. The Indonesian locale translates the function without changing the neutral identifier.
-- The Main Menu counter reads `MEMORIES {n} / 7`.
+- The legacy Main Menu counter read `MEMORIES {n} / 7`; canon has no memory counter.
 - Palette values are implementation data: Lavender stays `#B4BEFF`; Mantle stays `#11111B` for MainMenu and fade contexts.
 
 ### Former draft names (moved from the bible)
 
-The reserved roster is Mira, Danu, SIGNAL, Adi, Nara, Vela and RECT-126. They are not characters, speakers, titles, locations or records in canon and must not appear in player-facing text. They may be promoted only by an explicit revision to the bible; until then, anonymous labels such as `ARCHIVE / RESIDENT RECORD` or `ARCHIVE / PRIOR RUN LOG` are used instead.
+The reserved roster is Mira, Danu, SIGNAL, Adi, Nara, Vela and RECT-126. They are not characters, speakers, titles, locations or records in canon and must not appear in player-facing text. They may be promoted only by an explicit revision to the bible. No substitute labels are used; the only player-facing sources are `SIM`, `TELEMETRY` and `SYSTEM`.
+
+### Record channel and human trace (removed from canon)
+
+Bible v0.8 removed the `ARCHIVE` speaker, the seven-record inventory, the `PI//` metadata stamp and the personal `[OPERATOR NOTE]` ending lines. `HANDOFF TRACE` survives only as a `SYSTEM` log of a pre-authorised transfer. Glitches are now incidental simulation faults that SIM may acknowledge or ignore, and extremist control of SIM is author-only context with no named group in player-facing text. The implemented versions of all of the above remain in this document as legacy material.
