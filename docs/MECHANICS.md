@@ -1,15 +1,15 @@
 # POLYMULATOR — Mechanics Canon
 
-**Mechanics version:** v0.5  
-**Status:** Accepted base mechanism + variable authored objectives + runtime-reserve final chamber + scanned properties  
-**Last updated:** 2026-12-02  
+**Mechanics version:** v0.6  
+**Status:** Accepted base mechanism + variable authored objectives + final-chamber shutdown countdown + scanned properties + session log  
+**Last updated:** 2026-12-03  
 **Related story canon:** [`docs/STORY_BIBLE.md`](./STORY_BIBLE.md)
 
 ## 0. Authority and scope
 
 This file is the source of truth for POLYMULATOR's **mechanism design**.
 
-`docs/STORY_BIBLE.md` remains the source of truth for story, characters, language, fragments, and SDG placement. If a mechanic note here touches story, it does so only as a bridge between the two documents. Both documents are aligned: neither assigns a mechanic, objective or label to a chapter. Chapters are ordinal grouping only; phases in the story bible define narrative reveal order, not mechanic rollout.
+`docs/STORY_BIBLE.md` remains the source of truth for story, characters, language, and SDG placement. If a mechanic note here touches story, it does so only as a bridge between the two documents. Both documents are aligned: neither assigns a mechanic, objective or label to a chapter. Chapters are ordinal grouping only; phases in the story bible define narrative reveal order, not mechanic rollout.
 
 If code, assets, or old design notes conflict with this file, this file describes the intended design. Code and assets are downstream and must be updated to match.
 
@@ -20,7 +20,8 @@ This document covers:
 - unlock and level-gating rules,
 - the mandatory Audit phase,
 - authored objectives and tutorial chambers,
-- the final-chamber runtime reserve,
+- the final-chamber shutdown countdown,
+- the read-only, per-session activity log,
 - UI and visual language,
 - story connection,
 - implementation gaps,
@@ -536,8 +537,7 @@ Approved labels come from the story bible:
 |---|---|
 | `SIM` | Instructions and evaluation. |
 | `TELEMETRY` | Action confirmations and rejections. |
-| `SYSTEM` | Audit, certification, and runtime state. |
-| `ARCHIVE` | Fragment and corruption material only. |
+| `SYSTEM` | Audit, certification, runtime, and session-log state. |
 
 No `RECT:` label is used.
 
@@ -551,6 +551,29 @@ The reserve is presented as a top-right push notification, not as a HUD badge or
 - Text is clipped, neutral, and gives no cause, name, or explanation.
 - The notification must not be styled as a real desktop or phone notification. It belongs to the game's HUD and palette.
 - The notification must not appear in any chamber outside the final narrative phase.
+
+### 8.7 Session activity log
+
+The Session Log is a read-only HUD view of events from the current chamber run. It is a display of machine telemetry, not a memory, archive, message, or story channel.
+
+- A visible `LOGS [L]` HUD button and the `L` key open or close the panel. `Escape` closes it before opening the pause menu.
+- Opening the panel does not pause the chamber, change its input rules, or capture keyboard input. The pointer is over interactive HUD while it is over the panel.
+- A session is one chamber run. Its log is created when the chamber starts, held in memory only, and discarded when the scene unloads. It never affects objective checks, Audit, par, stars, unlocks, iteration count, countdown, or endings.
+- Each entry uses the machine's actual local wall-clock timestamp at the time the event occurs, formatted `YYYY-MM-DD HH:mm:ss.fff`. The panel also shows the actual local timestamp at which the chamber session began. Timestamps are not simulated countdown values.
+- Keep at most the newest 200 entries. Append only on event changes; do not log per-frame state, repeated held states, or every countdown tick. Scroll to the newest entry when the log is open. Provide a clear empty state if no entries exist.
+- Translate the interface and message templates through the localization table. The event tags and stable machine identifiers remain unchanged between languages.
+
+Log tags are event categories, not speaker labels:
+
+| Tag | What it records | Examples |
+|---|---|---|
+| `[SYS]` | Session or simulation state | Session started; chamber mode assigned. |
+| `[ACT]` | Completed actions by AI-1959 | Picked up, placed, rotated, threw, pulled, partitioned, fused. |
+| `[SET]` | World-state transitions | `Platform-0` activated or deactivated. |
+| `[OBJ]` | Objective state | Objective completed; final outcome registered. |
+| `[WAR]` | Authored, non-blocking simulation diagnostics | Optional shader variant fallback; render-cache refresh. |
+
+`[WAR]` lines are decorative, predefined, and explicitly non-blocking; they are not real Unity exceptions or gameplay faults. They must not mention SIM, imply a new character, reveal plot, change the chamber, or affect objective flow. Do not use `[ERR]` for fabricated warnings. Logs use `AI-1959` as the action subject; they are system-generated observations, never Rect dialogue.
 
 ---
 

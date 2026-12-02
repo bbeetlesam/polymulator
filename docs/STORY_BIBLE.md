@@ -22,7 +22,7 @@ No specific landscape, city, street, building, or region is named in canon. A ch
 
 The implemented prototype story is recorded in `docs/OLD_STORY.md`. It is a historical record of non-canon draft text, kept only as a reference during the rewrite. Nothing in it overrides this file.
 
-The program has no record or memory channel. Rect recovers, stores, and carries nothing from earlier runs; a collectible or counter would imply a past life the canon denies. Anomalies are incidental simulation faults, not narrative content, and they are never tied to a chamber's objective.
+The program has no collectible, archive, or memory channel. Rect recovers, stores, and carries nothing from earlier runs; a collectible or counter would imply a past life the canon denies. A temporary session log is only a read-only display of current-session telemetry and actions. It is not narrative content, a message from Rect, or persistent information. Anomalies are incidental simulation faults, not narrative content, and they are never tied to a chamber's objective.
 
 The shutdown countdown belongs to the final narrative phase, not to a fixed scene number. It must appear in whichever chamber carries the ending beat. Every other chamber is relaxed and untimed; canon gives them no countdown or failure timer.
 
@@ -78,7 +78,7 @@ They must never be written as people.
 
 1. **Rect is silent.** No `RECT:` dialogue. No “internal monologue” shown to the player. No written messages from Rect. Rect's presence is expressed only through movement, manipulation, and telemetry.
 2. **SIM is one-way.** SIM may command, correct, evaluate, or speculate, but it never holds a conversation.
-3. **No collectible or record channel.** The program holds no material for Rect to recover, store, or carry between iterations. Anomalies are neither rewards nor story content.
+3. **No collectible or archive channel.** The program holds no material for Rect to recover, store, or carry between iterations. The session log is a transient display of machine telemetry, not a record channel, collectible, or story source. Anomalies are neither rewards nor story content.
 4. **Anomalies are incidental faults.** A distorted chamber, a brief black screen, or a similar glitch is a simulation bug. It has no cause in the story, is not tied to any objective, and the level proceeds normally. SIM may acknowledge an anomaly or ignore it; no new label is introduced.
 5. **The mechanism stays literal.** Authored objects and mechanisms are certification instruments. Story text must describe what they do, not invent new abilities.
 6. **Only two characters exist:** RECT / AI-1959 and SIM. Only SIM speaks; Rect never does. No other people, places, prior runs, or landscapes are named.
