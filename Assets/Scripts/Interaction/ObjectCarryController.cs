@@ -6,8 +6,10 @@ namespace Polymulator
     {
         [Header("Carry Anchor (grid units)")]
         public Transform carryAnchor;
-        [Tooltip("Height of the carried object's centre above Rect's feet. Rect is 1 grid unit tall, so 1.7 clears the head.")]
-        public float fallbackCarryHeight = 1.7f;
+        [Tooltip("Fallback height of the carried object's centre above Rect's feet.")]
+        public float fallbackCarryHeight = 1.56f;
+        [Tooltip("Bottom clearance above Rect's feet so carried objects rest directly in Rect's raised hands.")]
+        public float carryBottomClearance = 1.10f;
         [Tooltip("Horizontal offset from Rect. Zero keeps the object directly overhead rather than in front.")]
         public float fallbackCarryForward = 0f;
 
@@ -122,6 +124,7 @@ namespace Polymulator
             target.SetCollidersEnabled(false);
             target.SetHighlight(false, false);
 
+            carryAnchor.localPosition = ComputeCarryAnchorLocalPosition(target);
             target.transform.SetParent(carryAnchor, true);
             target.transform.localPosition = Vector3.zero;
             target.transform.rotation = Quaternion.Euler(0f, heldYawDegrees, 0f);
@@ -367,12 +370,37 @@ namespace Polymulator
         /// Re-anchors the held object each frame, keeps it inside bounds, and renders
         /// the ballistic Throw Trajectory Arc preview in Limited Mode.
         /// </summary>
+        private Vector3 ComputeCarryAnchorLocalPosition(InteractableObject target)
+        {
+            float halfY = GridSettings.ToWorld(0.45f);
+            if (target != null)
+            {
+                if (target.TryGetLocalFootprint(out Vector3 localSize))
+                    halfY = localSize.y * 0.5f;
+                else if (target.TryGetHalfExtents(out Vector3 extents))
+                    halfY = extents.y;
+            }
+
+            float targetY = Mathf.Clamp(
+                GridSettings.ToWorld(carryBottomClearance) + halfY,
+                GridSettings.ToWorld(1.24f),
+                GridSettings.ToWorld(2.25f));
+            return new Vector3(0f, targetY, GridSettings.ToWorld(fallbackCarryForward));
+        }
+
         private void LateUpdate()
         {
             if (carried == null)
             {
                 HideThrowPreview();
                 return;
+            }
+
+            if (carryAnchor != null)
+            {
+                Vector3 desiredAnchor = ComputeCarryAnchorLocalPosition(carried);
+                float anchorBlend = 1f - Mathf.Exp(-18f * Time.deltaTime);
+                carryAnchor.localPosition = Vector3.Lerp(carryAnchor.localPosition, desiredAnchor, anchorBlend);
             }
 
             carried.transform.localPosition = Vector3.zero;

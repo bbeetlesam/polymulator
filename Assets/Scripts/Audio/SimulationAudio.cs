@@ -53,6 +53,8 @@ namespace Polymulator
         private AudioClip clipTypeTick;
         private AudioClip clipPartition;
         private AudioClip clipFusion;
+        private AudioClip clipLiftRise;
+        private AudioClip clipLiftLock;
         private readonly AudioClip[] adiPianoNotes = new AudioClip[5];
 
         private readonly List<AudioClip> ownedClips = new List<AudioClip>(20);
@@ -207,6 +209,18 @@ namespace Polymulator
                      (0.42f * Sine(t, 293.66f) +
                       0.36f * Sine(t, 440f) * StepRatio(t, 0.06f) +
                       0.32f * Sine(t, 587.33f) * StepRatio(t, 0.13f)));
+
+            clipLiftRise = RegisterClip("SFX_LiftRise", 0.78f,
+                t => Env(t, 0.08f, 0.78f) * 0.24f *
+                     (0.55f * Sine(t, Mathf.Lerp(118f, 224f, t / 0.78f)) +
+                      0.30f * Triangle(t, Mathf.Lerp(236f, 448f, t / 0.78f)) +
+                      0.15f * SoftNoise(t, 41f) * 0.35f));
+
+            clipLiftLock = RegisterClip("SFX_LiftLock", 0.26f,
+                t => Env(t, 0.004f, 0.26f) * 0.34f *
+                     (0.55f * Sine(t, 329.63f) +
+                      0.35f * Sine(t, 493.88f) * StepRatio(t, 0.035f) +
+                      0.20f * SoftNoise(t, 19f) * (1f - t / 0.26f)));
         }
 
         private AudioClip RegisterClip(string clipName, float durationSeconds, System.Func<float, float> generator)
@@ -273,6 +287,8 @@ namespace Polymulator
         }
         public static void PlayPartition(Vector3 pos) => EnsureInstance().PlaySpatial("part", Instance.clipPartition, pos, 0.96f, 0.08f, 1.0f, 0.04f);
         public static void PlayFusion(Vector3 pos) => EnsureInstance().PlaySpatial("fuse", Instance.clipFusion, pos, 0.96f, 0.08f, 1.0f, 0.03f);
+        public static void PlaySpawnLiftRise(Vector3 pos) => EnsureInstance().PlaySpatial("lift_rise", Instance.clipLiftRise, pos, 0.78f, 0.4f, 1.0f, 0.02f);
+        public static void PlaySpawnLiftLock(Vector3 pos) => EnsureInstance().PlaySpatial("lift_lock", Instance.clipLiftLock, pos, 0.85f, 0.25f, 1.0f, 0.02f);
         public static void PlaySignalGlitch() => EnsureInstance().PlayUI("glitch", Instance.clipGlitch, 0.72f, 0.4f, 0.05f);
         public static void PlayDialogBlip(bool isHuman) => EnsureInstance().PlayUI("dialog", Instance.clipDialog, 0.6f, 0.08f, isHuman ? 0.08f : 0.02f);
         public static void PlayTypewriterTick(string speaker)

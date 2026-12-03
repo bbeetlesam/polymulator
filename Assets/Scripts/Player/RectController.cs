@@ -54,6 +54,9 @@ namespace Polymulator
 
             if (cameraTransform == null && Camera.main != null)
                 cameraTransform = Camera.main.transform;
+
+            if (GetComponent<ChamberSpawnLiftIntro>() == null)
+                gameObject.AddComponent<ChamberSpawnLiftIntro>();
         }
 
         private void CacheWorldMovementValues()
@@ -67,11 +70,12 @@ namespace Polymulator
 
         private void Update()
         {
-            if (controller == null || Time.timeScale <= 0f) return;
+            if (controller == null || !controller.enabled || Time.timeScale <= 0f) return;
 
+            bool inputBlocked = movementLocked || SimulationInputLock.IsGameplayBlocked;
             Keyboard keyboard = Keyboard.current;
             Vector2 input = Vector2.zero;
-            if (keyboard != null)
+            if (!inputBlocked && keyboard != null)
             {
                 if (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed) input.y += 1f;
                 if (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed) input.y -= 1f;
@@ -79,7 +83,7 @@ namespace Polymulator
                 if (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed) input.x -= 1f;
             }
             if (input.sqrMagnitude > 1f) input.Normalize();
-            if (movementLocked)
+            if (inputBlocked)
             {
                 input = Vector2.zero;
                 planarVelocity = Vector3.zero;

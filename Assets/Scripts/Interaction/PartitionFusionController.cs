@@ -414,6 +414,11 @@ namespace Polymulator
         private void Update()
         {
             if (!fusionStaging || Time.timeScale <= 0f) return;
+            if (SimulationInputLock.IsGameplayBlocked)
+            {
+                CancelFusionStage(silent: true);
+                return;
+            }
 
             if (stagingSource == null || stagingPartner == null)
             {
@@ -444,7 +449,7 @@ namespace Polymulator
             cachedHasValidCut = false;
             cachedHalfMass = 0f;
 
-            if (Time.timeScale <= 0f && !hitStopActive)
+            if ((Time.timeScale <= 0f && !hitStopActive) || SimulationInputLock.IsGameplayBlocked)
             {
                 if (cutPlaneRoot != null && cutPlaneRoot.activeSelf)
                     cutPlaneRoot.SetActive(false);

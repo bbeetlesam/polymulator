@@ -6,25 +6,36 @@ namespace Polymulator
 {
     /// <summary>
     /// Persistent uGUI Screen-Space Overlay transition controller.
-    /// Fades cleanly using Catppuccin Mantle without legacy OnGUI allocations,
+    /// Fades cleanly using Catppuccin Mantle/Crust without legacy OnGUI allocations,
     /// blocking pointer clicks while loading between MainMenu and simulation chambers.
     /// </summary>
     public sealed class SceneTransition : MonoBehaviour
     {
-        private enum Phase { Waiting, FadeOut, FadeIn, Done }
-        private enum Mode { LoadScene, Quit }
+        private enum Phase { Waiting, FadeOut, Activating, FadeIn, Done }
+        private enum Mode { LoadScene, ActivateAsyncOperation, Quit }
 
         private Image fadeImage;
         private string sceneName;
+        private AsyncOperation asyncOperation;
         private float delay;
-        private float fadeDuration;
-        private float startTime;
+        private float fadeOutDuration;
+        private float fadeInDuration;
+        private float phaseElapsed;
+        private int settleFrames;
         private float alpha;
         private Phase phase;
         private Mode mode;
         private Color fadeColor;
 
         private static SceneTransition activeTransition;
+
+        public static bool IsActive => activeTransition != null;
+        public static float CurrentAlpha => activeTransition != null ? activeTransition.alpha : 0f;
+        public static bool IsOpaqueOrFadingOut =>
+            activeTransition != null &&
+            (activeTransition.phase == Phase.Waiting ||
+             activeTransition.phase == Phase.FadeOut ||
+             activeTransition.phase == Phase.Activating);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStaticState()
@@ -38,15 +49,26 @@ namespace Polymulator
         public static void Begin(string targetScene, float waitSeconds, float duration, Color color)
         {
             if (activeTransition != null) return;
-            SceneTransition transition = Create(waitSeconds, duration, color);
+            SceneTransition transition = Create(waitSeconds, duration, duration, color);
             transition.mode = Mode.LoadScene;
             transition.sceneName = targetScene;
+        }
+
+        public static void BeginFromAsyncOperation(AsyncOperation operation, float fadeOutSeconds, float fadeInSeconds, Color color)
+        {
+            if (operation == null) return;
+            if (activeTransition != null) CancelIfActive();
+            SceneTransition transition = Create(0f, fadeOutSeconds, fadeInSeconds, color);
+            transition.mode = Mode.ActivateAsyncOperation;
+            transition.asyncOperation = operation;
+            transition.phase = Phase.FadeOut;
+            transition.phaseElapsed = 0f;
         }
 
         public static void Quit(float waitSeconds, float duration)
         {
             if (activeTransition != null) return;
-            SceneTransition transition = Create(waitSeconds, duration, PaletteSettings.Crust);
+            SceneTransition transition = Create(waitSeconds, duration, duration, PaletteSettings.Crust);
             transition.mode = Mode.Quit;
         }
 
@@ -61,7 +83,7 @@ namespace Polymulator
             Destroy(current.gameObject);
         }
 
-        private static SceneTransition Create(float waitSeconds, float duration, Color color)
+        private static SceneTransition Create(float waitSeconds, float outDuration, float inDuration, Color color)
         {
             GameObject overlay = new GameObject("Scene Transition");
             DontDestroyOnLoad(overlay);
@@ -89,30 +111,33 @@ namespace Polymulator
             activeTransition = transition;
             bool reduce = SimulationSettings.ReduceMotion;
             transition.delay = reduce ? 0f : Mathf.Max(0f, waitSeconds);
-            transition.fadeDuration = reduce ? Mathf.Min(0.10f, Mathf.Max(0.05f, duration)) : Mathf.Max(0.05f, duration);
-            transition.startTime = Time.unscaledTime;
+            transition.fadeOutDuration = reduce ? Mathf.Min(0.08f, Mathf.Max(0.05f, outDuration)) : Mathf.Max(0.05f, outDuration);
+            transition.fadeInDuration = reduce ? Mathf.Min(0.10f, Mathf.Max(0.05f, inDuration)) : Mathf.Max(0.05f, inDuration);
+            transition.phaseElapsed = 0f;
             transition.phase = Phase.Waiting;
             return transition;
         }
 
         private void Update()
         {
-            float elapsed = Time.unscaledTime - startTime;
+            float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
 
             switch (phase)
             {
                 case Phase.Waiting:
-                    if (elapsed >= delay)
+                    phaseElapsed += dt;
+                    if (phaseElapsed >= delay)
                     {
                         phase = Phase.FadeOut;
-                        startTime = Time.unscaledTime;
+                        phaseElapsed = 0f;
                     }
                     break;
 
                 case Phase.FadeOut:
-                    alpha = Mathf.SmoothStep(0f, 1f, elapsed / fadeDuration);
+                    phaseElapsed += dt;
+                    alpha = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(phaseElapsed / fadeOutDuration));
                     ApplyAlpha();
-                    if (elapsed >= fadeDuration)
+                    if (phaseElapsed >= fadeOutDuration)
                     {
                         alpha = 1f;
                         ApplyAlpha();
@@ -121,20 +146,41 @@ namespace Polymulator
                             phase = Phase.Done;
                             QuitGame();
                         }
+                        else if (mode == Mode.ActivateAsyncOperation)
+                        {
+                            Time.timeScale = 1f;
+                            if (asyncOperation != null) asyncOperation.allowSceneActivation = true;
+                            phase = Phase.Activating;
+                            settleFrames = 0;
+                        }
                         else
                         {
-                            phase = Phase.FadeIn;
                             Time.timeScale = 1f;
                             SceneManager.LoadScene(sceneName);
-                            startTime = Time.unscaledTime;
+                            phase = Phase.Activating;
+                            settleFrames = 0;
                         }
                     }
                     break;
 
-                case Phase.FadeIn:
-                    alpha = 1f - Mathf.SmoothStep(0f, 1f, elapsed / fadeDuration);
+                case Phase.Activating:
+                    alpha = 1f;
                     ApplyAlpha();
-                    if (elapsed >= fadeDuration)
+                    if (mode == Mode.ActivateAsyncOperation && asyncOperation != null && !asyncOperation.isDone)
+                        break;
+                    settleFrames++;
+                    if (settleFrames >= 2)
+                    {
+                        phase = Phase.FadeIn;
+                        phaseElapsed = 0f;
+                    }
+                    break;
+
+                case Phase.FadeIn:
+                    phaseElapsed += dt;
+                    alpha = 1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(phaseElapsed / fadeInDuration));
+                    ApplyAlpha();
+                    if (phaseElapsed >= fadeInDuration)
                     {
                         alpha = 0f;
                         ApplyAlpha();

@@ -1299,7 +1299,7 @@ namespace Polymulator.EditorTools
 
             GameObject carryAnchor = new GameObject("Carry Anchor");
             carryAnchor.transform.SetParent(player.transform, false);
-            carryAnchor.transform.localPosition = new Vector3(0f, W(1.78f), 0f);
+            carryAnchor.transform.localPosition = new Vector3(0f, W(1.56f), 0f);
 
             GameObject emitter = new GameObject("Telekinesis Emitter");
             emitter.transform.SetParent(headPivot, false);
@@ -1310,6 +1310,7 @@ namespace Polymulator.EditorTools
             origin.transform.localPosition = new Vector3(0f, W(0.55f), W(0.15f));
 
             player.AddComponent<RectController>();
+            player.AddComponent<ChamberSpawnLiftIntro>();
             modeCtrl = player.AddComponent<SimulationModeController>();
             carry = player.AddComponent<ObjectCarryController>();
             carry.carryAnchor = carryAnchor.transform;
@@ -1416,8 +1417,8 @@ namespace Polymulator.EditorTools
             controller.focusHeight = 0f;
             controller.followTarget = true;
             controller.followSmoothTime = 0.14f;
-            controller.introZoomOnStart = true;
-            controller.introStartBehindRect = true;
+            controller.introZoomOnStart = false;
+            controller.introStartBehindRect = false;
             controller.introStartPitch = 22f;
             controller.introStartDistance = 5.6f;
             controller.introStartHeight = 3.0f;

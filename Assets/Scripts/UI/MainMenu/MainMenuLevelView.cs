@@ -268,7 +268,7 @@ namespace Polymulator
 
 
 
-        private void OpenChapterIndexNow()
+        private void OpenChapterIndexNow(int focusChapter = 0, int focusLevel = 0)
         {
             if (state != MenuState.Title) return;
             state = MenuState.LevelMenu;
@@ -294,12 +294,14 @@ namespace Polymulator
                 }).StartingIn(16);
             }
 
-            previewChapter = currentChapter;
-            previewLevel = currentLevel;
+            int targetChapter = focusChapter > 0 ? focusChapter : currentChapter;
+            int targetLevel = focusLevel > 0 ? focusLevel : currentLevel;
+            previewChapter = targetChapter;
+            previewLevel = targetLevel;
             if (campaignRadial != null)
             {
                 campaignRadial.BeginEntryAnimation();
-                campaignRadial.SetFocus(currentChapter, currentLevel, true);
+                campaignRadial.SetFocus(targetChapter, targetLevel, true);
                 campaignRadial.Focus();
             }
         }

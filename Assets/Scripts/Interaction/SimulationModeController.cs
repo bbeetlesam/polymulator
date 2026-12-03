@@ -92,7 +92,11 @@ namespace Polymulator
 
         private void Update()
         {
-            if (Time.timeScale <= 0f) return;
+            if (Time.timeScale <= 0f || SimulationInputLock.IsGameplayBlocked)
+            {
+                prevTabPressed = false;
+                return;
+            }
             Keyboard keyboard = Keyboard.current;
             if (keyboard == null) return;
 

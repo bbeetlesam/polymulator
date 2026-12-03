@@ -65,7 +65,10 @@ namespace Polymulator
                 case 0: BeginMenuToLevelTransition(); break;
                 case 1: OpenSettings(btnTitleSettings); break;
                 case 2: LaunchSandbox(); break;
-                case 3: BeginShutdown(); break;
+                case 3:
+                    if (shutdownConfirming) ConfirmShutdown();
+                    else BeginShutdown();
+                    break;
             }
         }
 

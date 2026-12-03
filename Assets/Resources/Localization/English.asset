@@ -718,10 +718,10 @@ MonoBehaviour:
   - 'Total Plate Weight: {0:0.0} / {1:0.0} t'
   - '{0:0.0}/{1:0.0} t'
   - 'Weight: '
-  - 'Back to Main Menu  [M]'
+  - 'Back to Level Selection  [M]'
   - "{0}  \u2022  Anchor Locked"
   - Chamber {0} Complete
-  - 'Main Menu  [M]'
+  - 'Level Selection  [M]'
   - "   \u2022   Memory Saved"
   - 'Next Chamber  [Enter]'
   - 'Chamber {0}  [Enter]'

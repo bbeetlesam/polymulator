@@ -129,10 +129,12 @@ namespace Polymulator
         private int throwOrTetherCount;
         private bool hasShownBlueprintConcept;
         private int hintStep;
+        private bool openingBannerDispatched;
 
         private void Awake()
         {
             Time.timeScale = 1f;
+            SimulationInputLock.SetLevelCompleted(false);
             EnsureEventSystem();
             uiDocument = GetComponent<UIDocument>();
             ResolveReferences();
@@ -160,6 +162,15 @@ namespace Polymulator
             RefreshObjectiveText();
             RefreshFusionStageBar();
             RefreshTargetAndPrompt(true);
+
+            if (!SimulationInputLock.IsIntroLocked)
+                DispatchOpeningBannerAndDialogue();
+        }
+
+        private void DispatchOpeningBannerAndDialogue()
+        {
+            if (openingBannerDispatched || chamberCompleted) return;
+            openingBannerDispatched = true;
 
             string prefix = SimulationProgress.IsSandboxScene(SceneManager.GetActiveScene().name)
                 ? L.T("ui.hud.start.showcase")
@@ -198,6 +209,7 @@ namespace Polymulator
         {
             UnsubscribeEvents();
             interactiveHoverCount = 0;
+            SimulationInputLock.SetLevelCompleted(false);
             if (isPaused)
             {
                 isPaused = false;
@@ -426,6 +438,7 @@ namespace Polymulator
                 endingController.OnChoiceFeedback += HandleChoiceFeedback;
             }
             MemoryFragment.OnCollected += HandleFragmentCollected;
+            ChamberSpawnLiftIntro.OnSpawnIntroFinished += HandleSpawnIntroFinished;
         }
 
         private void UnsubscribeEvents()
@@ -479,6 +492,13 @@ namespace Polymulator
                 endingController.OnChoiceFeedback -= HandleChoiceFeedback;
             }
             MemoryFragment.OnCollected -= HandleFragmentCollected;
+            ChamberSpawnLiftIntro.OnSpawnIntroFinished -= HandleSpawnIntroFinished;
+        }
+
+        private void HandleSpawnIntroFinished()
+        {
+            DispatchOpeningBannerAndDialogue();
+            RefreshTargetAndPrompt(true);
         }
 
         private void HandlePickedUp(InteractableObject obj) => RefreshTargetAndPrompt(true);
@@ -699,10 +719,26 @@ namespace Polymulator
         }
         private void HandleChoiceFeedback(string msg) => HandleStatusBanner(msg, PaletteSettings.Peach);
 
+        private void LockGameplayForCompletion()
+        {
+            SimulationInputLock.SetLevelCompleted(true);
+            if (partitionFusionController != null && partitionFusionController.IsFusionStaging)
+                partitionFusionController.CancelFusionStage(silent: true);
+            if (carryController != null && carryController.IsCarrying)
+                carryController.Release();
+            if (telekinesisController != null && telekinesisController.HasTether)
+                telekinesisController.Release(false);
+
+            RectController rect = Object.FindAnyObjectByType<RectController>();
+            if (rect != null) rect.SetMovementLocked(true);
+            RefreshTargetAndPrompt(true);
+        }
+
         private void HandleEndingChosen(EndingOutcome outcome)
         {
             if (chamberCompleted) return;
             chamberCompleted = true;
+            LockGameplayForCompletion();
             RefreshObjectiveText();
             ShowEndingOverlay(outcome);
         }
@@ -711,6 +747,7 @@ namespace Polymulator
         {
             if (endingController != null) return;
             chamberCompleted = true;
+            LockGameplayForCompletion();
             RefreshObjectiveText();
 
             int totalActions = translationCount + rotationCount + throwOrTetherCount;
@@ -951,11 +988,13 @@ namespace Polymulator
                 }
             }
 
+            bool introLocked = SimulationInputLock.IsIntroLocked;
+            bool modalVisible = chamberOverlay != null && !chamberOverlay.ClassListContains("chamber-overlay--hidden");
             bool inFusionStaging = partitionFusionController != null &&
                                    (partitionFusionController.IsFusionStaging ||
                                     partitionFusionController.ConsumedCancelOrConfirmThisFrame);
             Keyboard keyboard = Keyboard.current;
-            if (keyboard != null)
+            if (keyboard != null && !introLocked)
             {
                 if (keyboard.escapeKey.wasPressedThisFrame && !chamberCompleted && !inFusionStaging)
                 {
@@ -972,10 +1011,10 @@ namespace Polymulator
                 if (keyboard.f1Key.wasPressedThisFrame && !isPaused && !chamberCompleted && !inFusionStaging)
                     ShowContextualSimHint();
 
-                if (keyboard.spaceKey.wasPressedThisFrame && storyShowing && !isPaused && !chamberCompleted && !inFusionStaging)
+                if (keyboard.spaceKey.wasPressedThisFrame && storyShowing && !isPaused && !modalVisible && !inFusionStaging)
                     SkipOrAdvanceStory();
 
-                if (isPaused || chamberCompleted)
+                if ((isPaused || chamberCompleted) && modalVisible)
                 {
                     if (!pauseSettingsOpen)
                     {
@@ -1318,6 +1357,7 @@ namespace Polymulator
         {
             SimulationAudio.PlayMenuClick();
             Time.timeScale = 1f;
+            MainMenuController.RequestOpenLevelSelectOnLoad(SceneManager.GetActiveScene().name);
             SceneTransition.Begin("MainMenu", 0.05f, 0.40f);
         }
 
@@ -1325,7 +1365,7 @@ namespace Polymulator
         {
             if (targetCard == null || targetNameLabel == null) return;
 
-            if (isPaused || chamberCompleted)
+            if (isPaused || chamberCompleted || SimulationInputLock.IsIntroLocked)
             {
                 if (force || lastTargetVisible)
                 {

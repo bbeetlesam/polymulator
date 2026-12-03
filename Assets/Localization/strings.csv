@@ -316,10 +316,10 @@ ui.hud.objective.plates,Weight Plates {0}/{1} Active  •  {2}/{3} Complete,Pela
 ui.hud.objective.total_weight,Total Plate Weight: {0:0.0} / {1:0.0} t,Total Beban Pelat: {0:0.0} / {1:0.0} t
 ui.hud.objective.weight_item,{0:0.0}/{1:0.0} t,{0:0.0}/{1:0.0} t
 ui.hud.objective.weights,Weight: ,Beban: 
-ui.hud.overlay.back_to_menu,Back to Main Menu  [M],Kembali ke Menu Utama  [M]
+ui.hud.overlay.back_to_menu,Back to Level Selection  [M],Kembali ke Pilih Level  [M]
 ui.hud.overlay.cleared_subtitle,{0}  •  Anchor Locked,{0}  •  Anchor Terkunci
 ui.hud.overlay.cleared_title,Chamber {0} Complete,Ruangan {0} Selesai
-ui.hud.overlay.main_menu,Main Menu  [M],Menu Utama  [M]
+ui.hud.overlay.main_menu,Level Selection  [M],Pilih Level  [M]
 ui.hud.overlay.memory_saved,   •   Memory Saved,   •   Memori Tersimpan
 ui.hud.overlay.next_generic,Next Chamber  [Enter],Ruangan Berikutnya  [Enter]
 ui.hud.overlay.next_room,Chamber {0}  [Enter],Ruangan {0}  [Enter]

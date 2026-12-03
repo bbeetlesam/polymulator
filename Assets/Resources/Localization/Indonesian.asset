@@ -718,10 +718,10 @@ MonoBehaviour:
   - 'Total Beban Pelat: {0:0.0} / {1:0.0} t'
   - '{0:0.0}/{1:0.0} t'
   - 'Beban: '
-  - 'Kembali ke Menu Utama  [M]'
+  - 'Kembali ke Pilih Level  [M]'
   - "{0}  \u2022  Anchor Terkunci"
   - Ruangan {0} Selesai
-  - 'Menu Utama  [M]'
+  - 'Pilih Level  [M]'
   - "   \u2022   Memori Tersimpan"
   - 'Ruangan Berikutnya  [Enter]'
   - 'Ruangan {0}  [Enter]'

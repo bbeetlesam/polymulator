@@ -57,6 +57,11 @@ namespace Polymulator
         private void Update()
         {
             if (Time.timeScale <= 0f) return;
+            if (SimulationInputLock.IsGameplayBlocked)
+            {
+                SetTarget(null);
+                return;
+            }
             if (partitionFusionController != null &&
                 (partitionFusionController.IsFusionStaging || partitionFusionController.ConsumedCancelOrConfirmThisFrame))
             {
