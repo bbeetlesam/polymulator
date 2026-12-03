@@ -1,7 +1,7 @@
 # POLYMULATOR — Mechanics Canon
 
-**Mechanics version:** v0.7  
-**Status:** Accepted base mechanism + variable authored objectives + final-chamber shutdown countdown + session log + Sandbox Creative profile  
+**Mechanics version:** v0.8  
+**Status:** Accepted base mechanism + composite objectives + final-chamber shutdown countdown + session log + Sandbox Creative profile  
 **Last updated:** 2026-12-03  
 **Related story canon:** [`docs/STORY_BIBLE.md`](./STORY_BIBLE.md)
 
@@ -53,8 +53,8 @@ Every chamber follows this loop:
 2. **Read the space** — Rect may use Scan and Blueprint to inspect objects and the chamber's objective requirements.
 3. **Accept the placement rules** — Grid or Freeform is fixed for this campaign chamber; Rect does not choose or switch it.
 4. **Manipulate** — Rect uses the abilities permitted by its global unlocks, the level allowlist, and the assigned chamber mode.
-5. **Satisfy the chamber** — complete the authored objective, which may involve placement, access, stability, routing, or a combination of those forms.
-6. **Clear** — the authored clear condition confirms the objective.
+5. **Satisfy the chamber** — complete the authored objective, which may contain sequential and/or parallel sub-objectives.
+6. **Clear** — evaluate the authored clear condition, including required sub-objectives and any simultaneous world-state predicates.
 7. **Audit** — the system reviews what Rect did and what it could have done.
 8. **Record** — calibration, stars, fragments, and iteration count are saved.
 9. **Continue** — next chamber, replay, or return to main menu.
@@ -73,6 +73,18 @@ A chamber's objective and clear condition are authored per level. There is no un
 - SIM speaks at the start of a beat and stays silent while the player performs the task.
 - The tutorial still records iteration count and still runs a minimal Audit after clear.
 - Later chambers reuse the same authored-objective model with more complex or combined objectives.
+
+#### Composite objectives and clear conditions
+
+An authored objective may contain one sub-objective or several. Each sub-objective has a stable ID and a completion predicate; the level defines how the sub-objectives relate:
+
+- **Sequential:** a sub-objective lists one or more prerequisites and is not available until those prerequisites are complete.
+- **Parallel/order-independent:** sub-objectives have no dependency on one another. They may be completed in any order, and all required sub-objectives must be complete for the chamber to clear.
+- **Mixed:** a chamber may combine prerequisite chains with independent sub-objectives.
+
+`clearCondition` is separate from objective relationships. It can require completion of the authored sub-objectives and can also check simultaneous world-state predicates. For example, two support plates may both need to be active when the clear condition is evaluated. Authors must state whether a state predicate is checked at clear time or must be maintained for a specified duration. Simultaneous state is not a third objective relationship type.
+
+These relationships govern gameplay completion only. They do not create story branches; SIM's narrative remains linear except for the final ending.
 
 #### Creative Sandbox profile
 
@@ -486,8 +498,9 @@ Recommended fields:
 | `chamberMode` | Placement regime: exactly one value, `Grid` or `Freeform`, fixed at scene load. |
 | `isSandboxChamber` | Marks the non-campaign Sandbox context. It does not change placement rules by itself. |
 | `sandboxProfile` | Optional tool profile. `Creative` is valid only when `isSandboxChamber` is true; it uses Freeform placement and enables sandbox tools including Telekinesis. |
-| `objective` | Objective family or families under assessment. Several may be combined in one chamber. |
-| `clearCondition` | Authored completion condition for the chamber. Anchor lock is only one possible condition. |
+| `objective`             | One or more authored sub-objectives, each with a stable ID, family, and completion predicate.                                                                                    |
+| `objectiveDependencies` | Prerequisite IDs between sub-objectives. No dependency means the sub-objective is parallel/order-independent.                                                                    |
+| `clearCondition`        | Final completion predicate over required sub-objectives and any simultaneous world-state requirements. State whether predicates are checked at clear time or must be maintained. |
 | `tutorial` | When true, teaches controls with a minimal objective and minimal Audit. Does not change `chamberMode`. |
 | `levelAbilityAllowlist` | Abilities usable in this chamber. |
 | `modeOverrides` | Rule exceptions inside the assigned mode, such as `allowThrowInGrid`. |
@@ -687,3 +700,4 @@ These are not planned for the base mechanism:
 - **v0.5 — 2026-12-02:** Aligned with story bible v0.6. Chapters are ordinal grouping only and own no mechanic or objective. The core loop now satisfies an authored objective with an authored clear condition; anchor lock is one possible condition, not a universal chain. Added `objective` and `clearCondition` level fields, generalised Audit and reserve wording, replaced chapter-keyed unlock stages with progressive stages, broadened the literal-mechanism rule, and rewrote SDG 11 around infrastructure references with no named place.
 - **v0.6 — 2026-12-03:** Added the read-only, per-session activity log. Defined local wall-clock timestamps, a 200-entry cap, event tags, localized interface and templates, non-blocking HUD behavior, and decorative non-blocking `[WAR]` entries. Clarified that the log is transient telemetry, not story content or persistent memory.
 - **v0.7 — 2026-12-03:** Defined Grid and Freeform as placement regimes, with Grid snapping only X/Z while Y stays continuous. Separated ability availability from placement mode and added Creative as a Sandbox-only profile using Freeform placement plus the complete sandbox toolset, including Telekinesis. Explicitly excluded Telekinesis from campaign abilities and updated mode tables, level configuration, UI guidance, story connection, and implementation debt.
+- **v0.8 — 2026-12-03:** Formalised composite objectives as sequential, parallel/order-independent, or mixed sub-objectives. Kept simultaneous world-state predicates in the clear condition rather than classifying them as another objective relationship. Updated the core loop, level configuration guidance, and level-authoring template.

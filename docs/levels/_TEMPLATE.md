@@ -6,20 +6,44 @@ Status: Draft
 
 ## Role
 
-[What this level teaches or tests. State clearly if it is a tutorial chamber and whether the plate/bridge/core/anchor chain is omitted.]
+[What this level teaches or tests. State whether it is a tutorial chamber, which abilities it introduces or assesses, and whether its sub-objectives are sequential, parallel/order-independent, or mixed.]
 
 ## World State
 
 - `chamberMode`: `Grid` or `Freeform`
+- `sandboxProfile`: optional; `Creative` only for Sandbox chambers
 - Starting player position:
 - Starting world:
 - Starting HUD:
 - Audio: optional / required
 - Other starting state:
 
+## Objective Breakdown
+
+List one row per sub-objective. A single-goal level uses one row. Every required sub-objective must satisfy its completion predicate before the clear condition passes.
+
+| ID       | Sub-objective | Depends on | Completion predicate |
+| -------- | ------------- | ---------- | -------------------- |
+| `OBJ-01` |               | None       |                      |
+| `OBJ-02` |               |            |                      |
+
+- A sub-objective with no dependencies is parallel/order-independent and may be completed in any order.
+- List prerequisite IDs under `Depends on` for sequential dependencies. Multiple prerequisites mean all listed prerequisites must be complete.
+- Do not use this table to describe world states that must hold simultaneously; list those under Clear Condition instead.
+
+## Clear Condition
+
+| Requirement                         | Definition                                |
+| ----------------------------------- | ----------------------------------------- |
+| Required sub-objectives             |                                           |
+| Simultaneous world-state predicates | None /                                    |
+| Evaluation timing                   | At clear check / maintained until clear / |
+
+State whether simultaneous predicates are checked only when the clear condition is evaluated or must remain true for a specified duration. These predicates are state requirements, not a third objective relationship type.
+
 ## Beat Table
 
-Exact SIM text and trigger timing are defined in [SIM Dialogue and Event Timeline](#sim-dialogue-and-event-timeline). This table uses those IDs.
+Each beat's `End condition` should reference an `OBJ-` ID or the final clear condition. Exact SIM text and trigger timing are defined in [SIM Dialogue and Event Timeline](#sim-dialogue-and-event-timeline). This table uses those IDs.
 
 | Beat | Phase | SIM cue | Player action | World response | End condition |
 | --- | --- | --- | --- | --- | --- |

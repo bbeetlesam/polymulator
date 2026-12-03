@@ -1,6 +1,6 @@
 # POLYMULATOR — Base Story Bible
 
-**Canon version:** v0.9  
+**Canon version:** v0.10  
 **Status:** Accepted base story + two-ending canon + bilingual text rule; no record channel or telekinesis in the campaign  
 **Last updated:** 2026-12-03
 
@@ -98,7 +98,7 @@ They must never be written as people.
 | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | Certification probe | A level task that tests one part of real-world spatial reasoning.                                                                         |
 | Chapter             | Ordinal grouping of chambers only. It has no mechanic, objective, label, or narrative meaning.                                            |
-| Objective           | The chamber's authored goal. Its form varies — placement, access, stability, routing, or other spatial problems — and several may be combined. |
+| Objective           | The chamber's authored goal, which may contain several sub-objectives. Sub-objectives may be sequential or parallel/order-independent. The chamber's clear condition may separately require simultaneous world states. |
 | Iteration           | A run or retry counter. It is not Rect's identity and not a sign of age.                                                                  |
 | Container           | A physical robot body prepared to hold a certified trainee. Named at the ending, never shown.                                             |
 | Lockout             | External suspension of the program's operation. Implied through SIM status, never explained.                                              |
@@ -147,7 +147,7 @@ Earlier probes recombine into one recovery scenario. Under external shutdown pre
 
 ## 7. Objective families
 
-Objectives are authored per chamber. They are not assigned by phase or chapter, and several forms may be combined in one probe. Illustrative objective families (examples, not a fixed list):
+Objectives are authored per chamber. A chamber may contain multiple sub-objectives with dependencies. **Sequential** sub-objectives have prerequisites; **parallel/order-independent** sub-objectives can be completed in any order. The clear condition may separately require multiple world states to be true simultaneously. That simultaneous-state check is a level condition, not a third objective relationship type. These structures are not assigned by phase or chapter. Illustrative objective families (examples, not a fixed list):
 
 | Objective family | Example spatial problem |
 |---|---|
@@ -295,3 +295,4 @@ Implementation mapping is recorded in `docs/OLD_STORY.md` §8: the story-facing 
 - **v0.7 — 2026-12-02:** Removed remaining non-canonical material. Dummy plate/bridge/core/anchor readings, phase-to-mechanic assignments and the named ending objects were replaced with generic certification wording; the ending sample no longer uses dummy object IDs. Prototype, UI-display, palette, counter and file-mapping details were moved to `docs/OLD_STORY.md`, which now holds the legacy record. §7 is now strictly objective families and §13 is a short pointer.
 - **v0.8 — 2026-12-02:** Removed the Memory/record concept entirely. There is no collectible, fragment counter, `ARCHIVE` channel, or personal material anywhere in canon; glitches are incidental simulation faults that SIM may acknowledge or ignore. Story progression is linear through SIM alone, with a false final instruction under extremist control kept as author-only context. The finale keeps two endings reached by player action — certification with deployment, or erasure via expiry, leaving, or following the false instruction — with no human trace. SDG 11 is anchored in infrastructure objectives only.
 - **v0.9 — 2026-12-03:** Clarified that campaign manipulation abilities must remain physically plausible and that telekinesis may appear only in the non-canonical Creative Sandbox profile, never as part of Rect's certification or story.
+- **v0.10 — 2026-12-03:** Formalised composite chamber objectives with sequential and parallel/order-independent sub-objectives, while keeping simultaneous world-state predicates in the clear condition rather than treating them as an objective relationship type.
