@@ -1,6 +1,6 @@
 # POLYMULATOR — Mechanics Canon
 
-**Mechanics version:** v0.8  
+**Mechanics version:** v0.9  
 **Status:** Accepted base mechanism + composite objectives + final-chamber
 shutdown countdown + session log + Sandbox Creative profile  
 **Last updated:** 2026-12-03  
@@ -42,8 +42,9 @@ passed-dot colours, palette values, or the story canon in `STORY_BIBLE.md`.
 
 ## 1. Design principles
 
-1. **Two placement regimes, not two difficulties.** Freeform and Grid test
-   different spatial competencies.
+1. **Two placement regimes, not two difficulties.** Freeform is the intuitive
+   starting regime; Grid is introduced later as a measured certification
+   option, not as a replacement for Freeform or a higher difficulty tier.
 2. **Separate placement from tools.** Grid and Freeform define placement
    constraints; ability availability is controlled separately.
 3. **One placement mode per campaign chamber.** A campaign level uses exactly
@@ -136,8 +137,8 @@ branches; SIM's narrative remains linear except for the final ending.
 
 Creative is a non-campaign tool profile available only in the Sandbox. It uses
 Freeform placement and enables the full set of sandbox tools, including
-telekinesis. It is not a certification placement mode, does not appear in the
-campaign's mode progression, and has no story or certification effect.
+telekinesis. It is not a certification placement mode, is not part of campaign
+placement-mode introduction, and has no story or certification effect.
 Telekinesis is never available in campaign Grid or Freeform chambers.
 
 ### 2.4 Runtime reserve (final chamber only)
@@ -275,6 +276,22 @@ an unrestricted tool set while keeping one placement regime.
 | Telekinesis | No | No | Yes |
 | Scan / Blueprint | If available | If available | Available for sandbox testing |
 | Audit | Mandatory after clear | Mandatory after clear | Not a campaign certification phase |
+
+### 3.6 Placement-mode introduction
+
+Freeform is the intuitive placement regime and the starting mode for early
+chambers. Grid is introduced later as a second certification option, not as a
+replacement for Freeform or a higher difficulty tier. Its introduction is a
+level-design pacing decision, not a chapter or phase assignment.
+
+The first Grid chamber should teach the snap and its placement constraint
+through an objective that benefits from exact alignment. Later chambers may
+return to Freeform when the task is irregular or adaptive. After Grid has been
+introduced, campaign chambers may use either Grid or Freeform, and consecutive
+chambers may alternate.
+
+Use Grid for measured, cell-based structural work and Freeform for irregular or
+adaptive placement. Existing Freeform chambers remain valid after Grid appears.
 
 ---
 
@@ -795,6 +812,9 @@ The mechanism supports the story without adding new characters or dialogue.
 - **Grid mode** is measured placement: X/Z snap to platform cells while Y
   remains continuous for elevation.
 - **Freeform mode** allows continuous placement on X/Y/Z without a grid.
+- **Placement-mode introduction** is level-design pacing, not chapter canon.
+  Grid is introduced later as an option alongside Freeform, not as a
+  replacement or a difficulty tier.
 - **One placement mode per campaign chamber** is SIM's assessment condition;
   Rect does not choose the probe's placement rules.
 - **Abilities** are certification modules, gated separately from placement rules.
@@ -959,3 +979,9 @@ These are not planned for the base mechanism:
   world-state predicates in the clear condition rather than classifying them as
   another objective relationship. Updated the core loop, level configuration
   guidance, and level-authoring template.
+- **v0.9 — 2026-12-03:** Clarified placement-mode introduction. Freeform is the
+  intuitive starting regime; Grid is introduced later as an additional
+  certification option rather than a replacement or difficulty tier. The first
+  Grid chamber should teach the snap with an objective that needs exact
+  placement, after which later chambers may return to Freeform when the task is
+  irregular or adaptive.
