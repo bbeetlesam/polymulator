@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Level1.3
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LevelInfo
   levelTitle: Gerbang Arsip Timur
-  chapterSubtitle: "CHAPTER 1  \u2022  TRANSLASI"
+  chapterSubtitle: CHAPTER 1
   districtLabel: GERBANG ARSIP
   parActions: 10
   requireFacingAngle: 0

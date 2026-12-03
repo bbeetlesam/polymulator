@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Level1.2
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LevelInfo
   levelTitle: Jalan Pasar
-  chapterSubtitle: "CHAPTER 1  \u2022  TRANSLASI"
+  chapterSubtitle: CHAPTER 1
   districtLabel: JALAN PASAR LAMA
   parActions: 8
   requireFacingAngle: 0

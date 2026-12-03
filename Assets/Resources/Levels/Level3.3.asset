@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Level3.3
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LevelInfo
   levelTitle: Apartemen Tak Terindeks
-  chapterSubtitle: "CHAPTER 3  \u2022  ROTASI"
+  chapterSubtitle: CHAPTER 3
   districtLabel: UNIT PIANO DANU
   parActions: 11
   requireFacingAngle: 1

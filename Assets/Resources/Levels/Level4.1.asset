@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Level4.1
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LevelInfo
   levelTitle: Dua Beban Jadi Satu
-  chapterSubtitle: "CHAPTER 4  \u2022  FUSION & PARTITION"
+  chapterSubtitle: CHAPTER 4
   districtLabel: BENGKEL FUSION // 01
   parActions: 7
   requireFacingAngle: 0

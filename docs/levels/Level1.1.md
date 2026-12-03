@@ -4,9 +4,12 @@ Status: Draft
 
 ## Role
 
-A tutorial chamber that teaches movement, pickup, and drop before the player is asked to solve a puzzle. There is no plate, bridge, core, or anchor chain in this level.
+A tutorial chamber that teaches movement, pickup, and drop before the player is
+asked to solve a puzzle. There is no plate, bridge, core, or anchor chain in
+this level.
 
-This level introduces iteration count. SIM does not explain the term here; the player only sees the count on the clear screen.
+This level introduces iteration count. SIM does not explain the term here; the
+player only sees the count on the clear screen.
 
 ## World State
 
@@ -18,7 +21,9 @@ This level introduces iteration count. SIM does not explain the term here; the p
 
 ## Beat Table
 
-Exact SIM text and trigger timing are defined in [SIM Dialogue and Event Timeline](#sim-dialogue-and-event-timeline). This table uses those IDs.
+Exact SIM text and trigger timing are defined in
+[SIM Dialogue and Event Timeline](#sim-dialogue-and-event-timeline). This table
+uses those IDs.
 
 | Beat | Phase | SIM cue | Player action | World response | End condition |
 | --- | --- | --- | --- | --- | --- |
@@ -32,7 +37,10 @@ Exact SIM text and trigger timing are defined in [SIM Dialogue and Event Timelin
 
 ## SIM Dialogue and Event Timeline
 
-This section is canonical for the exact text SIM displays and the events tied to each line. One row is one displayed SIM line. `Before line` lists the state required before the line appears. `After line` lists what happens after the full line finishes displaying.
+This section is canonical for the exact text SIM displays and the events tied to
+each line. One row is one displayed SIM line. `Before line` lists the state
+required before the line appears. `After line` lists what happens after the full
+line finishes displaying.
 
 No other SIM lines occur in this level.
 
@@ -46,23 +54,29 @@ No other SIM lines occur in this level.
 | `SIM-06` | `Placement` | `SIM: Move to the marked platform and press [E] again to drop it.` | Player is carrying `CUBE-01`. | `E` drop is enabled. No world change. | `CUBE-01` is resting inside `PLATFORM-01`. |
 | `SIM-07` | `Clear` | `SIM: Good. You understand how to move objects.` | Both cubes are on their platforms. This line is optional. | Clear screen appears with the iteration count. No further SIM text. | Level ends. |
 
-If `SIM-07` is omitted, the clear screen appears immediately after both cubes are placed.
+If `SIM-07` is omitted, the clear screen appears immediately after both cubes
+are placed.
 
 ## Spatial Setup
 
 - `CUBE-01`: light cube, spawn position in front of the player.
-- `CUBE-02`: light cube, spawn position in front of the player, slightly offset from the first cube.
+- `CUBE-02`: light cube, spawn position in front of the player, slightly offset
+  from the first cube.
 - `PLATFORM-01`: level goal platform, visible from the start.
-- `PLATFORM-02`: level goal platform, hidden below the floor until `CUBE-01` is placed on `PLATFORM-01`.
+- `PLATFORM-02`: level goal platform, hidden below the floor until `CUBE-01` is
+  placed on `PLATFORM-01`.
 - No plate, bridge, core, anchor, or pressure logic is present.
 
 ## Rules
 
 - SIM speaks only at the start of a beat. SIM stays silent during the task.
 - Movement is locked until the first three SIM lines finish.
-- A response line after a completed task is optional. If present, it plays once and does not repeat on failure.
-- The repeat beat does not repeat the instruction text. The player must apply the same pickup and drop sequence without a prompt.
-- `E` performs direct pickup/drop in this tutorial. It does not open Scan or create a telekinesis tether.
+- A response line after a completed task is optional. If present, it plays once
+  and does not repeat on failure.
+- The repeat beat does not repeat the instruction text. The player must apply
+  the same pickup and drop sequence without a prompt.
+- `E` performs direct pickup/drop in this tutorial. It does not open Scan or
+  create a telekinesis tether.
 - There are no timers and no fail states.
 
 ## Terminal State
@@ -76,6 +90,9 @@ If `SIM-07` is omitted, the clear screen appears immediately after both cubes ar
 
 ## Implementation Notes
 
-- Current prototype debt: `Freeform` is currently implemented as a telekinesis tether on `E`. This level assumes direct pickup/drop on `E` and should be treated as a required implementation change when the tutorial is built.
+- Current prototype debt: `Freeform` is currently implemented as a telekinesis
+  tether on `E`. This level assumes direct pickup/drop on `E` and should be
+  treated as a required implementation change when the tutorial is built.
 - `chamberMode` is fixed for the level and does not switch at runtime.
-- Clear condition checks object bounds only. It does not require weight, facing, or fragility.
+- Clear condition checks object bounds only. It does not require weight, facing,
+  or fragility.

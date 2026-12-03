@@ -13,11 +13,6 @@ MonoBehaviour:
   m_Name: English
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LocalizationCatalog
   keys:
-  - chapter.1
-  - chapter.2
-  - chapter.3
-  - chapter.4
-  - chapter.5
   - ending.archivist.badge
   - ending.archivist.epilogue.0
   - ending.archivist.epilogue.1
@@ -406,11 +401,6 @@ MonoBehaviour:
   - ui.menu.loading.level
   - ui.menu.loading.sandbox
   texts:
-  - TRANSLATION
-  - ELEVATION
-  - ROTATION
-  - FUSION & PARTITION
-  - STORM & FINAL CHOICE
   - "Ending C  \u2022  Open Archive"
   - Vela climbs the observation fence as an old radio signal comes back. It is not the SIM system voice but a recording of residents who once planted a message in the silent room.
   - Danu never returned to the control tower, but his piano score played across every district speaker before the storm subsided.
@@ -512,7 +502,7 @@ MonoBehaviour:
   - TOP
   - 'Side {0} is blocked. Choose another side [WASD / Q / 3]'
   - Fusion stage cancelled
-  - "CHAPTER 1  \u2022  TRANSLATION"
+  - CHAPTER 1
   - Main key installed. The door to the Market District is open.
   - Behind the light on this chamber's walls, shadows of the old streets begin to appear.
   - TEST CHAMBER 01
@@ -523,7 +513,7 @@ MonoBehaviour:
   - Simulation session starting. Unit Rect is back online in Test Chamber 01.
   - A yellow core glows in the middle of the floor. Someone left it right on your path.
   - Build in an Empty Chamber
-  - "CHAPTER 1  \u2022  TRANSLATION"
+  - CHAPTER 1
   - Good, the path is open again. Let's keep going toward the archive building.
   - OLD MARKET STREET
   - Morning Bread Stall
@@ -533,7 +523,7 @@ MonoBehaviour:
   - The red gate ahead is locked by the weight plate on the left floor.
   - Find a weight block around the hallway to turn off the barrier.
   - Market Street
-  - "CHAPTER 1  \u2022  TRANSLATION"
+  - CHAPTER 1
   - Translation Sector complete. Access to the apartment building's elevation level is open.
   - ARCHIVE GATE
   - Shift Closing Letter
@@ -543,7 +533,7 @@ MonoBehaviour:
   - The stairs to the archive deck are broken in the middle.
   - Activate both floor plates so the energy bridge connects fully.
   - East Archive Gate
-  - "CHAPTER 2  \u2022  ELEVATION"
+  - CHAPTER 2
   - Slowly, this old building is starting to respond to our steps again.
   - MATAHARI APARTMENTS // L1
   - Second-Floor Clothesline
@@ -553,7 +543,7 @@ MonoBehaviour:
   - The bridge trigger plate is on the left balcony!
   - Press [TAB] to switch to Flexible Mode so Rect can jump and use [F] telekinesis.
   - Matahari Apartments Stairs
-  - "CHAPTER 2  \u2022  ELEVATION"
+  - CHAPTER 2
   - Your telekinesis beam is getting steadier. The tower top is one step away.
   - MATAHARI APARTMENTS // L2
   - Press [TAB] to switch to Flexible Mode so Telekinesis is active.
@@ -562,7 +552,7 @@ MonoBehaviour:
   - CORE-01 is stuck on top of the west pole with no stairs!
   - In Flexible Mode [TAB], use the [F] Telekinesis beam to lower objects from high places.
   - Apartment Upper Terrace
-  - "CHAPTER 2  \u2022  ELEVATION"
+  - CHAPTER 2
   - Elevation Sector connected. The Archive Building door is starting to register.
   - APARTMENT TOWER
   - Nara's Transmitter Antenna
@@ -572,7 +562,7 @@ MonoBehaviour:
   - The tower top is guarded by a middle barrier and broken stairs.
   - Open the barrier with the left plate first, then bring the second weight to the right balcony.
   - Top of the Apartment Tower
-  - "CHAPTER 3  \u2022  ROTATION"
+  - CHAPTER 3
   - Exactly right. The door to the inner archive chamber clicks immediately.
   - ARCHIVE LOBBY
   - Archive Chamber Twist Lock
@@ -582,7 +572,7 @@ MonoBehaviour:
   - This Anchor socket has a direction lock. Pay attention to the arrow on the Anchor mount.
   - Press [R] while holding or pulling the cube to rotate it 90 degrees.
   - Archive Direction Lock
-  - "CHAPTER 3  \u2022  ROTATION"
+  - CHAPTER 3
   - The city's archive recordings are hidden in a unit never recorded on any official map...
   - ARCHIVE MIRROR CHAMBER
   - Bring PRISMA-BERAT to PAD-CERMIN on the left to turn on the upward stairs.
@@ -591,7 +581,7 @@ MonoBehaviour:
   - "This socket flips to SOUTH \u2014 opposite the direction you came from."
   - Rotate CORE-01 twice before installing it.
   - Archive Mirror Chamber
-  - "CHAPTER 3  \u2022  ROTATION"
+  - CHAPTER 3
   - "The final tone sounds. The keys to the Reconstruction system \u2014 Fusion and Partition \u2014 are now open to you."
   - DANU PIANO UNIT
   - Untitled Score
@@ -601,7 +591,7 @@ MonoBehaviour:
   - That room in the left corner is Danu's old apartment... even in the simulation, his piano is still there.
   - "Activate both plates to raise the bridge, then lock the core facing WEST (270\xB0)."
   - Unindexed Apartment
-  - "CHAPTER 4  \u2022  FUSION & PARTITION"
+  - CHAPTER 4
   - Success! Now you've mastered FUSION [2] to combine heavy loads.
   - FUSION WORKSHOP // 01
   - Law of Conservation of Space
@@ -611,7 +601,7 @@ MonoBehaviour:
   - The PAD-BERAT plate needs at least 2.2 t. In front of you are the RINGAN-A cube (1.2 t) and the RINGAN-B prism (1.2 t).
   - Bring one near its pair until the green curved line lights up, then press [2] FUSION to merge the different shapes.
   - Two Weights Become One
-  - "CHAPTER 4  \u2022  FUSION & PARTITION"
+  - CHAPTER 4
   - One object becomes two keys. A fair split saves this path.
   - PARTITION CHAMBER // 02
   - Controlled Fragments
@@ -621,7 +611,7 @@ MonoBehaviour:
   - There is only one MONOLIT block weighing 2.4 t. The orange laser plane shows where the pieces will fall.
   - By default the cut direction follows Rect's facing; press [3] to rotate the cutting plane (Left|Right, Front|Back, Top|Bottom), then [1] PARTITION.
   - One Split into Two
-  - "CHAPTER 4  \u2022  FUSION & PARTITION"
+  - CHAPTER 4
   - All basic mechanics have been mastered. The main storm in Tepi City is right in front of us.
   - RECONSTRUCTION JUNCTION
   - Final Laboratory Notes
@@ -631,7 +621,7 @@ MonoBehaviour:
   - 'Combined test: left plate needs >= 1.0 t, right plate needs >= 2.2 t.'
   - "Use Partition [1] then Fusion [2] in sequence, then rotate CORE-01 [R] to 180\xB0."
   - Harmony of Two Directions
-  - "CHAPTER 5  \u2022  STORM & FINAL CHOICE"
+  - CHAPTER 5
   - 'Warning: Final Choice Chamber reached. Prepare to make a decision for Tepi City.'
   - NORTH LEVEE THRESHOLD
   - North Levee Wave
@@ -641,7 +631,7 @@ MonoBehaviour:
   - An energy barrier and a broken bridge block the door to the levee control core.
   - 'Use all your abilities: Partition [1], Fusion [2], Telekinesis [F], and Rotation [R].'
   - Storm Threshold
-  - "CHAPTER 5  \u2022  FINAL CHOICE"
+  - CHAPTER 5
   - The decision has been recorded in the history of Tepi City.
   - TEPI CITY CENTER JUNCTION
   - Voices of Tepi City Residents
@@ -651,7 +641,7 @@ MonoBehaviour:
   - 'Three final paths light up before you. Decide where CORE-01 will be channeled:'
   - "East: NORTH LEVEE (save the physical city)  \u2022  North: TRANSMITTER (split with Partition [1])  \u2022  West: ARCHIVE VAULT."
   - Tepi City's Final Choice
-  - "SPECIAL SHOWCASE  \u2022  ALL FEATURES"
+  - SANDBOX
   - Showcase demo complete! All mechanic and audio-visual systems verified working.
   - SANDBOX & DEMO
   - POLYMULATOR Demo Archive
@@ -764,7 +754,7 @@ MonoBehaviour:
   - Settings
   - Sandbox Mode
   - Shutdown the Simulation
-  - Chapter {0} - {1}
+  - Chapter {0}
   - Continue Chamber {0}.{1}
   - Locked
   - Replay
@@ -789,10 +779,10 @@ MonoBehaviour:
   - '{0} MODE ACTIVE'
   - FLEXIBLE
   - Free Movement  /  Telekinesis
-  - FUSION [2] is not active in this chapter
+  - FUSION [2] is not active in this chamber
   - LIMITED
   - "Lift  /  Rotate 90\xB0  /  Throw"
-  - PARTITION [1] is not active in this chapter
+  - PARTITION [1] is not active in this chamber
   - '{0} CANNOT BE TETHERED'
   - '{0} returned to the test chamber'
   - '{0} IS STATIC ANCHOR'

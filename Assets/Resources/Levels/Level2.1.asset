@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Level2.1
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LevelInfo
   levelTitle: Tangga Rusun Matahari
-  chapterSubtitle: "CHAPTER 2  \u2022  ELEVASI"
+  chapterSubtitle: CHAPTER 2
   districtLabel: RUSUN MATAHARI // L1
   parActions: 8
   requireFacingAngle: 0

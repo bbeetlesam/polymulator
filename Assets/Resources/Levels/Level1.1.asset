@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Level1.1
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LevelInfo
   levelTitle: Bangun di Ruangan Kosong
-  chapterSubtitle: "CHAPTER 1  \u2022  TRANSLASI"
+  chapterSubtitle: CHAPTER 1
   districtLabel: RUANG UJI 01
   parActions: 5
   requireFacingAngle: 0

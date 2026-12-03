@@ -18,7 +18,7 @@ namespace Polymulator
 
         [Header("Identity")]
         [SerializeField] private string levelTitle = string.Empty;
-        [SerializeField] private string chapterSubtitle = "TRANSLASI";
+        [SerializeField] private string chapterSubtitle = "CHAPTER";
         [SerializeField] private string districtLabel = "RUANG UJI";
         [SerializeField, Min(1)] private int parActions = 8;
 
