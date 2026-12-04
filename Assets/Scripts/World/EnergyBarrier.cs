@@ -19,6 +19,7 @@ namespace Polymulator
         private float openBlend;
 
         public bool IsOpen => isOpen;
+        public event System.Action<EnergyBarrier, bool> OnStateChanged;
 
         private void Awake()
         {
@@ -71,6 +72,7 @@ namespace Polymulator
                 }
             }
 
+            bool prevOpen = isOpen;
             isOpen = allActive;
             if (barrierCollider != null) barrierCollider.enabled = !isOpen;
             if (instant)
@@ -78,9 +80,12 @@ namespace Polymulator
                 openBlend = isOpen ? 1f : 0f;
                 ApplyVisual(openBlend);
             }
-            else if (isOpen)
+            else
             {
-                SimulationVFX.Burst(transform.position, PaletteSettings.Teal, 14, 2.2f);
+                if (isOpen != prevOpen)
+                    OnStateChanged?.Invoke(this, isOpen);
+                if (isOpen)
+                    SimulationVFX.Burst(transform.position, PaletteSettings.Teal, 14, 2.2f);
             }
         }
 
