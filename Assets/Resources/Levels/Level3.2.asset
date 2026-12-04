@@ -12,26 +12,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2763873eddf04f878f13270a059f332a, type: 3}
   m_Name: Level3.2
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LevelInfo
-  levelTitle: Ruang Cermin Arsip
+  levelTitle: Reversed Axis Alignment
   chapterSubtitle: CHAPTER 3
-  districtLabel: RUANG CERMIN ARSIP
+  districtLabel: CHAMBER 08
   parActions: 10
-  requireFacingAngle: 1
-  requiredFacingYaw: 180
-  fragmentTitle: 
-  triggerGlitchOnClear: 0
-  playPianoOnClear: 0
+  chamberMode: 1
+  isSandboxChamber: 0
+  sandboxProfile: 0
+  isTutorialChamber: 0
+  allowRotation: 1
+  allowThrowInGrid: 0
   allowPartition: 0
   allowFusion: 0
+  requireFacingAngle: 1
+  requiredFacingYaw: 180
+  triggerGlitchOnClear: 0
+  playChimeOnClear: 0
+  enableRuntimeReserve: 0
+  runtimeReserveSeconds: 90
   openingDialogue:
-  - speaker: VELA
-    text: "Soket kali ini membalik ke arah SELATAN \u2014 berlawanan dari arah kedatanganmu."
-  - speaker: TEPI
-    text: Putar CORE-01 dua kali sebelum memasangnya.
+  - speaker: SIM
+    text: This chamber socket is inverted to 180 degrees. Check the chevron before release.
+  - speaker: SIM
+    text: Power the crossing with PLATE-01, rotate CORE-01 twice with [R], and seat it on the upper deck.
   clearDialogue:
-  - speaker: DANU
-    text: Rekaman arsip kota tersembunyi di unit yang tidak pernah dicatat peta resmi...
+  - speaker: SIM
+    text: Calibration accepted. Ignore the map index gap on the next sector; it was never cleaned out.
   hints:
-  - Bawa PRISMA-BERAT ke PAD-CERMIN di kiri untuk menyalakan tangga naik.
-  - "Ambil CORE-01 dan tekan [R] DUA KALI sampai arah hadapnya menjadi 180\xB0 (Selatan)."
-  - Bawa CORE-01 naik jembatan ke ANCHOR-01.
+  - Carry LOAD-01 to PLATE-01 on the left to extend the center bridge.
+  - Pick up CORE-01 and press [R] twice until Scan reads 180 degrees.
+  - Carry CORE-01 up the bridge and place it in ANCHOR-01.

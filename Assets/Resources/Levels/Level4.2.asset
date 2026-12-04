@@ -12,31 +12,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2763873eddf04f878f13270a059f332a, type: 3}
   m_Name: Level4.2
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LevelInfo
-  levelTitle: Satu Dibelah Dua
+  levelTitle: Controlled Decomposition
   chapterSubtitle: CHAPTER 4
-  districtLabel: RUANG PARTITION // 02
+  districtLabel: CHAMBER 11
   parActions: 8
-  requireFacingAngle: 0
-  requiredFacingYaw: 0
-  fragmentTitle: Pecahan yang Terkendali
-  triggerGlitchOnClear: 0
-  playPianoOnClear: 0
+  chamberMode: 1
+  isSandboxChamber: 0
+  sandboxProfile: 0
+  isTutorialChamber: 0
+  allowRotation: 1
+  allowThrowInGrid: 0
   allowPartition: 1
   allowFusion: 0
+  requireFacingAngle: 0
+  requiredFacingYaw: 0
+  triggerGlitchOnClear: 0
+  playChimeOnClear: 0
+  enableRuntimeReserve: 0
+  runtimeReserveSeconds: 90
   openingDialogue:
-  - speaker: MIRA
-    text: Hanya ada satu blok MONOLIT seberat 2.4 ton. Bidang laser oranye menunjukkan
-      ke mana belahan akan jatuh.
-  - speaker: VELA
-    text: Secara otomatis arah potong mengikuti hadap Rect; tekan [3] untuk memutar
-      bidang potong (Kiri|Kanan, Depan|Belakang, Atas|Bawah), lalu [1] PARTITION.
+  - speaker: SIM
+    text: Partition module enabled. Only one 2.4 t MONOLITH is available for two separate plates.
+  - speaker: SIM
+    text: Press [3] to cycle the orange cut axis if needed, then press [1] to split MONOLITH into two 1.2 t halves.
   clearDialogue:
-  - speaker: MIRA
-    text: Satu benda jadi dua kunci. Pembagian yang adil menyelamatkan jalur ini.
+  - speaker: SIM
+    text: Mass conservation verified across split outputs. Stay focused; the audit schedule just moved up.
   hints:
-  - 'Dekati atau pegang blok besar MONOLIT (2.4 t): garis bidang laser menunjukkan
-    arah potongan secara real-time.'
-  - Gunakan [3] bila ingin mengubah sumbu potong (Auto / X / Z / Y), lalu tekan [1]
-    untuk membelah MONOLIT menjadi MONOLIT-A & -B (1.2 t x 2).
-  - Taruh masing-masing pecahan di PAD-KIRI dan PAD-KANAN, lalu bawa CORE-01 naik
-    jembatan.
+  - Approach MONOLITH (2.4 t) so the orange cut-plane preview appears.
+  - Press [3] to change the cut axis (Auto / Left-Right / Front-Back / Horizontal), then press [1] to split.
+  - Place one 1.2 t half on PLATE-LEFT and the other on PLATE-RIGHT, then bring CORE-01 up to ANCHOR-01.

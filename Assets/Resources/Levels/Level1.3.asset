@@ -12,27 +12,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2763873eddf04f878f13270a059f332a, type: 3}
   m_Name: Level1.3
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LevelInfo
-  levelTitle: Gerbang Arsip Timur
+  levelTitle: Dual Load Crossing
   chapterSubtitle: CHAPTER 1
-  districtLabel: GERBANG ARSIP
+  districtLabel: CHAMBER 03
   parActions: 10
-  requireFacingAngle: 0
-  requiredFacingYaw: 0
-  fragmentTitle: Surat Penutup Shift
-  triggerGlitchOnClear: 0
-  playPianoOnClear: 0
+  chamberMode: 1
+  isSandboxChamber: 0
+  sandboxProfile: 0
+  isTutorialChamber: 0
+  allowRotation: 1
+  allowThrowInGrid: 0
   allowPartition: 0
   allowFusion: 0
+  requireFacingAngle: 0
+  requiredFacingYaw: 0
+  triggerGlitchOnClear: 0
+  playChimeOnClear: 0
+  enableRuntimeReserve: 0
+  runtimeReserveSeconds: 90
   openingDialogue:
-  - speaker: VELA
-    text: Tangga menuju dek arsip terputus di tengah.
-  - speaker: MIRA
-    text: Aktifkan kedua pelat lantai agar jembatan energinya tersambung penuh.
+  - speaker: SIM
+    text: Grid certification active. Horizontal placement now snaps to floor cells; vertical elevation stays continuous.
+  - speaker: SIM
+    text: Balance both support plates simultaneously to extend the access crossing to the upper deck.
   clearDialogue:
   - speaker: SIM
-    text: Sektor Translasi selesai. Akses ke tingkat elevasi rusun dibuka.
+    text: Dual load balance confirmed under Grid rules. Updating chamber dataset.
   hints:
-  - Letakkan BEBAN-BARAT di PAD-BARAT dan BEBAN-TIMUR di PAD-TIMUR.
-  - Jika kedua pelat sudah hijau, tangga jembatan di tengah akan memanjang hingga
-    menyentuh dek atas.
-  - Bawa CORE-01 naik menyusuri tangga jembatan ke ANCHOR-01.
+  - In Grid mode, objects snap to X/Z floor tiles and Throw is disabled by default.
+  - Place LOAD-WEST on PLATE-WEST and LOAD-EAST on PLATE-EAST to raise the energy bridge.
+  - Carry CORE-01 up the extended bridge stairs to ANCHOR-01.

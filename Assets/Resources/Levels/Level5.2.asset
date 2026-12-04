@@ -12,31 +12,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2763873eddf04f878f13270a059f332a, type: 3}
   m_Name: Level5.2
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LevelInfo
-  levelTitle: Pilihan Akhir Kota Tepi
+  levelTitle: Final Certification
   chapterSubtitle: CHAPTER 5
-  districtLabel: SIMPUL PUSAT KOTA TEPI
-  parActions: 6
-  requireFacingAngle: 0
-  requiredFacingYaw: 0
-  fragmentTitle: Suara Warga Kota Tepi
-  triggerGlitchOnClear: 0
-  playPianoOnClear: 0
+  districtLabel: FINAL CHAMBER
+  parActions: 8
+  chamberMode: 0
+  isSandboxChamber: 0
+  sandboxProfile: 0
+  isTutorialChamber: 0
+  allowRotation: 1
+  allowThrowInGrid: 0
   allowPartition: 1
   allowFusion: 1
+  requireFacingAngle: 1
+  requiredFacingYaw: 0
+  triggerGlitchOnClear: 0
+  playChimeOnClear: 0
+  enableRuntimeReserve: 1
+  runtimeReserveSeconds: 90
   openingDialogue:
-  - speaker: VELA
-    text: 'Tiga jalur terakhir menyala di hadapanmu. Tentukan ke mana CORE-01 akan
-      disalurkan:'
-  - speaker: MIRA
-    text: "Timur: TANGGUL UTARA (selamatkan kota fisik)  \u2022  Utara: PEMANCAR
-      (pecah dengan Partition [1])  \u2022  Barat: BRANKAS ARSIP."
-  clearDialogue:
-  - speaker: TEPI
-    text: Keputusan telah tercatat di sejarah Kota Tepi.
+  - speaker: SIM
+    text: Final certification probe online. Split RESERVE-BLOCK across both relay plates and seat CORE-01 at 0 degrees before external review cuts the feed.
+  clearDialogue: []
   hints:
-  - "Pilihan A (Restoration \u2014 Timur): Bawa CORE-01 langsung ke Soket Timur untuk
-    menutup penuh tanggul kota."
-  - "Pilihan B (Preservation \u2014 Barat): Bawa CORE-01 ke Soket Barat untuk mengabadikan
-    seluruh rekaman arsip."
-  - "Pilihan C (Archivist \u2014 Utara): Tekan [1] Partition pada CORE-01 (atau belah
-    BALOK-ARSIP di PAD-PEMANCAR) lalu pasang ke Soket Utara!"
+  - Split RESERVE-BLOCK (2.0 t) with [1] Partition into two 1.0 t halves.
+  - Place one half on PLATE-RELAY-L and the other on PLATE-RELAY-R to lower BARRIER-FINAL.
+  - Rotate CORE-01 with [R] to 0 degrees (North) and seat it inside ANCHOR-01 before the countdown reaches 00:00.

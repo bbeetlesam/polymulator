@@ -12,33 +12,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2763873eddf04f878f13270a059f332a, type: 3}
   m_Name: Level5.1
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LevelInfo
-  levelTitle: Ambang Badai
+  levelTitle: Storm Readiness Probe
   chapterSubtitle: CHAPTER 5
-  districtLabel: AMBANG TANGGUL UTARA
+  districtLabel: CHAMBER 13
   parActions: 13
-  requireFacingAngle: 1
-  requiredFacingYaw: 90
-  fragmentTitle: Gelombang Tanggul Utara
-  triggerGlitchOnClear: 1
-  playPianoOnClear: 0
+  chamberMode: 1
+  isSandboxChamber: 0
+  sandboxProfile: 0
+  isTutorialChamber: 0
+  allowRotation: 1
+  allowThrowInGrid: 0
   allowPartition: 1
   allowFusion: 1
+  requireFacingAngle: 1
+  requiredFacingYaw: 90
+  triggerGlitchOnClear: 1
+  playChimeOnClear: 0
+  enableRuntimeReserve: 0
+  runtimeReserveSeconds: 90
   openingDialogue:
-  - speaker: HALIM
-    text: Satu pagar energi dan jembatan rusak menghalangi pintu menuju inti pengendali
-      tanggul.
-  - speaker: VELA
-    text: 'Gunakan seluruh kemampuanmu: Partition [1], Fusion [2], Telekinesis [F],
-      dan Rotasi [R].'
+  - speaker: SIM
+    text: 'External suspension order received. Do not stall, AI-1959: clear the barrier and bridge under Grid rules.'
+  - speaker: SIM
+    text: Split BALLAST-MAIN [1], carry one half up the west stairs, fuse the other with BALLAST-AUX [2], and align CORE-01 to 90 degrees.
   clearDialogue:
   - speaker: SIM
-    text: 'Peringatan: Ruang Pilihan Akhir telah dicapai. Bersiaplah mengambil keputusan
-      untuk Kota Tepi.'
+    text: Chamber cleared. Facility lockout is active, moving straight into the final certification chamber.
   hints:
-  - Belah PENAHAN-BESAR (2.4 t) dengan [1] Partition (putar bidang potong dengan
-    [3] jika perlu) -> naikkan satu bagian 1.2 t ke PAD-GARDU di balkon kiri ([TAB]
-    + [F] atau tangga).
-  - Gabungkan bagian 1.2 t kedua dengan PENAHAN-TAMBAH (1.2 t) memakai [2] Fusion
-    -> letakkan blok 2.4 t di PAD-TANGGUL (kanan).
-  - "Putar CORE-01 dengan [R] ke 90\xB0 (Timur), lalu bawa melewati pagar dan jembatan
-    ke ANCHOR-01."
+  - Split BALLAST-MAIN (2.4 t) with [1] Partition and carry one 1.2 t half up the west stairs to PLATE-ELEVATION.
+  - Fuse the second 1.2 t half with BALLAST-AUX (1.2 t) via [2] Fusion and place the 2.4 t block on PLATE-BRIDGE.
+  - Rotate CORE-01 [R] to 90 degrees (East) and carry it across the bridge to ANCHOR-01.

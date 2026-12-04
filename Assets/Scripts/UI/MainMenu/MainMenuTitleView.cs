@@ -247,11 +247,10 @@ namespace Polymulator
                 }
             }
 
-            int fragments = SimulationProgress.GetCollectedFragmentCount();
             if (titleProgressLabel != null)
-                titleProgressLabel.text = L.T("ui.menu.progress.title", totalCleared, totalLevels, fragments);
+                titleProgressLabel.text = L.T("ui.menu.progress.title", totalCleared, totalLevels);
             if (ribbonMetaLabel != null)
-                ribbonMetaLabel.text = L.T("ui.menu.progress.ribbon", totalCleared, totalLevels, fragments);
+                ribbonMetaLabel.text = L.T("ui.menu.progress.ribbon", totalCleared, totalLevels);
         }
 
 

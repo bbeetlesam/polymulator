@@ -12,28 +12,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2763873eddf04f878f13270a059f332a, type: 3}
   m_Name: Level1.2
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LevelInfo
-  levelTitle: Jalan Pasar
+  levelTitle: Route Clearance
   chapterSubtitle: CHAPTER 1
-  districtLabel: JALAN PASAR LAMA
+  districtLabel: CHAMBER 02
   parActions: 8
-  requireFacingAngle: 0
-  requiredFacingYaw: 0
-  fragmentTitle: Gerai Roti Pagi
-  triggerGlitchOnClear: 0
-  playPianoOnClear: 0
+  chamberMode: 0
+  isSandboxChamber: 0
+  sandboxProfile: 0
+  isTutorialChamber: 0
+  allowRotation: 1
+  allowThrowInGrid: 0
   allowPartition: 0
   allowFusion: 0
+  requireFacingAngle: 0
+  requiredFacingYaw: 0
+  triggerGlitchOnClear: 0
+  playChimeOnClear: 0
+  enableRuntimeReserve: 0
+  runtimeReserveSeconds: 90
   openingDialogue:
-  - speaker: MIRA
-    text: Gerbang merah di depan dikunci pelat beban di lantai kiri.
-  - speaker: TEPI
-    text: Cari balok pemberat di sekitar lorong agar pagarnya padam.
+  - speaker: SIM
+    text: Freeform placement active. The forward barrier is locked by PLATE-01 on the left.
+  - speaker: SIM
+    text: Apply at least 1.0 t to PLATE-01 to reopen the crossing, then seat CORE-01.
   clearDialogue:
-  - speaker: MIRA
-    text: Bagus, jalannya terbuka lagi. Ayo terus ke arah gedung arsip.
+  - speaker: SIM
+    text: Route cleared and calibration confirmed. Proceeding to measured grid assessment.
   hints:
-  - Angkat balok BEBAN-PASAR dengan [E] lalu letakkan di atas pelat lantai PAD-PASAR
-    di kiri.
-  - Saat pelat berubah hijau dan pagar merah menghilang, bawa CORE-01 ke ANCHOR-01
-    di utara.
-  - 'Tips: tekan [Klik Kiri] saat memegang balok jika ingin mendorongnya ke depan.'
+  - Pick up LOAD-01 with [E] and place it onto PLATE-01 on the left side.
+  - When PLATE-01 turns green and BARRIER-01 lowers, carry CORE-01 north to ANCHOR-01.
+  - In Freeform mode, you may also press [F] or Left Click while carrying to throw an object.

@@ -91,9 +91,8 @@ namespace Polymulator
                 star.SetTint(i < stars ? PaletteSettings.Green : PaletteSettings.Yellow);
             }
 
-            bool hasMemory = unlocked && SimulationProgress.HasFragment(sceneName);
             if (previewMemoryLabel != null)
-                previewMemoryLabel.style.display = hasMemory ? DisplayStyle.Flex : DisplayStyle.None;
+                previewMemoryLabel.style.display = DisplayStyle.None;
 
             if (btnPreviewLaunch != null)
             {

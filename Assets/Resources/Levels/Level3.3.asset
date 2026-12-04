@@ -12,30 +12,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2763873eddf04f878f13270a059f332a, type: 3}
   m_Name: Level3.3
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LevelInfo
-  levelTitle: Apartemen Tak Terindeks
+  levelTitle: Unindexed Sector Fit
   chapterSubtitle: CHAPTER 3
-  districtLabel: UNIT PIANO DANU
+  districtLabel: CHAMBER 09
   parActions: 11
-  requireFacingAngle: 1
-  requiredFacingYaw: 270
-  fragmentTitle: Partitur Tanpa Judul
-  triggerGlitchOnClear: 0
-  playPianoOnClear: 1
+  chamberMode: 0
+  isSandboxChamber: 0
+  sandboxProfile: 0
+  isTutorialChamber: 0
+  allowRotation: 1
+  allowThrowInGrid: 0
   allowPartition: 0
   allowFusion: 0
+  requireFacingAngle: 1
+  requiredFacingYaw: 270
+  triggerGlitchOnClear: 0
+  playChimeOnClear: 1
+  enableRuntimeReserve: 0
+  runtimeReserveSeconds: 90
   openingDialogue:
-  - speaker: HALIM
-    text: Ruangan di sudut kiri itu apartemen lama Danu... bahkan di dalam simulasi,
-      pianonya masih ada.
-  - speaker: VELA
-    text: "Aktifkan kedua pelat agar jembatan naik, lalu kunci inti menghadap BARAT
-      (270\xB0)."
+  - speaker: SIM
+    text: Unindexed floor geometry detected on the west wall. Do not stop to inspect the static fixture; keep on task.
+  - speaker: SIM
+    text: Activate both plates, rotate CORE-01 to 270 degrees (West), and seat it on the upper deck.
   clearDialogue:
-  - speaker: DANU
-    text: "Nada terakhir berbunyi. Kunci sistem Rekonstruksi \u2014 Fusion dan Partition
-      \u2014 kini terbuka untukmu."
+  - speaker: SIM
+    text: Alignment confirmed. Unlocking Fusion and Partition modules ahead of the external review.
   hints:
-  - Taruh PEMBERAT-KIRI di PAD-KUNCI dan PEMBERAT-KANAN di PAD-NADA.
-  - "Ambil CORE-01, tekan [R] dua kali (dari 90\xB0 ke 270\xB0 / menghadap BARAT,
-    ke arah piano)."
-  - Naiki tangga jembatan di tengah dan pasang CORE-01 ke ANCHOR-01.
+  - Place LOAD-LEFT on PLATE-LEFT and LOAD-RIGHT on PLATE-RIGHT.
+  - Lift CORE-01 and press [R] twice (from 90 degrees to 270 degrees, facing West).
+  - Climb the raised bridge and lock CORE-01 into ANCHOR-01.

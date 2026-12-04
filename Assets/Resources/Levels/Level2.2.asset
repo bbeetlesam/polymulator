@@ -12,29 +12,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2763873eddf04f878f13270a059f332a, type: 3}
   m_Name: Level2.2
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LevelInfo
-  levelTitle: Teras Atas Rusun
+  levelTitle: Upper Terrace Recovery
   chapterSubtitle: CHAPTER 2
-  districtLabel: RUSUN MATAHARI // L2
+  districtLabel: CHAMBER 05
   parActions: 10
-  requireFacingAngle: 0
-  requiredFacingYaw: 0
-  fragmentTitle: 
-  triggerGlitchOnClear: 0
-  playPianoOnClear: 0
+  chamberMode: 0
+  isSandboxChamber: 0
+  sandboxProfile: 0
+  isTutorialChamber: 0
+  allowRotation: 1
+  allowThrowInGrid: 0
   allowPartition: 0
   allowFusion: 0
+  requireFacingAngle: 0
+  requiredFacingYaw: 0
+  triggerGlitchOnClear: 0
+  playChimeOnClear: 0
+  enableRuntimeReserve: 0
+  runtimeReserveSeconds: 90
   openingDialogue:
-  - speaker: MIRA
-    text: CORE-01 terjebak di puncak tiang barat tanpa tangga!
-  - speaker: VELA
-    text: Di Mode Fleksibel [TAB], gunakan sinar [F] Telekinesis untuk menurunkan
-      benda dari tempat tinggi.
+  - speaker: SIM
+    text: CORE-01 is staged on the west terrace and the barrier weight sits on the east rack.
+  - speaker: SIM
+    text: Retrieve LOAD-RACK via the stairs or a clean Freeform throw onto PLATE-NORTH, then recover CORE-01.
   clearDialogue:
-  - speaker: MIRA
-    text: Sinar telekinesismu makin stabil. Puncak menara tinggal selangkah lagi.
+  - speaker: SIM
+    text: Terrace recovery logged. You handle elevation changes more cleanly than earlier builds.
   hints:
-  - Tekan [TAB] ke Mode Fleksibel agar Telekinesis aktif.
-  - Arahkan ke BEBAN-RAK di platform kanan atas, tekan [F] untuk menariknya turun
-    ke PAD-UTARA.
-  - Arahkan ke CORE-01 di menara kiri atas, tekan [F] untuk menurunkannya, lalu bawa
-    masuk melewati pagar yang sudah terbuka.
+  - Climb the east stairs, pick up LOAD-RACK, and carry or throw [F] it onto PLATE-NORTH.
+  - Once BARRIER-TERRACE lowers, climb the west terrace stairs to retrieve CORE-01.
+  - Carry CORE-01 through the open gateway into ANCHOR-01.
