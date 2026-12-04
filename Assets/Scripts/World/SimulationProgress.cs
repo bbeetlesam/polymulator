@@ -54,19 +54,10 @@ namespace Polymulator
         private const string KeyClearedPrefix = "SIM_CLEARED_";
         private const string KeyStarsPrefix = "SIM_STARS_";
         private const string KeyFragPrefix = "SIM_FRAG_";
+        // Retired demo unlock flag; kept only so ResetAll can purge it from old installs.
         private const string KeyDemoUnlock = "SIM_DEMO_UNLOCKED";
         private const string KeyIteration = "SIM_ITERATION";
         private const string KeyEnding = "SIM_ENDING_CHOICE";
-
-        public static bool IsDemoUnlocked
-        {
-            get => PlayerPrefs.GetInt(KeyDemoUnlock, 0) == 1;
-            set
-            {
-                PlayerPrefs.SetInt(KeyDemoUnlock, value ? 1 : 0);
-                PlayerPrefs.Save();
-            }
-        }
 
         public static int IterationNumber => PlayerPrefs.GetInt(KeyIteration, 1);
 
@@ -121,12 +112,11 @@ namespace Polymulator
             {
                 if (Catalog[i].sceneName == sceneName) return IsUnlocked(Catalog[i].chapter, Catalog[i].level);
             }
-            return IsDemoUnlocked;
+            return false;
         }
 
         public static bool IsUnlocked(int chapter, int level)
         {
-            if (IsDemoUnlocked) return true;
             if (chapter == 1 && level == 1) return true;
             for (int i = 1; i < Catalog.Length; i++)
             {

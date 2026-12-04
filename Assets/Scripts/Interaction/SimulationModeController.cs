@@ -64,8 +64,8 @@ namespace Polymulator
         public bool CanUseRotation => IsCreativeSandbox || allowRotation;
         public bool CanUseThrow => IsFreeformMode || allowThrowInGrid;
         public bool CanUseTelekinesis => IsCreativeSandbox && IsFreeformMode;
-        public bool CanUsePartition => IsCreativeSandbox || allowPartition || SimulationProgress.IsDemoUnlocked;
-        public bool CanUseFusion => IsCreativeSandbox || allowFusion || SimulationProgress.IsDemoUnlocked;
+        public bool CanUsePartition => IsCreativeSandbox || allowPartition;
+        public bool CanUseFusion => IsCreativeSandbox || allowFusion;
 
         public Color ModeColor => IsGridMode ? PaletteSettings.ModeLimited : PaletteSettings.ModeFlexible;
 
