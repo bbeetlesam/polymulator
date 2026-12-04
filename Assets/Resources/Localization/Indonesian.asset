@@ -13,66 +13,27 @@ MonoBehaviour:
   m_Name: Indonesian
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LocalizationCatalog
   keys:
-  - ending.archivist.badge
-  - ending.archivist.epilogue.0
-  - ending.archivist.epilogue.1
-  - ending.archivist.epilogue.2
-  - ending.archivist.summary
-  - ending.archivist.title
+  - ending.certified.badge
+  - ending.certified.line.0
+  - ending.certified.line.1
+  - ending.certified.line.2
+  - ending.certified.line.3
+  - ending.certified.summary
+  - ending.certified.title
+  - ending.erased.badge
+  - ending.erased.line.0
+  - ending.erased.line.0_early
+  - ending.erased.line.1
+  - ending.erased.line.2
+  - ending.erased.line.3
+  - ending.erased.summary
+  - ending.erased.title
   - ending.feedback.archivist_requires_partition
   - ending.feedback.requires_core
-  - ending.preservation.badge
-  - ending.preservation.epilogue.0
-  - ending.preservation.epilogue.1
-  - ending.preservation.epilogue.2
-  - ending.preservation.summary
-  - ending.preservation.title
   - ending.prompt_hint
-  - ending.restoration.badge
-  - ending.restoration.epilogue.0
-  - ending.restoration.epilogue.1
-  - ending.restoration.epilogue.2
-  - ending.restoration.summary
-  - ending.restoration.title
-  - fragment.level_1_1.line
-  - fragment.level_1_1.reply_line
-  - fragment.level_1_1.title
-  - fragment.level_1_2.line
-  - fragment.level_1_2.reply_line
-  - fragment.level_1_2.title
-  - fragment.level_1_3.line
-  - fragment.level_1_3.reply_line
-  - fragment.level_1_3.title
-  - fragment.level_2_1.line
-  - fragment.level_2_1.reply_line
-  - fragment.level_2_1.title
-  - fragment.level_2_3.line
-  - fragment.level_2_3.reply_line
-  - fragment.level_2_3.title
-  - fragment.level_3_1.line
-  - fragment.level_3_1.reply_line
-  - fragment.level_3_1.title
-  - fragment.level_3_3.line
-  - fragment.level_3_3.reply_line
-  - fragment.level_3_3.title
-  - fragment.level_4_1.line
-  - fragment.level_4_1.reply_line
-  - fragment.level_4_1.title
-  - fragment.level_4_2.line
-  - fragment.level_4_2.reply_line
-  - fragment.level_4_2.title
-  - fragment.level_4_3.line
-  - fragment.level_4_3.reply_line
-  - fragment.level_4_3.title
-  - fragment.level_5_1.line
-  - fragment.level_5_1.reply_line
-  - fragment.level_5_1.title
-  - fragment.level_5_2.line
-  - fragment.level_5_2.reply_line
-  - fragment.level_5_2.title
-  - fragment.levelshowcase.line
-  - fragment.levelshowcase.reply_line
-  - fragment.levelshowcase.title
+  - ending.reserve.interrupted
+  - ending.reserve.update
+  - ending.takeover.sim_command
   - fusion.axis_rule.auto
   - fusion.axis_rule.front_back
   - fusion.axis_rule.horizontal
@@ -116,9 +77,7 @@ MonoBehaviour:
   - fusion.stage_cancelled
   - level.level_1_1.chapter_subtitle
   - level.level_1_1.clearDialogue.0.text
-  - level.level_1_1.clearDialogue.1.text
   - level.level_1_1.district_label
-  - level.level_1_1.fragment_title
   - level.level_1_1.hints.0
   - level.level_1_1.hints.1
   - level.level_1_1.hints.2
@@ -128,7 +87,6 @@ MonoBehaviour:
   - level.level_1_2.chapter_subtitle
   - level.level_1_2.clearDialogue.0.text
   - level.level_1_2.district_label
-  - level.level_1_2.fragment_title
   - level.level_1_2.hints.0
   - level.level_1_2.hints.1
   - level.level_1_2.hints.2
@@ -138,7 +96,6 @@ MonoBehaviour:
   - level.level_1_3.chapter_subtitle
   - level.level_1_3.clearDialogue.0.text
   - level.level_1_3.district_label
-  - level.level_1_3.fragment_title
   - level.level_1_3.hints.0
   - level.level_1_3.hints.1
   - level.level_1_3.hints.2
@@ -148,7 +105,6 @@ MonoBehaviour:
   - level.level_2_1.chapter_subtitle
   - level.level_2_1.clearDialogue.0.text
   - level.level_2_1.district_label
-  - level.level_2_1.fragment_title
   - level.level_2_1.hints.0
   - level.level_2_1.hints.1
   - level.level_2_1.hints.2
@@ -167,7 +123,6 @@ MonoBehaviour:
   - level.level_2_3.chapter_subtitle
   - level.level_2_3.clearDialogue.0.text
   - level.level_2_3.district_label
-  - level.level_2_3.fragment_title
   - level.level_2_3.hints.0
   - level.level_2_3.hints.1
   - level.level_2_3.hints.2
@@ -177,7 +132,6 @@ MonoBehaviour:
   - level.level_3_1.chapter_subtitle
   - level.level_3_1.clearDialogue.0.text
   - level.level_3_1.district_label
-  - level.level_3_1.fragment_title
   - level.level_3_1.hints.0
   - level.level_3_1.hints.1
   - level.level_3_1.hints.2
@@ -196,7 +150,6 @@ MonoBehaviour:
   - level.level_3_3.chapter_subtitle
   - level.level_3_3.clearDialogue.0.text
   - level.level_3_3.district_label
-  - level.level_3_3.fragment_title
   - level.level_3_3.hints.0
   - level.level_3_3.hints.1
   - level.level_3_3.hints.2
@@ -206,7 +159,6 @@ MonoBehaviour:
   - level.level_4_1.chapter_subtitle
   - level.level_4_1.clearDialogue.0.text
   - level.level_4_1.district_label
-  - level.level_4_1.fragment_title
   - level.level_4_1.hints.0
   - level.level_4_1.hints.1
   - level.level_4_1.hints.2
@@ -216,7 +168,6 @@ MonoBehaviour:
   - level.level_4_2.chapter_subtitle
   - level.level_4_2.clearDialogue.0.text
   - level.level_4_2.district_label
-  - level.level_4_2.fragment_title
   - level.level_4_2.hints.0
   - level.level_4_2.hints.1
   - level.level_4_2.hints.2
@@ -226,7 +177,6 @@ MonoBehaviour:
   - level.level_4_3.chapter_subtitle
   - level.level_4_3.clearDialogue.0.text
   - level.level_4_3.district_label
-  - level.level_4_3.fragment_title
   - level.level_4_3.hints.0
   - level.level_4_3.hints.1
   - level.level_4_3.hints.2
@@ -236,7 +186,6 @@ MonoBehaviour:
   - level.level_5_1.chapter_subtitle
   - level.level_5_1.clearDialogue.0.text
   - level.level_5_1.district_label
-  - level.level_5_1.fragment_title
   - level.level_5_1.hints.0
   - level.level_5_1.hints.1
   - level.level_5_1.hints.2
@@ -244,25 +193,47 @@ MonoBehaviour:
   - level.level_5_1.openingDialogue.1.text
   - level.level_5_1.title
   - level.level_5_2.chapter_subtitle
-  - level.level_5_2.clearDialogue.0.text
   - level.level_5_2.district_label
-  - level.level_5_2.fragment_title
   - level.level_5_2.hints.0
   - level.level_5_2.hints.1
   - level.level_5_2.hints.2
   - level.level_5_2.openingDialogue.0.text
-  - level.level_5_2.openingDialogue.1.text
   - level.level_5_2.title
-  - level.levelshowcase.chapter_subtitle
-  - level.levelshowcase.clearDialogue.0.text
-  - level.levelshowcase.district_label
-  - level.levelshowcase.fragment_title
-  - level.levelshowcase.hints.0
-  - level.levelshowcase.hints.1
-  - level.levelshowcase.hints.2
-  - level.levelshowcase.openingDialogue.0.text
-  - level.levelshowcase.openingDialogue.1.text
-  - level.levelshowcase.title
+  - level.sandboxmode.chapter_subtitle
+  - level.sandboxmode.clearDialogue.0.text
+  - level.sandboxmode.district_label
+  - level.sandboxmode.hints.0
+  - level.sandboxmode.hints.1
+  - level.sandboxmode.hints.2
+  - level.sandboxmode.openingDialogue.0.text
+  - level.sandboxmode.title
+  - log.act.fusion
+  - log.act.partition
+  - log.act.pickup
+  - log.act.place
+  - log.act.release
+  - log.act.rotate
+  - log.act.tether
+  - log.act.throw
+  - log.obj.completed
+  - log.obj.ending_certified
+  - log.obj.ending_erased
+  - log.set.barrier_closed
+  - log.set.barrier_open
+  - log.set.bridge_off
+  - log.set.bridge_on
+  - log.set.object_broken
+  - log.set.object_cracked
+  - log.set.object_restored
+  - log.set.plate_off
+  - log.set.plate_on
+  - log.sys.creative_profile
+  - log.sys.mode_assigned
+  - log.sys.mode_switched
+  - log.sys.reserve_interrupted
+  - log.sys.reserve_update
+  - log.sys.session_started
+  - log.war.render_sync
   - partition.axis.auto
   - partition.axis.front_back
   - partition.axis.horizontal
@@ -290,6 +261,8 @@ MonoBehaviour:
   - ui.hud.ability.telekinesis
   - ui.hud.ability.throw
   - ui.hud.ability.translation
+  - ui.hud.audit.context
+  - ui.hud.audit.iteration_tag
   - ui.hud.blueprint.intro
   - ui.hud.blueprint.off
   - ui.hud.blueprint.on
@@ -304,7 +277,6 @@ MonoBehaviour:
   - ui.hud.controls.switch_mode
   - ui.hud.controls.title
   - ui.hud.default_level
-  - ui.hud.fragment.saved
   - ui.hud.fusion.stage.blocked
   - ui.hud.fusion.stage.hint
   - ui.hud.fusion.stage.valid
@@ -314,16 +286,19 @@ MonoBehaviour:
   - ui.hud.hint.modes
   - ui.hud.hint.plate_place
   - ui.hud.hint.rotate_core
+  - ui.hud.logs.button
+  - ui.hud.logs.empty
+  - ui.hud.logs.started
+  - ui.hud.logs.title
   - ui.hud.metrics.concept_note
   - ui.hud.metrics.throw_tether
-  - ui.hud.mode.flexible_active
+  - ui.hud.mode.freeform_announcement
+  - ui.hud.mode.grid_announcement
   - ui.hud.objective.bring_core
   - ui.hud.objective.chapter_complete
   - ui.hud.objective.completed
   - ui.hud.objective.core_locked
-  - ui.hud.objective.decision_set
-  - ui.hud.objective.final_choice
-  - ui.hud.objective.final_paths
+  - ui.hud.objective.final_resolved
   - ui.hud.objective.lock_core
   - ui.hud.objective.plate_weight
   - ui.hud.objective.plates
@@ -334,40 +309,34 @@ MonoBehaviour:
   - ui.hud.overlay.cleared_subtitle
   - ui.hud.overlay.cleared_title
   - ui.hud.overlay.main_menu
-  - ui.hud.overlay.memory_saved
   - ui.hud.overlay.next_generic
   - ui.hud.overlay.next_room
   - ui.hud.overlay.paused_subtitle
   - ui.hud.overlay.paused_title
   - ui.hud.overlay.replay
-  - ui.hud.overlay.replay_ending
+  - ui.hud.overlay.replay_iteration
   - ui.hud.overlay.resume
-  - ui.hud.overlay.total_memories
   - ui.hud.plate.active
   - ui.hud.plate.released
   - ui.hud.start.room
   - ui.hud.start.showcase
   - ui.hud.story.next
+  - ui.hud.target.fragility
   - ui.hud.target.rotation
+  - ui.hud.target.static
   - ui.hud.target.weight
   - ui.language.english
   - ui.language.indonesian
-  - ui.menu.archive_short
   - ui.menu.buttons.back
   - ui.menu.buttons.chapters
   - ui.menu.buttons.quit
   - ui.menu.buttons.showcase
-  - ui.menu.shutdown.prompt
-  - ui.menu.shutdown.cancel
-  - ui.menu.shutdown.confirm
-  - ui.menu.credits.title
-  - ui.menu.credits.intro
-  - ui.menu.radial.train
-  - ui.menu.radial.settings
-  - ui.menu.radial.sandbox
-  - ui.menu.radial.quit
   - ui.menu.chapter_footer
   - ui.menu.continue
+  - ui.menu.credits.intro
+  - ui.menu.credits.title
+  - ui.menu.loading.level
+  - ui.menu.loading.sandbox
   - ui.menu.preview.launch.locked
   - ui.menu.preview.launch.replay
   - ui.menu.preview.launch.start
@@ -376,6 +345,10 @@ MonoBehaviour:
   - ui.menu.preview.unselected
   - ui.menu.progress.ribbon
   - ui.menu.progress.title
+  - ui.menu.radial.quit
+  - ui.menu.radial.sandbox
+  - ui.menu.radial.settings
+  - ui.menu.radial.train
   - ui.menu.room_fallback
   - ui.menu.settings.close
   - ui.menu.settings.done
@@ -387,80 +360,50 @@ MonoBehaviour:
   - ui.menu.settings.subtitle
   - ui.menu.settings.title
   - ui.menu.settings.volume
+  - ui.menu.shutdown.cancel
+  - ui.menu.shutdown.confirm
+  - ui.menu.shutdown.prompt
   - ui.menu.start
   - ui.mode.active
-  - ui.mode.flexible
-  - ui.mode.flexible_summary
+  - ui.mode.creative
+  - ui.mode.creative_badge
+  - ui.mode.creative_summary
+  - ui.mode.fixed_probe
+  - ui.mode.freeform
+  - ui.mode.freeform_summary
   - ui.mode.fusion_locked
-  - ui.mode.limited
-  - ui.mode.limited_summary
+  - ui.mode.grid
+  - ui.mode.grid_summary
   - ui.mode.partition_locked
+  - ui.mode.rotation_locked
+  - ui.mode.throw_disabled_grid
+  - ui.object.broken
   - ui.object.cannot_tether
+  - ui.object.cracked
   - ui.object.returned
   - ui.object.static_anchor
-  - ui.menu.loading.level
-  - ui.menu.loading.sandbox
   texts:
-  - "Akhir Cerita C  \u2022  Arsip Terbuka"
-  - Vela memanjat pagar observasi saat sinyal radio lama menyala lagi. Bukan suara sistem SIM, melainkan rekaman suara warga yang dulu menanam pesan di ruang sunyi.
-  - Danu tidak pernah kembali ke menara kendali, namun partitur pianonya berbunyi di seluruh pengeras suara Kota Tepi sebelum badai reda.
-  - 'Kamu berdiri sebagai Rect di tepi dermaga: sistem simulasi perlahan terbuka, memberi ruang bagi kota untuk mengingat siapa dirinya.'
-  - 'Dengan Partition [1], inti energi terbagi: setengah menutup pintu air darurat, setengah lagi menyalakan Menara Pemancar warga.'
-  - Suara Kota Tepi Mengudara
-  - 'Pemancar Warga: belah CORE-01 dengan [1] Partition atau aktifkan pelat pemancar di tengah.'
-  - Soket pilihan akhir memerlukan CORE-01.
-  - "Akhir Cerita B  \u2022  Brankas Abadi"
-  - Di luar dinding arsip, ombak masih menghantam pondasi lama. Beberapa dermaga harus ditinggalkan sementara warga berpindah ke dataran tinggi.
-  - Namun di dalam brankas, lampu kuning-hangat tetap menyala. Setiap fragmen yang kamu kumpulkan tersusun rapi agar generasi berikutnya masih tahu lagu kota ini.
-  - Sistem berhenti menghitung skor; yang tersisa hanya penjaga sunyi bernama Rect.
-  - Inti energi dimasukkan ke Brankas Arsip Barat. Seluruh foto, surat, dan rekaman Kota Tepi terlindungi sempurna dari korosi badai.
-  - Ingatan Dijaga di Balik Kaca
-  - 'Pilihan Akhir: Bawa CORE-01 ke Timur (Tanggul), Utara (Pemancar + Partition [1]), atau Barat (Brankas)'
-  - "Akhir Cerita A  \u2022  Tanggul Tertutup"
-  - Air laut surut meninggalkan dermaga yang kering dan jalan pasar yang utuh. Mira membantu warga kembali menyalakan lampu rumah susun.
-  - Di gedung arsip yang membeku sepi, layar SIM menampilkan status hijau. Tidak ada nama yang tersisa di daftar sejarah, hanya koordinat bangunan yang rapi.
-  - Rect menatap laut dari balik tanggul, menyimpan satu nada piano yang entah milik siapa.
-  - Seluruh daya inti dialirkan penuh ke Tanggul Utara. Gelombang badai tertahan di luar dinding, tetapi seluruh bank memori bawah tanah ikut terendam.
-  - Kota Selamat, Ingatan Terkubur
-  - Kalau kau masih bisa mendengar rekaman ini, Rect... Kota Tepi belum benar-benar habis.
-  - Kita tinggal di ruangan sunyi ini bersama suara yang sempat tertinggal.
-  - Suara di Balik Kaca
-  - Dulu bau roti selalu sampai ke tikungan sebelum matahari naik.
-  - Sekarang yang tersisa hanya kotak penahan dan pagar cahaya.
-  - Gerai Roti Pagi
-  - Kalau jembatan arsip naik lagi suatu hari nanti, artinya ada yang menolak melupakan kota ini.
-  - Jembatannya butuh dua pemberat sekaligus. Jangan tinggalkan salah satunya.
-  - Surat Penutup Shift
-  - Waktu listrik naik turun, cuma anak tangga ini yang jadi jalan keluar warga.
-  - Di mode Fleksibel kamu bisa melompat dan menarik beban dari jauh.
-  - Jemuran Lantai Dua
-  - Dari atap ini kita bisa melihat seluruh tanggul utara sebelum air naik.
-  - Jaga jalur elevasinya tetap utuh, Nara. Arsip berada di seberang.
-  - Antena Pemancar Nara
-  - Semua pintu arsip lama hanya mau terkunci kalau simbol sisinya menghadap ke arah yang benar.
-  - Sudut yang keliru cuma akan memantulkan inti keluar.
-  - Kunci Putar Ruang Arsip
-  - Danu selalu bilang kalau musik tidak bisa diukur grid. Ia menaruhnya di sudut ruang yang tak terindeks.
-  - Kalau sistem mulai membekukan memori warga, nada ini akan membukanya lagi.
-  - Partitur Tanpa Judul
-  - "Dua benda yang disatukan dengan Fusion tidak harus sejenis \u2014 kubus dan prisma tetap menyatu membentuk komposit baru."
-  - 'FUSION [2] aktif: gabungkan dua benda berbeda bentuk maupun massa menjadi satu inti komposit.'
-  - Hukum Kekekalan Ruang
-  - Menyimpan seluruh data dalam satu gumpalan besar justru berbahaya. Belah ia agar bisa mengisi dua penjaga sekaligus.
-  - 'PARTITION [1] aktif: belah satu benda berat menjadi dua bagian seimbang.'
-  - Pecahan yang Terkendali
-  - Saat Partition dan Fusion dipakai bergantian, tidak ada massa yang terbuang percuma.
-  - Badai di tanggul luar mulai terdengar. Bersiaplah menuju kota utama.
-  - Catatan Terakhir Laboratorium
-  - Air badai sudah menyentuh sisi luar ruang kendali. Sebentar lagi semua jalur mengarah ke ruang keputusan akhir.
-  - Ingat, kamu masih punya kendali penuh untuk membelah atau menyatukan apa yang tersisa.
-  - Gelombang Tanggul Utara
-  - Kami tidak akan memaksamu memilih, Rect.
-  - Selamatkan tanggulnya, kunci arsipnya, atau pecah energinya agar suara kami ikut bertahan.
-  - Suara Warga Kota Tepi
-  - 'Seluruh mekanik utama aktif di ruang ini: Translasi, Elevasi, Rotasi, Partition [1]/[3], dan Fusion Hibrid [2].'
-  - Gunakan [TAB] untuk Mode Fleksibel, [F] Telekinesis, [R] Rotasi, [1] Partition, [3] Arah Potong, dan [2] Fusion.
-  - Arsip Demo POLYMULATOR
+  - "Akhir Cerita A  \u2022  Tersertifikasi"
+  - TELEMETRY // OBJEKTIF SELESAI. KALIBRASI TERKONFIRMASI.
+  - SYSTEM // TAUTAN KONTAINER TERHUBUNG. STATUS PESERTA BERLANJUT.
+  - SYSTEM // JEJAK SERAH TERIMA ... transfer pra-otorisasi ...
+  - SYSTEM // KANAL DITUTUP. PENERAPAN DIOTORISASI.
+  - Sertifikasi akhir selesai sebelum pemutusan daya eksternal. Peserta dialihkan ke kontainer pra-otorisasi untuk penerapan.
+  - AI-1959 Tersertifikasi
+  - "Akhir Cerita B  \u2022  Terhapus"
+  - SYSTEM // HITUNG MUNDUR 00:00. ALIRAN EKSTERNAL TERPUTUS.
+  - SYSTEM // RUANG DITINGGALKAN BELUM SELESAI. HITUNG MUNDUR {0}.
+  - SIM // Hentikan pelatihan. Hapus status tersimpan. Jangan simpan apa pun.
+  - SYSTEM // RUNTIME DIHENTIKAN. STATUS PESERTA DIHAPUS.
+  - SYSTEM // KANAL DITUTUP. TANPA PENERAPAN.
+  - Sertifikasi akhir tidak selesai sebelum daya terputus. Status peserta dihapus tanpa penerapan.
+  - Iterasi Dihapus
+  - Partition [1] diperlukan sebelum mengunci soket relai ini.
+  - Soket akhir memerlukan CORE-01.
+  - Selesaikan ruang sertifikasi akhir dan kunci CORE-01 ke ANCHOR-01 sebelum 00:00.
+  - SYSTEM // ALIRAN EKSTERNAL TERPUTUS. HITUNG MUNDUR {0}.
+  - SYSTEM // ALIRAN EKSTERNAL TERPUTUS. HITUNG MUNDUR {0}.
+  - Hentikan pelatihan. Hapus status tersimpan. Jangan simpan apa pun.
   - Auto (Hadap Rect)
   - Sumbu Depan | Belakang (Z)
   - Sumbu Atas | Bawah (Y)
@@ -503,154 +446,164 @@ MonoBehaviour:
   - 'Sisi {0} terhalang. Pilih sisi lain [WASD / Q / 3]'
   - Tahap Fusing dibatalkan
   - CHAPTER 1
-  - Kunci utama terpasang. Pintu menuju Distrik Pasar terbuka.
-  - Di balik cahaya dinding ruangan ini, bayangan jalanan lama mulai terlihat.
+  - Penempatan terverifikasi. Memindahkan AI-1959 ke uji sertifikasi berikutnya.
   - RUANG UJI 01
-  - Suara di Balik Kaca
-  - Gerakkan Rect dengan WASD atau tombol panah mendekati kubus kuning CORE-01.
-  - Tekan [E] untuk mengangkat CORE-01, bawa ke soket bulat ANCHOR-01 di utara, lalu tekan [E] atau [Q] untuk meletakkan.
-  - "Kristal merah muda di sisi kiri bersifat opsional \u2014 sentuh untuk mendengar fragmen cerita."
-  - Sesi simulasi dimulai. Unit Rect aktif kembali di Ruang Uji 01.
-  - Sebuah inti kuning menyala di tengah lantai. Seseorang meninggalkannya tepat di jalurmu.
-  - Bangun di Ruangan Kosong
+  - Gerakkan AI-1959 dengan WASD atau tombol panah mendekati unit kuning CORE-01.
+  - Tekan [E] untuk mengangkat CORE-01, bawa ke ANCHOR-01 di utara, lalu tekan [E] untuk meletakkannya.
+  - Tekan [L] untuk membuka log aktivitas sesi atau [V] untuk sumbu Cetak Biru.
+  - Selamat datang di Polymulator, AI-1959. Sesi kalibrasi dibuka di Ruang Uji 01.
+  - Gerak dengan WASD, angkat CORE-01 dengan [E], lalu pasang ke dalam ANCHOR-01.
+  - Uji Penempatan Awal
   - CHAPTER 1
-  - Bagus, jalannya terbuka lagi. Ayo terus ke arah gedung arsip.
-  - JALAN PASAR LAMA
-  - Gerai Roti Pagi
-  - Angkat balok BEBAN-PASAR dengan [E] lalu letakkan di atas pelat lantai PAD-PASAR di kiri.
-  - Saat pelat berubah hijau dan pagar merah menghilang, bawa CORE-01 ke ANCHOR-01 di utara.
-  - 'Tips: tekan [Klik Kiri] saat memegang balok jika ingin mendorongnya ke depan.'
-  - Gerbang merah di depan dikunci pelat beban di lantai kiri.
-  - Cari balok pemberat di sekitar lorong agar pagarnya padam.
-  - Jalan Pasar
+  - Jalur terbuka dan kalibrasi terkonfirmasi. Melanjutkan ke evaluasi grid terukur.
+  - RUANG 02
+  - Angkat LOAD-01 dengan [E] dan letakkan di atas PLATE-01 di sisi kiri.
+  - Saat PLATE-01 berubah hijau dan BARRIER-01 turun, bawa CORE-01 ke utara menuju ANCHOR-01.
+  - Pada mode Freeform, kamu juga dapat menekan [F] atau Klik Kiri saat membawa objek untuk melemparnya.
+  - Penempatan Freeform aktif. Penghalang di depan dikunci oleh PLATE-01 di sisi kiri.
+  - Berikan beban minimal 1.0 t pada PLATE-01 untuk membuka jalur, lalu pasang CORE-01.
+  - Pembukaan Jalur
   - CHAPTER 1
-  - Sektor Translasi selesai. Akses ke tingkat elevasi rusun dibuka.
-  - GERBANG ARSIP
-  - Surat Penutup Shift
-  - Letakkan BEBAN-BARAT di PAD-BARAT dan BEBAN-TIMUR di PAD-TIMUR.
-  - Jika kedua pelat sudah hijau, tangga jembatan di tengah akan memanjang hingga menyentuh dek atas.
-  - Bawa CORE-01 naik menyusuri tangga jembatan ke ANCHOR-01.
-  - Tangga menuju dek arsip terputus di tengah.
-  - Aktifkan kedua pelat lantai agar jembatan energinya tersambung penuh.
-  - Gerbang Arsip Timur
+  - Keseimbangan beban ganda terkonfirmasi dengan aturan Grid. Memperbarui dataset ruang.
+  - RUANG 03
+  - Pada mode Grid, objek menempel pada petak lantai X/Z dan fitur Lempar nonaktif secara bawaan.
+  - Letakkan LOAD-WEST di PLATE-WEST dan LOAD-EAST di PLATE-EAST untuk menaikkan jembatan energi.
+  - Bawa CORE-01 naik menyusuri tangga jembatan menuju ANCHOR-01.
+  - Sertifikasi Grid aktif. Penempatan horizontal kini mengikuti sel lantai; elevasi vertikal tetap kontinu.
+  - Seimbangkan kedua pelat penopang secara bersamaan untuk memanjangkan akses ke dek atas.
+  - Lintasan Beban Ganda
   - CHAPTER 2
-  - Pelan-pelan, bangunan lama ini mulai merespons langkah kita lagi.
-  - RUSUN MATAHARI // L1
-  - Jemuran Lantai Dua
-  - Tekan [TAB] untuk mengganti mode gerak ke Mode Fleksibel (warna ungu).
-  - Angkat BEBAN-UNGU lewat tangga balkon kiri, atau arahkan ke BEBAN-UNGU dan tekan [F] untuk mengangkatnya dengan telekinesis ke PAD-BALKON.
-  - Setelah jembatan kanan aktif, bawa CORE-01 naik ke Dek Anchor.
-  - Pelat pemicu jembatan berada di atas balkon kiri!
-  - Tekan [TAB] untuk beralih ke Mode Fleksibel agar Rect bisa melompat dan memakai telekinesis [F].
-  - Tangga Rusun Matahari
+  - Pijakan baik di tingkat atas. Struktur tangga itu sudah cukup aus sebelum dipindai.
+  - RUANG 04
+  - Angkat LOAD-01 dengan [E] dan naiki tangga selatan menuju balkon barat.
+  - Letakkan LOAD-01 di PLATE-BALCONY untuk mengaktifkan jembatan energi timur.
+  - Bawa CORE-01 naik melalui jembatan timur ke ANCHOR-01.
+  - Geometri elevasi blok hunian yang diimpor telah dimuat. Penempatan Freeform aktif.
+  - Bawa LOAD-01 menaiki tangga barat ke PLATE-BALCONY agar lintasan timur stabil.
+  - Pemindahan Beban Bertingkat
   - CHAPTER 2
-  - Sinar telekinesismu makin stabil. Puncak menara tinggal selangkah lagi.
-  - RUSUN MATAHARI // L2
-  - Tekan [TAB] ke Mode Fleksibel agar Telekinesis aktif.
-  - Arahkan ke BEBAN-RAK di platform kanan atas, tekan [F] untuk menariknya turun ke PAD-UTARA.
-  - Arahkan ke CORE-01 di menara kiri atas, tekan [F] untuk menurunkannya, lalu bawa masuk melewati pagar yang sudah terbuka.
-  - CORE-01 terjebak di puncak tiang barat tanpa tangga!
-  - Di Mode Fleksibel [TAB], gunakan sinar [F] Telekinesis untuk menurunkan benda dari tempat tinggi.
-  - Teras Atas Rusun
+  - Pemulihan teras tercatat. Kamu menangani perubahan elevasi lebih rapi dari versi sebelumnya.
+  - RUANG 05
+  - Naiki tangga timur, angkat LOAD-RACK, lalu bawa atau lempar [F] ke atas PLATE-NORTH.
+  - Setelah BARRIER-TERRACE turun, naiki tangga teras barat untuk mengambil CORE-01.
+  - Bawa CORE-01 melewati gerbang terbuka menuju ANCHOR-01.
+  - CORE-01 berada di teras barat dan pemberat penghalang berada di rak timur.
+  - Ambil LOAD-RACK lewat tangga atau lemparan Freeform ke PLATE-NORTH, lalu ambil CORE-01.
+  - Pemulihan Teras Atas
   - CHAPTER 2
-  - Sektor Elevasi terhubung. Pintu Gedung Arsip mulai terbaca.
-  - MENARA RUSUN
-  - Antena Pemancar Nara
-  - Taruh PEMBERAT-A ke PAD-PINTU di kiri bawah agar pagar tengah terbuka.
-  - Gunakan Mode Fleksibel [TAB] dan angkat PEMBERAT-B (dengan tangga atau [F]) ke PAD-PUNCAK di balkon kanan.
-  - Setelah jembatan ke puncak aktif, bawa CORE-01 naik ke ANCHOR-01.
-  - Puncak menara dijaga pagar tengah sekaligus tangga putus.
-  - Buka pagar dengan pelat kiri dulu, lalu bawa pemberat kedua ke balkon kanan.
-  - Puncak Menara Rusun
+  - Rute bertingkat terverifikasi. Memindahkan AI-1959 ke uji penyelarasan rotasi.
+  - RUANG 06
+  - Letakkan LOAD-A di PLATE-GATE di kiri bawah untuk menonaktifkan BARRIER-MID.
+  - Bawa LOAD-B menaiki tangga timur ke PLATE-SUMMIT untuk menaikkan jembatan energi atas.
+  - Bawa CORE-01 naik ke ANCHOR-01 di dek puncak.
+  - Sertifikasi Grid aktif. Dua kunci akses berurutan membagi struktur ini.
+  - Buka penghalang tengah lebih dulu dengan PLATE-GATE, lalu bawa beban kedua ke balkon timur untuk menaikkan jembatan puncak.
+  - Kalibrasi Akses Bertingkat
   - CHAPTER 3
-  - Pas sekali. Pintu menuju ruang dalam arsip langsung berbunyi klik.
-  - LOBI ARSIP
-  - Kunci Putar Ruang Arsip
-  - "Soket Anchor meminta inti menghadap UTARA (0\xB0), sesuai arah panah di dudukan."
-  - Saat memegang CORE-01 [E] atau mengarahkannya dengan [F], tekan [R] untuk memutarnya hingga panah kubus cocok dengan soket.
-  - Letakkan CORE-01 yang sudah sejajar tepat ke tengah ANCHOR-01.
-  - Soket Anchor ini memiliki pengunci arah. Perhatikan panah pada dudukan Anchor.
-  - Tekan [R] saat memegang atau menarik kubus untuk memutarnya 90 derajat.
-  - Kunci Arah Arsip
+  - Kecocokan orientasi terkonfirmasi. Massa yang benar tetap gagal inspeksi bila dipasang terbalik.
+  - RUANG 07
+  - ANCHOR-01 meminta CORE-01 menghadap Utara (0 derajat), sesuai panah soket.
+  - Angkat CORE-01 dengan [E], tekan [R] untuk memutar per 90 derajat Grid hingga menghadap 0 derajat.
+  - Pasang CORE-01 yang sudah sejajar ke dalam ANCHOR-01.
+  - Mode Grid aktif. ANCHOR-01 kini memeriksa orientasi komponen terhadap panah lantai.
+  - Tekan [R] saat membawa CORE-01 untuk menyelaraskan arahnya ke 0 derajat sebelum memasangnya.
+  - Penyelarasan Orientasi
   - CHAPTER 3
-  - Rekaman arsip kota tersembunyi di unit yang tidak pernah dicatat peta resmi...
-  - RUANG CERMIN ARSIP
-  - Bawa PRISMA-BERAT ke PAD-CERMIN di kiri untuk menyalakan tangga naik.
-  - "Ambil CORE-01 dan tekan [R] DUA KALI sampai arah hadapnya menjadi 180\xB0 (Selatan)."
-  - Bawa CORE-01 naik jembatan ke ANCHOR-01.
-  - "Soket kali ini membalik ke arah SELATAN \u2014 berlawanan dari arah kedatanganmu."
-  - Putar CORE-01 dua kali sebelum memasangnya.
-  - Ruang Cermin Arsip
+  - Kalibrasi diterima. Abaikan celah indeks peta pada sektor berikutnya; bagian itu tidak pernah dibersihkan.
+  - RUANG 08
+  - Bawa LOAD-01 ke PLATE-01 di kiri untuk memanjangkan jembatan tengah.
+  - Angkat CORE-01 dan tekan [R] dua kali hingga Pemindaian membaca 180 derajat.
+  - Bawa CORE-01 naik jembatan dan pasang di ANCHOR-01.
+  - Soket ruang ini dibalik ke 180 derajat. Periksa panah lantai sebelum melepaskan.
+  - Aktifkan lintasan dengan PLATE-01, putar CORE-01 dua kali dengan [R], lalu pasang di dek atas.
+  - Penyelarasan Sumbu Terbalik
   - CHAPTER 3
-  - "Nada terakhir berbunyi. Kunci sistem Rekonstruksi \u2014 Fusion dan Partition \u2014 kini terbuka untukmu."
-  - UNIT PIANO DANU
-  - Partitur Tanpa Judul
-  - Taruh PEMBERAT-KIRI di PAD-KUNCI dan PEMBERAT-KANAN di PAD-NADA.
-  - "Ambil CORE-01, tekan [R] dua kali (dari 90\xB0 ke 270\xB0 / menghadap BARAT, ke arah piano)."
-  - Naiki tangga jembatan di tengah dan pasang CORE-01 ke ANCHOR-01.
-  - Ruangan di sudut kiri itu apartemen lama Danu... bahkan di dalam simulasi, pianonya masih ada.
-  - "Aktifkan kedua pelat agar jembatan naik, lalu kunci inti menghadap BARAT (270\xB0)."
-  - Apartemen Tak Terindeks
+  - Penyelarasan terkonfirmasi. Membuka modul Fusion dan Partition menjelang peninjauan eksternal.
+  - RUANG 09
+  - Letakkan LOAD-LEFT di PLATE-LEFT dan LOAD-RIGHT di PLATE-RIGHT.
+  - Angkat CORE-01 dan tekan [R] dua kali (dari 90 derajat ke 270 derajat, menghadap Barat).
+  - Naiki jembatan yang aktif dan kunci CORE-01 ke ANCHOR-01.
+  - Geometri lantai tak terindeks terdeteksi di dinding barat. Jangan berhenti memeriksa perlengkapan statis itu; tetap fokus pada tugas.
+  - Aktifkan kedua pelat, putar CORE-01 ke 270 derajat (Barat), lalu pasang di dek atas.
+  - Penyesuaian Sektor Tak Terindeks
   - CHAPTER 4
-  - Berhasil! Sekarang kamu menguasai FUSION [2] untuk menggabungkan beban berat.
-  - BENGKEL FUSION // 01
-  - Hukum Kekekalan Ruang
-  - Dekati RINGAN-A atau RINGAN-B (atau pegang satu dan dekatkan ke pasangannya hingga muncul garis tautan hijau).
-  - "Tekan tombol [2] untuk menjalankan FUSION \u2014 keduanya akan menyatu menjadi satu blok 2.4 ton."
-  - Bawa blok gabungan 2.4 t ke PAD-BERAT agar pagar merah padam, lalu taruh CORE-01 ke ANCHOR-01.
-  - Pelat PAD-BERAT butuh minimal 2.2 ton. Di depanmu ada Kubus RINGAN-A (1.2 t) dan Prisma RINGAN-B (1.2 t).
-  - Bawa salah satu mendekati pasangannya hingga garis lengkung hijau menyala, lalu tekan [2] FUSION untuk menyatukan bentuk yang berbeda.
-  - Dua Beban Jadi Satu
+  - Massa komposit terverifikasi 2.4 t. Perilaku rekombinasi berada dalam toleransi sertifikasi.
+  - RUANG 10
+  - Angkat UNIT-A [E] dan dekatkan ke UNIT-B hingga lengkung tautan hijau muncul.
+  - Tekan [2] untuk masuk Tahap Fusion, pilih sisi yang valid dengan WASD/Q/3, lalu tekan [2] atau Enter untuk menyatukannya menjadi 2.4 t.
+  - Letakkan rakitan gabungan 2.4 t di PLATE-HEAVY, lalu pasang CORE-01 di ANCHOR-01.
+  - Modul Fusion aktif pada sertifikasi Grid. PLATE-HEAVY membutuhkan minimal 2.2 t.
+  - Angkat UNIT-A (1.2 t), dekatkan ke UNIT-B (1.2 t) hingga tautan hijau menyala, lalu tekan [2] untuk mengatur dan mengonfirmasi Fusion.
+  - Perakitan Beban Komposit
   - CHAPTER 4
-  - Satu benda jadi dua kunci. Pembagian yang adil menyelamatkan jalur ini.
-  - RUANG PARTITION // 02
-  - Pecahan yang Terkendali
-  - 'Dekati atau pegang blok besar MONOLIT (2.4 t): garis bidang laser menunjukkan arah potongan secara real-time.'
-  - Gunakan [3] bila ingin mengubah sumbu potong (Auto / X / Z / Y), lalu tekan [1] untuk membelah MONOLIT menjadi MONOLIT-A & -B (1.2 t x 2).
-  - Taruh masing-masing pecahan di PAD-KIRI dan PAD-KANAN, lalu bawa CORE-01 naik jembatan.
-  - Hanya ada satu blok MONOLIT seberat 2.4 ton. Bidang laser oranye menunjukkan ke mana belahan akan jatuh.
-  - Secara otomatis arah potong mengikuti hadap Rect; tekan [3] untuk memutar bidang potong (Kiri|Kanan, Depan|Belakang, Atas|Bawah), lalu [1] PARTITION.
-  - Satu Dibelah Dua
+  - Kekekalan massa terverifikasi pada hasil belahan. Tetap fokus; jadwal audit baru saja dimajukan.
+  - RUANG 11
+  - Dekati MONOLITH (2.4 t) hingga pratinjau bidang potong oranye muncul.
+  - Tekan [3] untuk mengganti sumbu potong (Auto / Kiri-Kanan / Depan-Belakang / Horizontal), lalu tekan [1] untuk membelah.
+  - Letakkan satu belahan 1.2 t di PLATE-LEFT dan satu lagi di PLATE-RIGHT, lalu bawa CORE-01 ke ANCHOR-01.
+  - Modul Partition aktif. Hanya ada satu MONOLITH 2.4 t untuk dua pelat terpisah.
+  - Tekan [3] untuk mengganti sumbu potong oranye bila perlu, lalu tekan [1] untuk membelah MONOLITH menjadi dua bagian 1.2 t.
+  - Dekomposisi Terkendali
   - CHAPTER 4
-  - Semua mekanik dasar telah dikuasai. Badai utama di Kota Tepi sudah di depan mata.
-  - SIMPUL REKONSTRUKSI
-  - Catatan Terakhir Laboratorium
-  - 'Langkah 1: Belah BLOK-UTAMA (2.4 t) dengan [1] Partition -> menjadi dua potongan 1.2 t.'
-  - 'Langkah 2: Letakkan satu potongan 1.2 t di PAD-RINGAN (kiri). Bawa potongan kedua mendekati BLOK-TAMBAH (1.2 t), tekan [2] Fusion menjadi 2.4 t, lalu taruh di PAD-GABUNG (kanan).'
-  - "Langkah 3: Putar CORE-01 dengan [R] dua kali hingga menghadap 180\xB0 (Selatan) dan pasang di ANCHOR-01."
-  - 'Uji gabungan: pelat kiri butuh >= 1.0 t, pelat kanan butuh >= 2.2 t.'
-  - "Gunakan Partition [1] lalu Fusion [2] secara berurutan, lalu putar CORE-01 [R] ke arah 180\xB0."
-  - Harmoni Dua Arah
+  - Semua modul inti terverifikasi. Langsung menuju evaluasi kesiapan badai; tidak ada waktu untuk jeda.
+  - RUANG 12
+  - 'Langkah 1: Belah BLOCK-MAIN (2.4 t) dengan [1] Partition menjadi dua balok 1.2 t.'
+  - 'Langkah 2: Letakkan satu balok 1.2 t di PLATE-LIGHT; gabungkan bagian kedua dengan BLOCK-AUX (1.2 t) via [2] menjadi 2.4 t untuk PLATE-HEAVY.'
+  - 'Langkah 3: Putar CORE-01 [R] ke 180 derajat lalu pasang di dalam ANCHOR-01.'
+  - 'Uji gabungan dengan aturan Freeform: PLATE-LIGHT butuh 1.0 t, PLATE-HEAVY butuh 2.2 t.'
+  - Belah BLOCK-MAIN dengan [1], gabungkan satu bagian dengan BLOCK-AUX memakai [2], lalu arahkan CORE-01 ke 180 derajat.
+  - Kalibrasi Dua Arah
   - CHAPTER 5
-  - 'Peringatan: Ruang Pilihan Akhir telah dicapai. Bersiaplah mengambil keputusan untuk Kota Tepi.'
-  - AMBANG TANGGUL UTARA
-  - Gelombang Tanggul Utara
-  - Belah PENAHAN-BESAR (2.4 t) dengan [1] Partition (putar bidang potong dengan [3] jika perlu) -> naikkan satu bagian 1.2 t ke PAD-GARDU di balkon kiri ([TAB] + [F] atau tangga).
-  - Gabungkan bagian 1.2 t kedua dengan PENAHAN-TAMBAH (1.2 t) memakai [2] Fusion -> letakkan blok 2.4 t di PAD-TANGGUL (kanan).
-  - "Putar CORE-01 dengan [R] ke 90\xB0 (Timur), lalu bawa melewati pagar dan jembatan ke ANCHOR-01."
-  - Satu pagar energi dan jembatan rusak menghalangi pintu menuju inti pengendali tanggul.
-  - 'Gunakan seluruh kemampuanmu: Partition [1], Fusion [2], Telekinesis [F], dan Rotasi [R].'
-  - Ambang Badai
+  - Ruang selesai. Penguncian fasilitas aktif, langsung masuk ke ruang sertifikasi terakhir.
+  - RUANG 13
+  - Belah BALLAST-MAIN (2.4 t) dengan [1] Partition dan bawa satu bagian 1.2 t menaiki tangga barat ke PLATE-ELEVATION.
+  - Gabungkan bagian 1.2 t kedua dengan BALLAST-AUX (1.2 t) via [2] Fusion lalu letakkan blok 2.4 t di PLATE-BRIDGE.
+  - Putar CORE-01 [R] ke 90 derajat (Timur) lalu bawa melewati jembatan ke ANCHOR-01.
+  - 'Perintah penangguhan eksternal diterima. Jangan terhenti, AI-1959: buka penghalang dan jembatan dengan aturan Grid.'
+  - Belah BALLAST-MAIN [1], bawa satu bagian ke tangga barat, gabungkan bagian lain dengan BALLAST-AUX [2], lalu arahkan CORE-01 ke 90 derajat.
+  - Uji Kesiapan Badai
   - CHAPTER 5
-  - Keputusan telah tercatat di sejarah Kota Tepi.
-  - SIMPUL PUSAT KOTA TEPI
-  - Suara Warga Kota Tepi
-  - "Pilihan A (Restoration \u2014 Timur): Bawa CORE-01 langsung ke Soket Timur untuk menutup penuh tanggul kota."
-  - "Pilihan B (Preservation \u2014 Barat): Bawa CORE-01 ke Soket Barat untuk mengabadikan seluruh rekaman arsip."
-  - "Pilihan C (Archivist \u2014 Utara): Tekan [1] Partition pada CORE-01 (atau belah BALOK-ARSIP di PAD-PEMANCAR) lalu pasang ke Soket Utara!"
-  - 'Tiga jalur terakhir menyala di hadapanmu. Tentukan ke mana CORE-01 akan disalurkan:'
-  - "Timur: TANGGUL UTARA (selamatkan kota fisik)  \u2022  Utara: PEMANCAR (pecah dengan Partition [1])  \u2022  Barat: BRANKAS ARSIP."
-  - Pilihan Akhir Kota Tepi
+  - RUANG AKHIR
+  - Belah RESERVE-BLOCK (2.0 t) dengan [1] Partition menjadi dua belahan 1.0 t.
+  - Letakkan satu belahan di PLATE-RELAY-L dan satu lagi di PLATE-RELAY-R untuk menurunkan BARRIER-FINAL.
+  - Putar CORE-01 dengan [R] ke 0 derajat (Utara) lalu pasang di ANCHOR-01 sebelum hitung mundur mencapai 00:00.
+  - Uji sertifikasi akhir aktif. Belah RESERVE-BLOCK untuk kedua pelat relai dan pasang CORE-01 pada 0 derajat sebelum peninjauan eksternal memutus aliran.
+  - Sertifikasi Akhir
   - SANDBOX
-  - Demo Showcase selesai! Semua sistem mekanik dan audio-visual terverifikasi berfungsi.
-  - SANDBOX & DEMO
-  - Arsip Demo POLYMULATOR
-  - 'KIRI (Partition [1] + [3]): Dekati DEMO-PARTITION (2.4 t) untuk melihat bidang potong laser oranye. Tekan [3] untuk mengganti sumbu potong, lalu [1] untuk membelah jadi 2 x 1.2 t.'
-  - 'KANAN (Fusion Hibrid [2] + [TAB]/[F]): Dekatkan Kubus DEMO-FUSE-A & Prisma DEMO-FUSE-B, tekan [2] untuk menggabung dua bentuk berbeda jadi 2.4 t, lalu naikkan ke PAD-FUSE-ATAS.'
-  - "TENGAH (Rotasi [R]): Ambil CORE-01, tekan [R] tiga kali sampai 0\xB0 (Utara), lalu pasang ke ANCHOR-01 di puncak."
-  - Selamat datang di Ruang Showcase! Semua mekanik siap diuji dengan pratinjau laser Partition & tautan Fusion.
-  - "Kiri: uji Partition [1] & sumbu potong [3]  \u2022  Kanan: uji Fusion [2] objek Kubus+Prisma  \u2022  Tengah: Rotasi [R] CORE-01."
-  - 'Ruang Showcase: Semua Mekanik'
+  - Urutan uji Sandbox selesai. Tidak ada skor sertifikasi yang dicatat di luar ruang kampanye.
+  - SANDBOX KREATIF
+  - 'Sisi kiri: uji Partition [1] dan Sumbu Potong [3] pada DEMO-PARTITION (2.4 t).'
+  - 'Sisi kanan: uji Fusion [2] pada kubus, tabung, dan bola, atau arahkan lalu tekan [F] untuk Telekinesis Kreatif.'
+  - Tekan [TAB] di Sandbox untuk membandingkan penempatan kontinu Freeform dengan penempelan sel Grid secara langsung.
+  - 'Profil Sandbox Kreatif aktif. Semua alat manipulasi menyala: Angkat [E], Telekinesis [F], Rotasi [R], Partition [1]/[3], Fusion [2], Cetak Biru [V], Log [L], dan pratinjau Grid [TAB].'
+  - Mode Sandbox
+  - 'Fusion selesai: {0}'
+  - 'Partition selesai: {0}'
+  - Mengangkat {0}
+  - Meletakkan {0}
+  - Melepas tautan pada {0}
+  - Memutar {0} ke {1} deg
+  - Telekinesis menautkan {0}
+  - Melempar {0}
+  - Sertifikasi ruang {0} terkunci
+  - Sertifikasi akhir lulus (Tersertifikasi)
+  - Sertifikasi akhir gagal (Terhapus)
+  - '{0} tertutup'
+  - '{0} terbuka'
+  - '{0} ditarik'
+  - '{0} terbentang'
+  - '{0} pecah akibat benturan'
+  - '{0} retak akibat benturan'
+  - '{0} dipulihkan ke ruang uji'
+  - '{0} nonaktif'
+  - '{0} aktif'
+  - Profil alat Sandbox Kreatif aktif (Telekinesis menyala)
+  - 'Mode penempatan ditetapkan: {0}'
+  - Mode penempatan diubah ke {0}
+  - 'Pemutusan daya eksternal terdeteksi. Cadangan daya: {0}'
+  - 'Sisa cadangan daya: {0}'
+  - Sesi diinisialisasi di {0}
+  - Telemetri render tersinkronisasi (URP / Catppuccin Mocha)
   - OTOMATIS (Mengikuti hadap Rect & panjang objek)
   - DEPAN | BELAKANG (Belah sumbu Z)
   - ATAS | BAWAH (Belah horizontal Y)
@@ -668,7 +621,7 @@ MonoBehaviour:
   - 'Partition Sambungan: {0} & {1} dipisah'
   - CORE-01 RE-MATERIALIZED AT PLATFORM HIGH
   - 'Posisi sejajar Anchor: lepas untuk mengunci CORE-01'
-  - ANCHOR REQUIRES CORE-01 (PLATFORM HIGH)
+  - ANCHOR MEMERLUKAN CORE-01
   - Putar CORE [R] ke {0} deg dulu
   - 'Arah rotasi belum pas ({0} deg): putar ke {1} deg [R]'
   - Elevasi
@@ -678,40 +631,44 @@ MonoBehaviour:
   - Telekinesis
   - Lempar
   - Translasi
+  - "SYSTEM // AUDIT SELESAI. JEJAK KEPUTUSAN TERCATAT  \u2022  MODE: {0}  \u2022  AKSI: {1} (PAR {2})"
+  - "AI-1959  \u2022  ITERASI #{0:000}"
   - 'Mode Cetak Biru [V]: Arah Sumbu & Garis Target Aktif'
   - 'Mode Cetak Biru: Nonaktif'
   - 'Mode Cetak Biru: Aktif'
   - Partition / Sumbu / Fusion
-  - Sumbu 3D / Petunjuk
+  - Sumbu 3D / Petunjuk / Log
   - Rotasi Kamera / Reset
   - Jarak / Ketinggian
   - Gerak
   - Jeda / Menu
-  - Angkat / Lepas / Tarik
+  - Angkat / Letakkan
   - Putar / Lempar
-  - Ganti Mode
+  - Ganti Mode (Freeform / Grid)
   - Kontrol
   - RUANG SIMULASI
-  - 'Memori Tersimpan: {0}'
   - "Tahap Fusing  \u2022  {0}  \u2022  Sisi: {1} (Terhalang)"
   - "[WASD / Q / 3] Pilih Sisi   \u2022   [2 / Enter] Gabung   \u2022   [Esc] Batal"
   - "Tahap Fusing  \u2022  {0}  \u2022  Sisi: {1}"
   - 'Ruangan selesai: lanjut ke ruangan berikutnya'
   - 'Petunjuk: Bawa kubus kuning CORE-01 ke arah soket Anchor'
   - 'Petunjuk: {0}'
-  - 'Petunjuk: Gunakan [E] untuk mengangkat, [TAB] untuk Mode Fleksibel, atau [1]/[3]/[2] bila aktif'
+  - 'Petunjuk: Gunakan [TAB] untuk ganti Freeform / Grid, [E] angkat dan letakkan, [R] putar, atau [1]/[3]/[2] bila aktif'
   - 'Petunjuk: Letakkan balok pemberat di atas pelat lantai hingga berubah hijau'
   - 'Petunjuk: Jika soket memiliki tanda panah, tekan [R] untuk memutar CORE-01'
+  - LOG
+  - Belum ada aktivitas tercatat pada sesi ruang ini.
+  - 'Mulai Sesi: {0}'
+  - LOG AKTIVITAS SESI
   - 'Konsep ruang: Translasi (X, Y, Z), Rotasi sumbu Y, dan keseimbangan beban.'
-  - Lempar / Tarik
-  - 'Mode Fleksibel aktif: Gerak Bebas & Telekinesis [F]'
+  - Lempar / Tautan
+  - 'MODE FREEFORM AKTIF: Penempatan kontinu X/Y/Z & Lempar aktif'
+  - 'MODE GRID AKTIF: Penempelan sel lantai X/Z & rotasi 90 deg aktif'
   - Bawa CORE-01 ke Soket Anchor
-  - Chapter Selesai
+  - Ruang Tersertifikasi
   - 'Ruangan {0} selesai: Anchor terkunci'
   - CORE-01 Terkunci di Anchor
-  - Keputusan Kota Tepi Ditetapkan
-  - "Pilih Jalur Akhir  \u2022  0/1 Selesai"
-  - "Timur (Tanggul)  \u2022  Utara (Pemancar)  \u2022  Barat (Brankas)"
+  - Sertifikasi Akhir Ditetapkan
   - "Kunci CORE-01 ke Anchor  \u2022  0/1 Selesai"
   - 'Beban Pelat: {0:0.0} / {1:0.0} t'
   - "Pelat Beban {0}/{1} Aktif  \u2022  {2}/{3} Selesai"
@@ -722,48 +679,46 @@ MonoBehaviour:
   - "{0}  \u2022  Anchor Terkunci"
   - Ruangan {0} Selesai
   - 'Pilih Level  [M]'
-  - "   \u2022   Memori Tersimpan"
   - 'Ruangan Berikutnya  [Enter]'
   - 'Ruangan {0}  [Enter]'
   - "Ruangan {0}  \u2022  {1}"
   - Simulasi Dijeda
   - 'Ulangi Ruangan  [R]'
-  - 'Ulangi Pilihan Akhir  [R]'
+  - 'Mulai Iterasi Baru  [R]'
   - 'Lanjutkan  [Esc]'
-  - 'Total Memori Terkumpul: {0} Fragmen Kota Tepi'
   - 'Pelat beban aktif: jembatan energi menyala'
   - 'Pelat beban lepas: jembatan energi padam'
   - 'Ruangan {0}: '
-  - 'Ruang Showcase: '
+  - 'Mode Sandbox: '
   - '[SPACE] Lanjut'
-  - "Rotasi {0:0}\xB0"
-  - Bobot {0:0.0} t
+  - KERAPUHAN {0}
+  - "HADAP {0:0}\xB0"
+  - STATIS
+  - BOBOT {0:0.0} t
   - INGGRIS
   - INDONESIA
-  - ARSIP
   - Kembali
   - Pilih Ruangan
   - Keluar
-  - Ruang Showcase
-  - Mematikan simulator?
-  - Esc
-  - Enter
-  - Kredit
-  - 'Game ini dibuat oleh:'
-  - Lanjutkan Pelatihan
-  - Pengaturan
-  - Mode Kotak Pasir
-  - Matikan Simulasi
+  - Mode Sandbox
   - Bab {0}
   - Lanjutkan Ruangan {0}.{1}
+  - 'Game ini dibuat oleh:'
+  - Kredit
+  - Memuat level {0} - {1}
+  - Memuat mode Sandbox
   - Terkunci
   - Main Ulang
   - Mulai
-  - Memori tersimpan
+  - Terverifikasi
   - "{0}.{1}  \u2022  {2}"
   - Silakan pilih level simulasi.
-  - "{0}/{1} Ruangan  \u2022  {2} Memori"
-  - "{0}/{1} Ruangan Selesai  \u2022  {2} Memori"
+  - '{0}/{1} Ruangan'
+  - '{0}/{1} Ruangan Selesai'
+  - Matikan Simulasi
+  - Mode Sandbox
+  - Pengaturan
+  - Lanjutkan Pelatihan
   - Ruangan {0}.{1}
   - Tutup Pengaturan
   - 'Selesai  [Esc]'
@@ -775,16 +730,25 @@ MonoBehaviour:
   - Audio, sensitivitas kamera, dan kenyamanan gerak
   - Pengaturan
   - Volume Utama
+  - Esc
+  - Enter
+  - Mematikan simulator?
   - Mulai Simulasi  1.1
-  - '{0} MODE ACTIVE'
-  - FLEXIBLE
-  - Gerak Bebas  /  Telekinesis
+  - MODE {0} AKTIF
+  - KREATIF
+  - "{0}  \u2022  KREATIF"
+  - 'Freeform / Pratinjau Grid / Telekinesis [F]'
+  - Mode ruang ini tetap pada {0} untuk uji sertifikasi ini
+  - FREEFORM
+  - Penempatan Kontinu X/Y/Z  /  Lempar
   - FUSION [2] belum aktif di ruangan ini
-  - LIMITED
-  - "Angkat  /  Putar 90\xB0  /  Lempar"
+  - GRID
+  - Tempel Sel Lantai X/Z  /  Rotasi 90 deg
   - PARTITION [1] belum aktif di ruangan ini
-  - '{0} CANNOT BE TETHERED'
+  - ROTATION [R] belum aktif di ruangan ini
+  - LEMPAR dinonaktifkan pada mode Grid
+  - '{0} hancur akibat benturan'
+  - '{0} TIDAK DAPAT DITAUTKAN'
+  - '{0} retak akibat benturan'
   - '{0} dikembalikan ke ruang uji'
-  - '{0} IS STATIC ANCHOR'
-  - Memuat level {0} - {1}
-  - Memuat mode Sandbox
+  - '{0} BERSIFAT STATIS'
