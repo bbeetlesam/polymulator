@@ -12,32 +12,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2763873eddf04f878f13270a059f332a, type: 3}
   m_Name: Level4.3
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LevelInfo
-  levelTitle: Harmoni Dua Arah
+  levelTitle: Bidirectional Calibration
   chapterSubtitle: CHAPTER 4
-  districtLabel: SIMPUL REKONSTRUKSI
+  districtLabel: CHAMBER 12
   parActions: 12
-  requireFacingAngle: 1
-  requiredFacingYaw: 180
-  fragmentTitle: Catatan Terakhir Laboratorium
-  triggerGlitchOnClear: 0
-  playPianoOnClear: 0
+  chamberMode: 0
+  isSandboxChamber: 0
+  sandboxProfile: 0
+  isTutorialChamber: 0
+  allowRotation: 1
+  allowThrowInGrid: 0
   allowPartition: 1
   allowFusion: 1
+  requireFacingAngle: 1
+  requiredFacingYaw: 180
+  triggerGlitchOnClear: 0
+  playChimeOnClear: 0
+  enableRuntimeReserve: 0
+  runtimeReserveSeconds: 90
   openingDialogue:
   - speaker: SIM
-    text: 'Uji gabungan: pelat kiri butuh >= 1.0 t, pelat kanan butuh >= 2.2 t.'
-  - speaker: TEPI
-    text: "Gunakan Partition [1] lalu Fusion [2] secara berurutan, lalu putar CORE-01
-      [R] ke arah 180\xB0."
+    text: 'Combined probe under Freeform rules: PLATE-LIGHT needs 1.0 t, PLATE-HEAVY needs 2.2 t.'
+  - speaker: SIM
+    text: Split BLOCK-MAIN with [1], fuse one half with BLOCK-AUX using [2], then align CORE-01 to 180 degrees.
   clearDialogue:
-  - speaker: VELA
-    text: Semua mekanik dasar telah dikuasai. Badai utama di Kota Tepi sudah di depan
-      mata.
+  - speaker: SIM
+    text: All core modules verified. Moving straight to storm-readiness evaluation; there is no time to pause.
   hints:
-  - 'Langkah 1: Belah BLOK-UTAMA (2.4 t) dengan [1] Partition -> menjadi dua potongan
-    1.2 t.'
-  - 'Langkah 2: Letakkan satu potongan 1.2 t di PAD-RINGAN (kiri). Bawa potongan
-    kedua mendekati BLOK-TAMBAH (1.2 t), tekan [2] Fusion menjadi 2.4 t, lalu taruh
-    di PAD-GABUNG (kanan).'
-  - "Langkah 3: Putar CORE-01 dengan [R] dua kali hingga menghadap 180\xB0 (Selatan)
-    dan pasang di ANCHOR-01."
+  - 'Step 1: Split BLOCK-MAIN (2.4 t) with [1] Partition into two 1.2 t blocks.'
+  - 'Step 2: Place one 1.2 t block on PLATE-LIGHT; fuse the second half with BLOCK-AUX (1.2 t) via [2] into 2.4 t for PLATE-HEAVY.'
+  - 'Step 3: Rotate CORE-01 [R] to 180 degrees and seat it inside ANCHOR-01.'

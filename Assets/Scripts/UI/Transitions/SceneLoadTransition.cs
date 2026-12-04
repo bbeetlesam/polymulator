@@ -12,6 +12,9 @@ namespace Polymulator
     public sealed class SceneLoadTransition
     {
         private const float MinimumLoadingDuration = 1.0f;
+        private const float MinimumCollapseDuration = 0.24f;
+        private const float FadeOutToChamberDuration = 0.28f;
+        private const float FadeInChamberDuration = 0.42f;
 
         private enum Phase { Idle, ShrinkLevel, ExpandRing, Loading, Collapse, Activating }
 
@@ -86,6 +89,7 @@ namespace Polymulator
         }
 
         private float StageDuration => reduceMotion ? Mathf.Min(0.02f, stageDuration) : stageDuration;
+        private float CollapseDuration => reduceMotion ? Mathf.Min(0.02f, stageDuration) : Mathf.Max(stageDuration, MinimumCollapseDuration);
 
         private void Tick()
         {
@@ -133,20 +137,33 @@ namespace Polymulator
 
                 case Phase.Collapse:
                     {
-                        float t = Mathf.Clamp01(phaseElapsed / StageDuration);
+                        float t = Mathf.Clamp01(phaseElapsed / CollapseDuration);
                         float eased = Mathf.SmoothStep(0f, 1f, t);
                         SetScale(ring, Mathf.Lerp(1f, 0f, eased));
                         label.style.opacity = 1f - eased;
                         if (t >= 1f)
                         {
-                            if (operation != null) operation.allowSceneActivation = true;
+                            AsyncOperation handoff = operation;
+                            operation = null;
                             SetPhase(Phase.Activating);
+                            if (handoff != null)
+                            {
+                                SceneTransition.BeginFromAsyncOperation(
+                                    handoff,
+                                    FadeOutToChamberDuration,
+                                    FadeInChamberDuration,
+                                    PaletteSettings.Crust);
+                            }
+                            else
+                            {
+                                Cleanup();
+                            }
                         }
                         break;
                     }
 
                 case Phase.Activating:
-                    if (operation == null || operation.isDone) Cleanup();
+                    if (!SceneTransition.IsActive) Cleanup();
                     break;
             }
         }

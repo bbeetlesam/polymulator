@@ -339,6 +339,19 @@ namespace Polymulator
 
         private void OnPointerDown(PointerDownEvent evt)
         {
+            if (evt.button != 0) return;
+
+            if (shutdownPhase == ShutdownPhase.Confirming)
+            {
+                if (HitTest(evt.localPosition) == 3)
+                {
+                    evt.StopPropagation();
+                    Focus();
+                    Activated?.Invoke(3);
+                }
+                return;
+            }
+
             if (InShutdownFlow) return;
             int index = HitTest(evt.localPosition);
             if (index < 0) return;

@@ -33,11 +33,30 @@ namespace Polymulator
         private float ringTransitionDuration;
         private float ringStageDuration = 0.08f;
 
+        private static bool openLevelSelectOnNextLoad;
+        private static string returnFromSceneName;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            openLevelSelectOnNextLoad = false;
+            returnFromSceneName = null;
+        }
+
+        public static void RequestOpenLevelSelectOnLoad(string fromSceneName = null)
+        {
+            openLevelSelectOnNextLoad = true;
+            returnFromSceneName = fromSceneName;
+        }
+
         private MenuState state = MenuState.Title;
         private int currentChapter = 1;
         private int currentLevel = 1;
         private int selectedChapter = 1;
         private int selectedLevel = 1;
+        private bool pendingDirectLevelSelectEntry;
+        private int directFocusChapter;
+        private int directFocusLevel;
         private bool settingsOpen;
         private bool shutdownConfirming;
         private bool shutdownExiting;
@@ -100,7 +119,11 @@ namespace Polymulator
 
             BindUI();
             RebuildRadialCampaign();
-            if (state == MenuState.Title)
+            if (openLevelSelectOnNextLoad)
+            {
+                PrepareDirectLevelSelectOnLoad();
+            }
+            else if (state == MenuState.Title)
             {
                 ShowTitleView();
                 terminalView?.AddToClassList("terminal-view--idle");
@@ -109,8 +132,60 @@ namespace Polymulator
             }
             ApplySettingsValuesToUI();
             UpdateTitleAndMetaLabels();
-            ShowEmptyPreview();
-            if (state == MenuState.Title) menuRadial?.Focus();
+            if (!pendingDirectLevelSelectEntry)
+            {
+                ShowEmptyPreview();
+                if (state == MenuState.Title) menuRadial?.Focus();
+            }
+        }
+
+        private void PrepareDirectLevelSelectOnLoad()
+        {
+            openLevelSelectOnNextLoad = false;
+            string sourceScene = returnFromSceneName;
+            returnFromSceneName = null;
+
+            directFocusChapter = currentChapter;
+            directFocusLevel = currentLevel;
+            if (!string.IsNullOrEmpty(sourceScene))
+            {
+                SimulationProgress.CampaignEntry[] catalog = SimulationProgress.Catalog;
+                for (int i = 0; i < catalog.Length; i++)
+                {
+                    if (catalog[i].sceneName == sourceScene &&
+                        SimulationProgress.IsUnlocked(catalog[i].chapter, catalog[i].level))
+                    {
+                        directFocusChapter = catalog[i].chapter;
+                        directFocusLevel = catalog[i].level;
+                        break;
+                    }
+                }
+            }
+
+            selectedChapter = directFocusChapter;
+            selectedLevel = directFocusLevel;
+            campaignRadial?.SetSelection(selectedChapter, selectedLevel);
+
+            titleExitSchedule?.Pause();
+            titleExitSchedule = null;
+            if (titleView != null)
+            {
+                titleView.AddToClassList("title-view--hidden");
+                titleView.pickingMode = PickingMode.Ignore;
+                titleView.style.opacity = 0f;
+                titleView.style.display = DisplayStyle.None;
+            }
+            menuTitle?.AddToClassList("menu-title--offscreen");
+            if (menuRadial != null) menuRadial.pickingMode = PickingMode.Ignore;
+
+            if (terminalView != null)
+            {
+                terminalView.AddToClassList("terminal-view--idle");
+                terminalView.style.display = DisplayStyle.None;
+                terminalView.style.opacity = 0f;
+            }
+            if (campaignRadial != null) campaignRadial.pickingMode = PickingMode.Ignore;
+            pendingDirectLevelSelectEntry = true;
         }
 
         private static void BindTopActionButton(Button button)
@@ -357,16 +432,28 @@ namespace Polymulator
         {
             if (boundRoot == null) TryBindAndRefresh();
 
+            if (pendingDirectLevelSelectEntry)
+            {
+                bool readyForEntry = SimulationSettings.ReduceMotion ||
+                                     !SceneTransition.IsActive ||
+                                     (!SceneTransition.IsOpaqueOrFadingOut && SceneTransition.CurrentAlpha <= 0.48f);
+                if (readyForEntry)
+                {
+                    pendingDirectLevelSelectEntry = false;
+                    OpenChapterIndexNow(directFocusChapter, directFocusLevel);
+                }
+            }
+
             float revealDuration = RevealDuration;
             campaignRadial?.Tick(Time.unscaledDeltaTime, SimulationSettings.ReduceMotion);
-            if (state == MenuState.Title && ringTransition == RingTransition.None)
+            if (state == MenuState.Title && !pendingDirectLevelSelectEntry && ringTransition == RingTransition.None)
                 menuRadial?.Tick(Time.unscaledDeltaTime, SimulationSettings.ReduceMotion, revealDuration);
             TickRingTransition(Time.unscaledDeltaTime, SimulationSettings.ReduceMotion);
             TickMenuIcon(Time.unscaledDeltaTime, SimulationSettings.ReduceMotion);
             TickMenuArcLabels();
             TickShutdownIcon(Time.unscaledDeltaTime, SimulationSettings.ReduceMotion);
             TickShutdownExit(Time.unscaledDeltaTime, SimulationSettings.ReduceMotion);
-            HandleKeyboard();
+            if (!pendingDirectLevelSelectEntry) HandleKeyboard();
 
             if (resetConfirmUntil > 0f && Time.unscaledTime > resetConfirmUntil)
             {

@@ -83,7 +83,7 @@ namespace Polymulator
                 bool plateActivated = archivistPartitionPlate != null && archivistPartitionPlate.IsActivated;
                 if (!plateActivated)
                 {
-                    OnChoiceFeedback?.Invoke(L.T("ending.feedback.archivist_requires_partition"));
+                    OnChoiceFeedback?.Invoke(L.T("ending.feedback.requires_partition"));
                     return false;
                 }
             }

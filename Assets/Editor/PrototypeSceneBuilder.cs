@@ -56,7 +56,7 @@ namespace Polymulator.EditorTools
         {
             if (!EditorApplication.isPlaying && !EditorApplication.isPlayingOrWillChangePlaymode) return true;
             EditorApplication.isPlaying = false;
-            Debug.LogWarning("[POLYMULATOR] Play Mode stopped — run menu builder once back in Edit Mode.");
+            Debug.LogWarning("[POLYMULATOR] Play Mode stopped: run menu builder once back in Edit Mode.");
             return false;
         }
 
@@ -168,7 +168,7 @@ namespace Polymulator.EditorTools
             }
             Camera cam = camGo.GetComponent<Camera>();
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = PaletteSettings.Crust;
+            cam.backgroundColor = PaletteSettings.Mantle;
             cam.cullingMask = 0;
             cam.orthographic = false;
             cam.fieldOfView = 30f;
@@ -255,15 +255,12 @@ namespace Polymulator.EditorTools
                 coreRb.mass = Mathf.Max(0.8f, spec.coreMass);
             }
 
-            if (spec.isEndingChamber)
+            if (spec.enableRuntimeReserve)
             {
-                if (anchorObjective != null)
-                {
-                    Object.DestroyImmediate(anchorObjective);
-                    anchorObjective = null;
-                }
-                BuildEndingChoiceRig(environment, mats, anchorTransform, primaryPlate);
+                BuildRuntimeReserveController(environment, spec.runtimeReserveSeconds);
             }
+
+            ApplyModeControllerSpec(modeCtrl, spec);
 
             BuildServicesAndUI(root.transform, player.transform, anchorTransform,
                 interactor, carry, telekinesis, modeCtrl, primaryPlate, anchorObjective);
@@ -277,97 +274,29 @@ namespace Polymulator.EditorTools
             Debug.Log("[POLYMULATOR] Built " + spec.ScenePath + " (" + spec.title + ")");
         }
 
-        private static void BuildEndingChoiceRig(Transform env, Mats m, Transform northAnchor, WeightedPressurePlate relayPlate)
+        private static void BuildRuntimeReserveController(Transform env, float reserveSeconds)
         {
-            GameObject rigGo = new GameObject("Ending Choice Controller");
-            rigGo.transform.SetParent(env, false);
+            GameObject reserveGo = new GameObject("Runtime Reserve Controller");
+            reserveGo.transform.SetParent(env, false);
 
-            EndingChoiceController choiceCtrl = rigGo.AddComponent<EndingChoiceController>();
-            choiceCtrl.archivistPartitionPlate = relayPlate;
-            choiceCtrl.archivistPos = northAnchor.position;
-
-            // North station: PEMANCAR WARGA (Archivist — Partition [1] pathway)
-            Primitive("Pemancar Spire", PrimitiveType.Cylinder, new Vector3(0f, 1.35f, 8.2f),
-                new Vector3(0.18f, 2.7f, 0.18f), m.trimMetal, rigGo.transform, false, true);
-            Primitive("Pemancar Beacon", PrimitiveType.Sphere, new Vector3(0f, 2.78f, 8.2f),
-                new Vector3(0.32f, 0.32f, 0.32f), m.accentTeal, rigGo.transform, false, false);
-
-            SphereCollider northZone = northAnchor.gameObject.AddComponent<SphereCollider>();
-            northZone.isTrigger = true;
-            northZone.center = new Vector3(0f, W(0.55f), 0f);
-            northZone.radius = W(1.35f);
-            EndingSocketTrigger northTrig = northAnchor.gameObject.AddComponent<EndingSocketTrigger>();
-            northTrig.controller = choiceCtrl;
-            northTrig.path = EndingPath.Archivist;
-
-            // East station: TANGGUL UTARA (Restoration pathway)
-            Vector3 eastGrid = new Vector3(6.6f, 0f, 3.2f);
-            BuildChoicePedestal(rigGo.transform, m, choiceCtrl, EndingPath.Restoration,
-                "TANGGUL UTARA", eastGrid, m.accentLimited, PaletteSettings.Sapphire);
-            choiceCtrl.restorationPos = eastGrid * gridUnit;
-
-            // West station: BRANKAS ARSIP (Preservation pathway)
-            Vector3 westGrid = new Vector3(-6.6f, 0f, 3.2f);
-            BuildChoicePedestal(rigGo.transform, m, choiceCtrl, EndingPath.Preservation,
-                "BRANKAS ARSIP", westGrid, m.accentLavender, PaletteSettings.Lavender);
-            choiceCtrl.preservationPos = westGrid * gridUnit;
-
-            // Clean guiding floor paths radiating from Plaza Center (0, 2.2) toward the 3 pedestals
-            BuildChoiceFloorGuide(rigGo.transform, m.plinth, m.accentLimited, new Vector2(0.8f, 2.2f), new Vector2(5.4f, 3.2f), "Path East");
-            BuildChoiceFloorGuide(rigGo.transform, m.plinth, m.accentLavender, new Vector2(-0.8f, 2.2f), new Vector2(-5.4f, 3.2f), "Path West");
-            BuildChoiceFloorGuide(rigGo.transform, m.plinth, m.accentTeal, new Vector2(0f, 3.4f), new Vector2(0f, 6.0f), "Path North");
+            ChamberRuntimeReserveController ctrl = reserveGo.AddComponent<ChamberRuntimeReserveController>();
+            ctrl.reserveDurationSeconds = Mathf.Max(10f, reserveSeconds);
         }
 
-        private static void BuildChoicePedestal(Transform parent, Mats m, EndingChoiceController ctrl,
-            EndingPath path, string label, Vector3 gridPos, Material accentMat, Color lightColor)
+        private static void ApplyModeControllerSpec(SimulationModeController modeCtrl, CampaignLevelCatalog.LevelSpec spec)
         {
-            GameObject station = new GameObject("CHOICE-" + label);
-            station.transform.SetParent(parent, false);
-            station.transform.localPosition = gridPos * gridUnit;
-
-            Primitive("Base Plinth", PrimitiveType.Cylinder, new Vector3(0f, 0.08f, 0f), new Vector3(2.3f, 0.16f, 2.3f), m.plinth, station.transform, true, true);
-            Primitive("Mid Ring", PrimitiveType.Cylinder, new Vector3(0f, 0.19f, 0f), new Vector3(1.65f, 0.08f, 1.65f), m.anchor, station.transform, true, true);
-            Primitive("Accent Rim", PrimitiveType.Cylinder, new Vector3(0f, 0.245f, 0f), new Vector3(1.26f, 0.04f, 1.26f), accentMat, station.transform, false, false);
-            Primitive("Lock Pylon L", PrimitiveType.Cube, new Vector3(-0.92f, 0.72f, 0.55f), new Vector3(0.22f, 1.25f, 0.22f), m.trimMetal, station.transform, false, true);
-            Primitive("Lock Pylon R", PrimitiveType.Cube, new Vector3(0.92f, 0.72f, 0.55f), new Vector3(0.22f, 1.25f, 0.22f), m.trimMetal, station.transform, false, true);
-            Primitive("Choice Beacon", PrimitiveType.Cube, new Vector3(0f, 1.38f, 0.55f), new Vector3(1.88f, 0.12f, 0.18f), accentMat, station.transform, false, false);
-
-            GameObject lightGo = new GameObject("Choice Light");
-            lightGo.transform.SetParent(station.transform, false);
-            lightGo.transform.localPosition = new Vector3(0f, W(1.1f), 0f);
-            Light l = lightGo.AddComponent<Light>();
-            l.type = LightType.Point;
-            l.color = lightColor;
-            l.range = W(4.6f);
-            l.intensity = 1.65f;
-            l.shadows = LightShadows.None;
-
-            SphereCollider trigger = station.AddComponent<SphereCollider>();
-            trigger.isTrigger = true;
-            trigger.center = new Vector3(0f, W(0.55f), 0f);
-            trigger.radius = W(1.35f);
-
-            EndingSocketTrigger trig = station.AddComponent<EndingSocketTrigger>();
-            trig.controller = ctrl;
-            trig.path = path;
-        }
-
-        private static void BuildChoiceFloorGuide(Transform parent, Material borderMat, Material traceMat,
-            Vector2 fromGrid, Vector2 toGrid, string name)
-        {
-            Vector2 mid = (fromGrid + toGrid) * 0.5f;
-            Vector2 delta = toGrid - fromGrid;
-            float len = delta.magnitude;
-            if (len < 0.1f) return;
-            float yaw = Mathf.Atan2(delta.x, delta.y) * Mathf.Rad2Deg;
-
-            GameObject guide = Primitive(name, PrimitiveType.Cube, new Vector3(mid.x, 0.012f, mid.y),
-                new Vector3(0.18f, 0.016f, len), borderMat, parent, false, true);
-            guide.transform.localRotation = Quaternion.Euler(0f, yaw, 0f);
-
-            GameObject trace = Primitive(name + " Trace", PrimitiveType.Cube, new Vector3(mid.x, 0.022f, mid.y),
-                new Vector3(0.08f, 0.010f, Mathf.Max(0.1f, len - 0.08f)), traceMat, parent, false, false);
-            trace.transform.localRotation = Quaternion.Euler(0f, yaw, 0f);
+            if (modeCtrl == null || spec == null) return;
+            SerializedObject so = new SerializedObject(modeCtrl);
+            so.FindProperty("placementMode").enumValueIndex = (int)spec.chamberMode;
+            so.FindProperty("allowModeSwitch").boolValue = spec.allowModeSwitch;
+            so.FindProperty("isSandboxChamber").boolValue = spec.isSandboxChamber;
+            so.FindProperty("sandboxProfile").enumValueIndex = (int)(spec.isSandboxChamber ? spec.sandboxProfile : SandboxToolProfile.None);
+            so.FindProperty("overrideLevelAsset").boolValue = false;
+            so.FindProperty("allowRotation").boolValue = spec.allowRotation;
+            so.FindProperty("allowThrowInGrid").boolValue = spec.allowThrowInGrid;
+            so.FindProperty("allowPartition").boolValue = spec.allowPartition;
+            so.FindProperty("allowFusion").boolValue = spec.allowFusion;
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static void UpdateEditorBuildSettings(List<CampaignLevelCatalog.LevelSpec> catalog)
@@ -389,12 +318,16 @@ namespace Polymulator.EditorTools
                 info = ScriptableObject.CreateInstance<LevelInfo>();
                 AssetDatabase.CreateAsset(info, assetPath);
             }
-            string fragTitle = spec.fragment.enabled ? spec.fragment.title : string.Empty;
-            info.Configure(spec.title, spec.chapterSubtitle, spec.districtLabel, spec.parActions,
-                spec.requireFacingAngle, spec.requiredFacingYaw, fragTitle,
-                spec.triggerGlitchOnClear, spec.playPianoOnClear,
+            info.Configure(
+                spec.title, spec.chapterSubtitle, spec.districtLabel, spec.parActions,
+                spec.requireFacingAngle, spec.requiredFacingYaw,
+                spec.triggerGlitchOnClear, spec.playChimeOnClear,
                 spec.openingDialogue, spec.clearDialogue, spec.hints,
-                spec.allowPartition, spec.allowFusion);
+                spec.chamberMode, spec.allowPartition, spec.allowFusion,
+                spec.allowRotation, spec.allowThrowInGrid,
+                spec.isSandboxChamber, spec.sandboxProfile,
+                spec.isTutorialChamber, spec.enableRuntimeReserve, spec.runtimeReserveSeconds,
+                spec.allowModeSwitch);
             EditorUtility.SetDirty(info);
         }
 
@@ -671,11 +604,8 @@ namespace Polymulator.EditorTools
                     BuildAutoConduitCircuit(env, m, bridgePlates[0], spec.bridge.centerX, firstBridgeZ);
             }
 
-            if (spec.addPianoRoomProp)
+            if (spec.addAlcoveProp)
                 BuildPianoAlcoveDecor(env, m);
-
-            if (spec.fragment.enabled)
-                BuildMemoryFragment(env, m, spec.fragment);
 
             Vector3 spawnCenter = new Vector3(spec.playerSpawnGrid.x, 0f, spec.playerSpawnGrid.z);
             Primitive("Spawn Pad Plinth", PrimitiveType.Cylinder, spawnCenter + new Vector3(0f, 0.012f, 0f), new Vector3(2.9f, 0.024f, 2.9f), m.plinth, env, false, true);
@@ -949,6 +879,16 @@ namespace Polymulator.EditorTools
             pianoCol.size = new Vector3(W(1.68f), W(1.36f), W(2.45f));
             pianoRoot.gameObject.isStatic = true;
 
+            InteractableObject pianoInfo = pianoRoot.gameObject.AddComponent<InteractableObject>();
+            pianoInfo.displayName = "PIANO-FIXTURE";
+            pianoInfo.canBePickedUp = false;
+            pianoInfo.canRotate = false;
+            pianoInfo.canThrow = false;
+            pianoInfo.canTelekinesis = false;
+            pianoInfo.canPartition = false;
+            pianoInfo.canFuse = false;
+            pianoInfo.fragile = false;
+
             GameObject pianoCase = FbxModelLibrary.CreateSubMeshObject("Piano Case", "GrandPiano.fbx", "Piano_Case", m.plinth, pianoRoot, gridUnit, true);
             FbxModelLibrary.CreateSubMeshObject("Piano Brass", "GrandPiano.fbx", "Piano_Brass", m.accentPeach, pianoRoot, gridUnit, true);
             FbxModelLibrary.CreateSubMeshObject("Piano Keys", "GrandPiano.fbx", "Piano_Keys", m.objectLight, pianoRoot, gridUnit, true);
@@ -975,45 +915,6 @@ namespace Polymulator.EditorTools
             l.shadows = LightShadows.None;
         }
 
-        private static void BuildMemoryFragment(Transform env, Mats m, CampaignLevelCatalog.FragmentSpec spec)
-        {
-            GameObject fragGo = new GameObject("MEMORY-FRAGMENT");
-            fragGo.transform.SetParent(env, false);
-            fragGo.transform.localPosition = spec.posGrid * gridUnit;
-
-            Primitive("Frag Plinth", PrimitiveType.Cylinder, new Vector3(0f, -0.45f, 0f), new Vector3(1.15f, 0.14f, 1.15f), m.plinth, fragGo.transform, false, true);
-            Primitive("Frag Ring", PrimitiveType.Cylinder, new Vector3(0f, -0.36f, 0f), new Vector3(0.82f, 0.05f, 0.82f), m.accentRosewater, fragGo.transform, false, true);
-
-            GameObject crystal = Primitive("Frag Crystal", PrimitiveType.Cube, new Vector3(0f, 0.25f, 0f),
-                new Vector3(0.46f, 0.58f, 0.46f), m.fragmentMat, fragGo.transform, false, false);
-            crystal.GetComponent<MeshFilter>().sharedMesh = ChamberMeshFactory.GetFacetedCrystalGem();
-            crystal.transform.localRotation = Quaternion.Euler(10f, 0f, 6f);
-
-            GameObject lightGo = new GameObject("Frag Light");
-            lightGo.transform.SetParent(fragGo.transform, false);
-            lightGo.transform.localPosition = new Vector3(0f, W(0.40f), 0f);
-            Light fl = lightGo.AddComponent<Light>();
-            fl.type = LightType.Point;
-            fl.color = PaletteSettings.Rosewater;
-            fl.range = W(4.5f);
-            fl.intensity = 1.9f;
-            fl.shadows = LightShadows.None;
-
-            SphereCollider col = fragGo.AddComponent<SphereCollider>();
-            col.isTrigger = true;
-            col.radius = W(1.1f);
-
-            MemoryFragment frag = fragGo.AddComponent<MemoryFragment>();
-            frag.fragmentTitle = spec.title;
-            frag.speaker = spec.speaker;
-            frag.storyLine = spec.line;
-            frag.replySpeaker = spec.replySpeaker;
-            frag.replyLine = spec.replyLine;
-            frag.playPianoMotif = spec.playPianoMotif;
-            frag.visualCrystal = crystal.transform;
-            frag.fragmentLight = fl;
-        }
-
         private static Transform BuildPropsAndObjectives(Transform env, Mats m, CampaignLevelCatalog.LevelSpec spec)
         {
             Transform props = Group("Props", env);
@@ -1023,7 +924,14 @@ namespace Polymulator.EditorTools
                 {
                     var pr = spec.props[i];
                     Material mat = (i % 2 == 0) ? m.objectDark : m.objectLight;
-                    Prop(pr.name, pr.shape, pr.posGrid, pr.sizeGrid, mat, m, props, pr.mass);
+                    GameObject propGo = Prop(pr.name, pr.shape, pr.posGrid, pr.sizeGrid, mat, m, props, pr.mass);
+                    InteractableObject io = propGo.GetComponent<InteractableObject>();
+                    if (io != null)
+                    {
+                        io.canPartition = !pr.disableSplit;
+                        io.canFuse = !pr.disableFuse;
+                        io.fragile = pr.fragile;
+                    }
                 }
             }
 
@@ -1031,7 +939,7 @@ namespace Polymulator.EditorTools
             InteractivePaletteAssigner.AssignAll(PaletteSettings.InteractivePalette, m.interactivePalette);
 
             float resolvedCoreMass = spec.coreMass > 0f ? spec.coreMass : 1.2f;
-            GameObject coreGo = BuildCoreUnitProp(props, m, spec.coreSpawnGrid, resolvedCoreMass, spec.isEndingChamber);
+            GameObject coreGo = BuildCoreUnitProp(props, m, spec.coreSpawnGrid, resolvedCoreMass, false);
             coreGo.transform.rotation = Quaternion.Euler(0f, spec.coreStartYaw, 0f);
 
             GameObject beaconGo = CreateUnscaledChildTrim("Core Beacon", PrimitiveType.Cylinder,
@@ -1299,7 +1207,7 @@ namespace Polymulator.EditorTools
 
             GameObject carryAnchor = new GameObject("Carry Anchor");
             carryAnchor.transform.SetParent(player.transform, false);
-            carryAnchor.transform.localPosition = new Vector3(0f, W(1.78f), 0f);
+            carryAnchor.transform.localPosition = new Vector3(0f, W(1.56f), 0f);
 
             GameObject emitter = new GameObject("Telekinesis Emitter");
             emitter.transform.SetParent(headPivot, false);
@@ -1310,6 +1218,7 @@ namespace Polymulator.EditorTools
             origin.transform.localPosition = new Vector3(0f, W(0.55f), W(0.15f));
 
             player.AddComponent<RectController>();
+            player.AddComponent<ChamberSpawnLiftIntro>();
             modeCtrl = player.AddComponent<SimulationModeController>();
             carry = player.AddComponent<ObjectCarryController>();
             carry.carryAnchor = carryAnchor.transform;
@@ -1416,8 +1325,8 @@ namespace Polymulator.EditorTools
             controller.focusHeight = 0f;
             controller.followTarget = true;
             controller.followSmoothTime = 0.14f;
-            controller.introZoomOnStart = true;
-            controller.introStartBehindRect = true;
+            controller.introZoomOnStart = false;
+            controller.introStartBehindRect = false;
             controller.introStartPitch = 22f;
             controller.introStartDistance = 5.6f;
             controller.introStartHeight = 3.0f;
@@ -1572,7 +1481,7 @@ namespace Polymulator.EditorTools
 
         private static void EnsureSceneEventSystem(Transform parent)
         {
-            if (Object.FindFirstObjectByType<EventSystem>() != null) return;
+            if (Object.FindAnyObjectByType<EventSystem>() != null) return;
             GameObject esGo = new GameObject("EventSystem");
             if (parent != null) esGo.transform.SetParent(parent, false);
             esGo.AddComponent<EventSystem>();

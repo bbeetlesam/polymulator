@@ -12,32 +12,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2763873eddf04f878f13270a059f332a, type: 3}
   m_Name: Level4.1
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LevelInfo
-  levelTitle: Dua Beban Jadi Satu
+  levelTitle: Composite Load Assembly
   chapterSubtitle: CHAPTER 4
-  districtLabel: BENGKEL FUSION // 01
+  districtLabel: CHAMBER 10
   parActions: 7
-  requireFacingAngle: 0
-  requiredFacingYaw: 0
-  fragmentTitle: Hukum Kekekalan Ruang
-  triggerGlitchOnClear: 0
-  playPianoOnClear: 0
+  chamberMode: 1
+  isSandboxChamber: 0
+  sandboxProfile: 0
+  isTutorialChamber: 0
+  allowRotation: 1
+  allowThrowInGrid: 0
   allowPartition: 0
   allowFusion: 1
+  requireFacingAngle: 0
+  requiredFacingYaw: 0
+  triggerGlitchOnClear: 0
+  playChimeOnClear: 0
+  enableRuntimeReserve: 0
+  runtimeReserveSeconds: 90
   openingDialogue:
   - speaker: SIM
-    text: Pelat PAD-BERAT butuh minimal 2.2 ton. Di depanmu ada Kubus RINGAN-A (1.2
-      t) dan Prisma RINGAN-B (1.2 t).
-  - speaker: VELA
-    text: Bawa salah satu mendekati pasangannya hingga garis lengkung hijau menyala,
-      lalu tekan [2] FUSION untuk menyatukan bentuk yang berbeda.
+    text: Fusion module enabled under Grid certification. PLATE-HEAVY requires at least 2.2 t.
+  - speaker: SIM
+    text: Lift UNIT-A (1.2 t), bring it near UNIT-B (1.2 t) until the green link activates, then press [2] to stage and confirm Fusion.
   clearDialogue:
-  - speaker: VELA
-    text: Berhasil! Sekarang kamu menguasai FUSION [2] untuk menggabungkan beban
-      berat.
+  - speaker: SIM
+    text: Composite mass verified at 2.4 t. Recombination behavior is within certification tolerances.
   hints:
-  - Dekati RINGAN-A atau RINGAN-B (atau pegang satu dan dekatkan ke pasangannya hingga
-    muncul garis tautan hijau).
-  - "Tekan tombol [2] untuk menjalankan FUSION \u2014 keduanya akan menyatu menjadi
-    satu blok 2.4 ton."
-  - Bawa blok gabungan 2.4 t ke PAD-BERAT agar pagar merah padam, lalu taruh CORE-01
-    ke ANCHOR-01.
+  - Pick up UNIT-A [E] and carry it near UNIT-B until the green link arc appears.
+  - Press [2] to enter Fusion Stage, choose a valid side with WASD/Q/3, and press [2] or Enter to weld them into 2.4 t.
+  - Place the fused 2.4 t assembly onto PLATE-HEAVY, then seat CORE-01 in ANCHOR-01.

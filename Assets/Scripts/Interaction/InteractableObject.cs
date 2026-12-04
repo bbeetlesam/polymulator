@@ -3,6 +3,13 @@ using UnityEngine;
 
 namespace Polymulator
 {
+    public enum ObjectIntegrity
+    {
+        Intact = 0,
+        Cracked = 1,
+        Broken = 2
+    }
+
     [DisallowMultipleComponent]
     public class InteractableObject : MonoBehaviour
     {
@@ -14,6 +21,15 @@ namespace Polymulator
         public bool canTelekinesis = true;
         public bool canPartition = true;
         public bool canFuse = true;
+
+        [Header("Fragility & Scan Properties")]
+        [Tooltip("When true, high-energy impacts (0.5 * mass * v^2) crack then break this object.")]
+        public bool fragile;
+        [Min(0.1f)] public float crackImpactEnergy = 8f;
+        [Min(0.2f)] public float breakImpactEnergy = 18f;
+        [Tooltip("Respawn at origin after breaking. Enable for required puzzle props; keep off for optional props.")]
+        public bool respawnWhenBroken = true;
+        [Min(0.2f)] public float respawnDelaySeconds = 1.6f;
 
         [Header("Partition & Fusion")]
         public int partitionDepth;
@@ -61,10 +77,18 @@ namespace Polymulator
         private float pulseTimer;
         private float pulseDuration = 0.22f;
         private float pulseStrength;
+        private ObjectIntegrity integrity = ObjectIntegrity.Intact;
+        private float damageGraceUntil;
+        private float brokenRespawnAt = -1f;
+        private bool gridSnapOnLanding;
+        private float gridSnapArmedAt;
+
+        public static event System.Action<InteractableObject, ObjectIntegrity> OnIntegrityChanged;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStaticMaterialCaches()
         {
+            OnIntegrityChanged = null;
             SharedOutlineMaterials.Clear();
             SharedRimMaterials.Clear();
             SharedRuntimeSurfaceMaterials.Clear();
@@ -79,9 +103,31 @@ namespace Polymulator
             sharedRimTemplate = null;
         }
 
-        public bool CanBePickedUp => canBePickedUp && Body != null;
+        public bool CanBePickedUp => canBePickedUp && Body != null && integrity != ObjectIntegrity.Broken;
         public bool HasAssignedColor => assignedColor.a > 0.5f;
         public Color AssignedColor => assignedColor;
+        public ObjectIntegrity Integrity => integrity;
+        public bool IsBroken => integrity == ObjectIntegrity.Broken;
+        public string FragilityReadout => !fragile
+            ? "STABLE"
+            : integrity switch
+            {
+                ObjectIntegrity.Cracked => "CRACKED",
+                ObjectIntegrity.Broken => "BROKEN",
+                _ => "INTACT"
+            };
+
+        public void ArmGridLandingSnap()
+        {
+            gridSnapOnLanding = true;
+            gridSnapArmedAt = Time.time;
+            damageGraceUntil = Mathf.Max(damageGraceUntil, Time.time + 0.12f);
+        }
+
+        public void GrantDamageGrace(float seconds = 0.35f)
+        {
+            damageGraceUntil = Mathf.Max(damageGraceUntil, Time.time + Mathf.Max(0.05f, seconds));
+        }
 
         public Rigidbody Body
         {
@@ -97,6 +143,10 @@ namespace Polymulator
             initialLocalScale = transform.localScale;
             safeOriginPos = transform.position;
             safeOriginRot = transform.rotation;
+            if (!string.IsNullOrEmpty(displayName) && displayName.StartsWith("CORE", System.StringComparison.OrdinalIgnoreCase))
+                fragile = false;
+            integrity = ObjectIntegrity.Intact;
+            damageGraceUntil = Time.time + 0.5f;
             StripDuplicatedOutlineChildren();
             CacheComponents();
             if (!HasAssignedColor)
@@ -156,6 +206,28 @@ namespace Polymulator
 
         private void Update()
         {
+            if (brokenRespawnAt > 0f && Time.time >= brokenRespawnAt)
+            {
+                brokenRespawnAt = -1f;
+                RestoreFromBreak();
+            }
+
+            if (gridSnapOnLanding && Body != null && !Body.isKinematic && Time.time - gridSnapArmedAt > 0.15f)
+            {
+                if (Body.linearVelocity.sqrMagnitude < 0.08f)
+                {
+                    gridSnapOnLanding = false;
+                    Vector3 snapped = PlacementGhost.SnapWorldXZToGridCell(transform.position);
+                    if (TryGetPlanarHalfExtents(out float hx, out float hz))
+                        snapped = WorldBounds.ClampInside(snapped, hx, hz);
+                    snapped.y = transform.position.y;
+                    transform.position = snapped;
+                    Body.position = snapped;
+                    Body.linearVelocity = Vector3.zero;
+                    Body.angularVelocity = Vector3.zero;
+                }
+            }
+
             if (allowVoidRespawn && CanBePickedUp && Body != null && !Body.isKinematic &&
                 transform.position.y < GridSettings.ToWorld(-2.2f))
             {
@@ -176,6 +248,104 @@ namespace Polymulator
             float k = 1f - (pulseTimer / pulseDuration);
             float bell = Mathf.Sin(k * Mathf.PI) * (1f - k * 0.35f);
             transform.localScale = initialLocalScale * (1f + pulseStrength * bell);
+        }
+
+        private void OnCollisionEnter(Collision collision)
+        {
+            if (collision == null || Body == null || Body.isKinematic) return;
+
+            if (gridSnapOnLanding && Time.time - gridSnapArmedAt > 0.08f)
+            {
+                Vector3 v = Body.linearVelocity;
+                v.x *= 0.35f;
+                v.z *= 0.35f;
+                Body.linearVelocity = v;
+            }
+
+            if (!fragile || integrity == ObjectIntegrity.Broken || Time.time < damageGraceUntil) return;
+            if (!string.IsNullOrEmpty(displayName) && displayName.StartsWith("CORE", System.StringComparison.OrdinalIgnoreCase))
+                return;
+
+            float relSpeed = collision.relativeVelocity.magnitude;
+            float impactEnergy = 0.5f * Mathf.Max(0.1f, Body.mass) * relSpeed * relSpeed;
+            float crackThreshold = Mathf.Max(0.1f, crackImpactEnergy);
+            float breakThreshold = Mathf.Max(crackThreshold + 0.1f, breakImpactEnergy);
+
+            if (impactEnergy < crackThreshold) return;
+
+            if (impactEnergy >= breakThreshold || integrity == ObjectIntegrity.Cracked)
+                TransitionIntegrity(ObjectIntegrity.Broken);
+            else
+                TransitionIntegrity(ObjectIntegrity.Cracked);
+        }
+
+        private void TransitionIntegrity(ObjectIntegrity next)
+        {
+            if (integrity == next) return;
+            integrity = next;
+            OnIntegrityChanged?.Invoke(this, integrity);
+
+            if (integrity == ObjectIntegrity.Cracked)
+            {
+                TriggerPulse(0.14f, 0.20f);
+                SimulationVFX.Ring(transform.position, PaletteSettings.Yellow, 1.35f, 0.32f);
+                SimulationAudio.PlayAnchorReject(transform.position);
+                SimulationModeController.Instance?.NotifyBanner(L.T("ui.object.cracked", displayName), PaletteSettings.Yellow);
+                damageGraceUntil = Time.time + 0.35f;
+            }
+            else if (integrity == ObjectIntegrity.Broken)
+            {
+                SetHighlight(false, false);
+                SimulationVFX.Burst(transform.position, PaletteSettings.Red, 22, 2.8f);
+                SimulationVFX.Ring(transform.position, PaletteSettings.Red, 1.8f, 0.42f);
+                SimulationAudio.PlayMenuSmash();
+                SimulationModeController.Instance?.NotifyBanner(L.T("ui.object.broken", displayName), PaletteSettings.Red);
+
+                if (Body != null)
+                {
+                    Body.linearVelocity = Vector3.zero;
+                    Body.angularVelocity = Vector3.zero;
+                    Body.isKinematic = true;
+                }
+                SetCollidersEnabled(false);
+                if (renderers != null)
+                {
+                    for (int i = 0; i < renderers.Length; i++)
+                    {
+                        if (renderers[i] != null) renderers[i].enabled = false;
+                    }
+                }
+                if (respawnWhenBroken)
+                    brokenRespawnAt = Time.time + Mathf.Max(0.2f, respawnDelaySeconds);
+            }
+        }
+
+        private void RestoreFromBreak()
+        {
+            integrity = ObjectIntegrity.Intact;
+            damageGraceUntil = Time.time + 0.5f;
+            Vector3 restore = WorldBounds.ClampInside(
+                new Vector3(safeOriginPos.x, Mathf.Max(safeOriginPos.y, GridSettings.ToWorld(0.55f)), safeOriginPos.z),
+                0.7f, 0.7f);
+            transform.SetPositionAndRotation(restore, safeOriginRot);
+            if (renderers != null)
+            {
+                for (int i = 0; i < renderers.Length; i++)
+                {
+                    if (renderers[i] != null) renderers[i].enabled = true;
+                }
+            }
+            SetCollidersEnabled(true);
+            if (Body != null)
+            {
+                Body.isKinematic = false;
+                Body.detectCollisions = true;
+                Body.linearVelocity = Vector3.zero;
+                Body.angularVelocity = Vector3.zero;
+                Body.WakeUp();
+            }
+            SimulationVFX.Ring(restore, PaletteSettings.Teal, 1.5f, 0.35f);
+            OnIntegrityChanged?.Invoke(this, integrity);
         }
 
         private void RespawnIntoBoundsSafely()

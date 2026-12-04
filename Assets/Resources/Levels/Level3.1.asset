@@ -12,28 +12,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2763873eddf04f878f13270a059f332a, type: 3}
   m_Name: Level3.1
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LevelInfo
-  levelTitle: Kunci Arah Arsip
+  levelTitle: Orientation Alignment
   chapterSubtitle: CHAPTER 3
-  districtLabel: LOBI ARSIP
+  districtLabel: CHAMBER 07
   parActions: 7
-  requireFacingAngle: 1
-  requiredFacingYaw: 0
-  fragmentTitle: Kunci Putar Ruang Arsip
-  triggerGlitchOnClear: 0
-  playPianoOnClear: 0
+  chamberMode: 1
+  isSandboxChamber: 0
+  sandboxProfile: 0
+  isTutorialChamber: 0
+  allowRotation: 1
+  allowThrowInGrid: 0
   allowPartition: 0
   allowFusion: 0
+  requireFacingAngle: 1
+  requiredFacingYaw: 0
+  triggerGlitchOnClear: 0
+  playChimeOnClear: 0
+  enableRuntimeReserve: 0
+  runtimeReserveSeconds: 90
   openingDialogue:
   - speaker: SIM
-    text: Soket Anchor ini memiliki pengunci arah. Perhatikan panah pada dudukan
-      Anchor.
-  - speaker: MIRA
-    text: Tekan [R] saat memegang atau menarik kubus untuk memutarnya 90 derajat.
+    text: Grid mode active. ANCHOR-01 now checks component orientation against the floor chevron.
+  - speaker: SIM
+    text: Press [R] while carrying CORE-01 to align its facing to 0 degrees before seating it.
   clearDialogue:
-  - speaker: MIRA
-    text: Pas sekali. Pintu menuju ruang dalam arsip langsung berbunyi klik.
+  - speaker: SIM
+    text: Orientation match confirmed. Even a valid mass fails inspection when seated backwards.
   hints:
-  - "Soket Anchor meminta inti menghadap UTARA (0\xB0), sesuai arah panah di dudukan."
-  - Saat memegang CORE-01 [E] atau mengarahkannya dengan [F], tekan [R] untuk memutarnya
-    hingga panah kubus cocok dengan soket.
-  - Letakkan CORE-01 yang sudah sejajar tepat ke tengah ANCHOR-01.
+  - ANCHOR-01 requires CORE-01 to face North (0 degrees), matching the socket arrow.
+  - Pick up CORE-01 with [E], press [R] to rotate in 90-degree Grid increments until facing 0 degrees.
+  - Seat the aligned CORE-01 inside ANCHOR-01.

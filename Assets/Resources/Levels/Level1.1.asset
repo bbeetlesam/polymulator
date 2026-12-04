@@ -12,31 +12,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2763873eddf04f878f13270a059f332a, type: 3}
   m_Name: Level1.1
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LevelInfo
-  levelTitle: Bangun di Ruangan Kosong
+  levelTitle: Initial Placement Probe
   chapterSubtitle: CHAPTER 1
-  districtLabel: RUANG UJI 01
+  districtLabel: TEST CHAMBER 01
   parActions: 5
-  requireFacingAngle: 0
-  requiredFacingYaw: 0
-  fragmentTitle: Suara di Balik Kaca
-  triggerGlitchOnClear: 0
-  playPianoOnClear: 0
+  chamberMode: 0
+  isSandboxChamber: 0
+  sandboxProfile: 0
+  isTutorialChamber: 1
+  allowRotation: 1
+  allowThrowInGrid: 0
   allowPartition: 0
   allowFusion: 0
+  requireFacingAngle: 0
+  requiredFacingYaw: 0
+  triggerGlitchOnClear: 0
+  playChimeOnClear: 0
+  enableRuntimeReserve: 0
+  runtimeReserveSeconds: 90
   openingDialogue:
   - speaker: SIM
-    text: Sesi simulasi dimulai. Unit Rect aktif kembali di Ruang Uji 01.
-  - speaker: TEPI
-    text: Sebuah inti kuning menyala di tengah lantai. Seseorang meninggalkannya
-      tepat di jalurmu.
+    text: Welcome to Polymulator, AI-1959. Calibration session open in Test Chamber 01.
+  - speaker: SIM
+    text: Move with WASD, pick up CORE-01 with [E], and seat it inside ANCHOR-01.
   clearDialogue:
   - speaker: SIM
-    text: Kunci utama terpasang. Pintu menuju Distrik Pasar terbuka.
-  - speaker: TEPI
-    text: Di balik cahaya dinding ruangan ini, bayangan jalanan lama mulai terlihat.
+    text: Placement verified. Advancing AI-1959 to the next certification probe.
   hints:
-  - Gerakkan Rect dengan WASD atau tombol panah mendekati kubus kuning CORE-01.
-  - Tekan [E] untuk mengangkat CORE-01, bawa ke soket bulat ANCHOR-01 di utara, lalu
-    tekan [E] atau [Q] untuk meletakkan.
-  - "Kristal merah muda di sisi kiri bersifat opsional \u2014 sentuh untuk mendengar
-    fragmen cerita."
+  - Move AI-1959 with WASD or arrow keys toward the yellow CORE-01 unit.
+  - Press [E] to lift CORE-01, carry it to ANCHOR-01 to the north, then press [E] to place it.
+  - Press [L] to open the read-only session activity log or [V] for Blueprint axes.

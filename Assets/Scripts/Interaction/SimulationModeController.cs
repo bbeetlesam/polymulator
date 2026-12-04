@@ -1,18 +1,19 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 namespace Polymulator
 {
     public enum SimulationMode
     {
-        Limited = 0,
-        Flexible = 1
+        Grid = 0,
+        Freeform = 1
     }
 
     /// <summary>
-    /// Controls active POLYMULATOR manipulation mode (Limited vs Flexible) and exposes
-    /// action events plus clean status hooks for upcoming Partition (Mahdi) and Fusion (Farah) abilities.
+    /// Owns the fixed placement mode for the active chamber, the Sandbox Creative profile
+    /// (Telekinesis in Freeform), and the per-chamber ability allowlists.
     /// </summary>
     public sealed class SimulationModeController : MonoBehaviour
     {
@@ -24,8 +25,19 @@ namespace Polymulator
             Instance = null;
         }
 
-        [Header("Mode")]
-        [SerializeField] private SimulationMode currentMode = SimulationMode.Limited;
+        [Header("Placement Mode (Fixed Per Chamber)")]
+        [SerializeField] private ChamberPlacementMode placementMode = ChamberPlacementMode.Freeform;
+        [SerializeField] private bool allowModeSwitch;
+        [SerializeField] private bool isSandboxChamber;
+        [SerializeField] private SandboxToolProfile sandboxProfile = SandboxToolProfile.None;
+        [Tooltip("When enabled in the Editor, uses the Inspector placement/ability settings below instead of loading from LevelInfo.")]
+        [SerializeField] private bool overrideLevelAsset = false;
+
+        [Header("Ability Allowlist & Overrides")]
+        [SerializeField] private bool allowRotation = true;
+        [SerializeField] private bool allowThrowInGrid;
+        [SerializeField] private bool allowPartition;
+        [SerializeField] private bool allowFusion;
 
         [Header("References")]
         public ObjectCarryController carryController;
@@ -33,19 +45,37 @@ namespace Polymulator
         public ObjectInteractor interactor;
         public PartitionFusionController partitionFusionController;
 
-        private bool levelAllowsPartition;
-        private bool levelAllowsFusion;
+        private bool prevTabPressed;
+        private float lastLockedModeNoticeAt = -10f;
 
-        public SimulationMode CurrentMode => currentMode;
-        public bool IsLimited => currentMode == SimulationMode.Limited;
-        public bool IsFlexible => currentMode == SimulationMode.Flexible;
-        public bool CanUsePartition => levelAllowsPartition || SimulationProgress.IsDemoUnlocked;
-        public bool CanUseFusion => levelAllowsFusion || SimulationProgress.IsDemoUnlocked;
+        public ChamberPlacementMode PlacementMode => placementMode;
+        public SimulationMode CurrentMode => IsGridMode ? SimulationMode.Grid : SimulationMode.Freeform;
+        public bool IsGridMode => placementMode == ChamberPlacementMode.Grid;
+        public bool IsFreeformMode => placementMode == ChamberPlacementMode.Freeform;
+        public bool AllowModeSwitch => allowModeSwitch;
+        public bool IsSandboxChamber => isSandboxChamber;
+        public SandboxToolProfile SandboxProfile => isSandboxChamber ? sandboxProfile : SandboxToolProfile.None;
+        public bool IsCreativeSandbox => isSandboxChamber && sandboxProfile == SandboxToolProfile.Creative;
 
-        public Color ModeColor => IsLimited ? PaletteSettings.ModeLimited : PaletteSettings.ModeFlexible;
+        // Compatibility aliases for visual systems (Grid = Sapphire + grid visible, Freeform = Mauve + smooth floor).
+        public bool IsLimited => IsGridMode;
+        public bool IsFlexible => IsFreeformMode;
 
-        public string ModeLabel => L.T(IsLimited ? "ui.mode.limited" : "ui.mode.flexible");
-        public string ModeSummary => L.T(IsLimited ? "ui.mode.limited_summary" : "ui.mode.flexible_summary");
+        public bool CanUseRotation => IsCreativeSandbox || allowRotation;
+        public bool CanUseThrow => IsFreeformMode || allowThrowInGrid;
+        public bool CanUseTelekinesis => IsCreativeSandbox && IsFreeformMode;
+        public bool CanUsePartition => IsCreativeSandbox || allowPartition;
+        public bool CanUseFusion => IsCreativeSandbox || allowFusion;
+
+        public Color ModeColor => IsGridMode ? PaletteSettings.ModeLimited : PaletteSettings.ModeFlexible;
+
+        public string ModeLabel => L.T(IsGridMode ? "ui.mode.grid" : "ui.mode.freeform");
+        public string ModeBadgeLabel => IsCreativeSandbox
+            ? L.T("ui.mode.creative_badge", ModeLabel)
+            : ModeLabel;
+        public string ModeSummary => IsCreativeSandbox
+            ? L.T("ui.mode.creative_summary")
+            : L.T(IsGridMode ? "ui.mode.grid_summary" : "ui.mode.freeform_summary");
 
         public event Action<SimulationMode> OnModeChanged;
         public event Action<string, Color> OnStatusBanner;
@@ -69,18 +99,39 @@ namespace Polymulator
                     partitionFusionController = gameObject.AddComponent<PartitionFusionController>();
             }
 
-            string sceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            ApplyChamberConfiguration();
+        }
+
+        private void ApplyChamberConfiguration()
+        {
+            string sceneName = SceneManager.GetActiveScene().name;
             LevelInfo info = Resources.Load<LevelInfo>("Levels/" + sceneName);
-            if (info != null)
+
+            if (!overrideLevelAsset && info != null)
             {
-                levelAllowsPartition = info.AllowPartition;
-                levelAllowsFusion = info.AllowFusion;
+                placementMode = info.PlacementMode;
+                allowModeSwitch = info.AllowModeSwitch;
+                isSandboxChamber = info.IsSandboxChamber;
+                sandboxProfile = info.SandboxProfile;
+                allowRotation = info.AllowRotation;
+                allowThrowInGrid = info.AllowThrowInGrid;
+                allowPartition = info.AllowPartition;
+                allowFusion = info.AllowFusion;
             }
-            else if (sceneName == SimulationProgress.SandboxSceneName)
+            else if (!overrideLevelAsset && SimulationProgress.IsSandboxScene(sceneName))
             {
-                levelAllowsPartition = true;
-                levelAllowsFusion = true;
+                placementMode = ChamberPlacementMode.Freeform;
+                allowModeSwitch = false;
+                isSandboxChamber = true;
+                sandboxProfile = SandboxToolProfile.Creative;
+                allowRotation = true;
+                allowThrowInGrid = true;
+                allowPartition = true;
+                allowFusion = true;
             }
+
+            if (!isSandboxChamber)
+                sandboxProfile = SandboxToolProfile.None;
         }
 
         private void OnDestroy()
@@ -88,20 +139,21 @@ namespace Polymulator
             if (Instance == this) Instance = null;
         }
 
-        private bool prevTabPressed;
-
         private void Update()
         {
-            if (Time.timeScale <= 0f) return;
+            if (Time.timeScale <= 0f || SimulationInputLock.IsGameplayBlocked)
+            {
+                prevTabPressed = false;
+                return;
+            }
             Keyboard keyboard = Keyboard.current;
             if (keyboard == null) return;
 
             bool tabDown = keyboard.tabKey.isPressed;
             if (keyboard.tabKey.wasPressedThisFrame || (tabDown && !prevTabPressed))
-                ToggleMode();
+                HandleModeSwitchAttempt();
             prevTabPressed = tabDown;
 
-            // Milestone hooks: Partition [1], Fusion [2], Cut-Axis [3]
             if (keyboard.digit1Key.wasPressedThisFrame)
                 TriggerPartitionHook();
             if (keyboard.digit2Key.wasPressedThisFrame)
@@ -110,35 +162,54 @@ namespace Polymulator
                 TriggerCycleCutAxisHook();
         }
 
-        public void ToggleMode()
+        private void HandleModeSwitchAttempt()
         {
-            SetMode(IsLimited ? SimulationMode.Flexible : SimulationMode.Limited);
+            // Never interrupt an active Fusion staging UI or mid-animation Partition/Fusion coroutine.
+            if (partitionFusionController != null &&
+                (partitionFusionController.IsFusionStaging || partitionFusionController.IsTransitioning))
+            {
+                return;
+            }
+
+            if (!allowModeSwitch)
+            {
+                if (Time.unscaledTime - lastLockedModeNoticeAt < 0.8f) return;
+                lastLockedModeNoticeAt = Time.unscaledTime;
+                SimulationAudio.PlayAnchorReject(transform.position);
+                OnStatusBanner?.Invoke(L.T("ui.mode.fixed_probe", ModeLabel), PaletteSettings.Peach);
+                return;
+            }
+
+            SetPlacementMode(IsGridMode ? ChamberPlacementMode.Freeform : ChamberPlacementMode.Grid);
         }
 
-        public void SetMode(SimulationMode nextMode)
+        public void SetPlacementMode(ChamberPlacementMode nextMode)
         {
-            if (currentMode == nextMode) return;
+            if (!allowModeSwitch || placementMode == nextMode) return;
+
+            if (partitionFusionController != null && partitionFusionController.IsTransitioning)
+                return;
 
             if (partitionFusionController != null && partitionFusionController.IsFusionStaging)
                 partitionFusionController.CancelFusionStage(silent: true);
 
-            if (carryController != null && carryController.IsCarrying)
-                carryController.Release();
+            placementMode = nextMode;
 
-            if (telekinesisController != null && telekinesisController.HasTether)
+            // Release Telekinesis cleanly if entering Grid mode; keep direct-carried objects seamlessly.
+            if (!CanUseTelekinesis && telekinesisController != null && telekinesisController.HasTether)
                 telekinesisController.Release(false);
 
-            currentMode = nextMode;
-            Color tint = ModeColor;
+            carryController?.OnPlacementModeChanged(IsGridMode);
 
-            SimulationAudio.PlayModeSwitch(IsFlexible);
+            Color tint = ModeColor;
+            SimulationAudio.PlayModeSwitch(IsFreeformMode);
             SimulationVFX.Ring(transform.position, tint, 1.85f, 0.42f);
             SimulationVFX.Burst(transform.position + Vector3.up * GridSettings.ToWorld(0.6f), tint, 16, 2.2f);
             SimulationVisualBridge.TriggerFloorRipple(transform.position, tint, 4.8f, 0.95f, 0.58f);
             RectVisualRig.NotifyActionStretch(transform, 0.14f);
 
-            OnModeChanged?.Invoke(currentMode);
-            OnStatusBanner?.Invoke(L.T("ui.mode.active", ModeLabel), tint);
+            OnModeChanged?.Invoke(CurrentMode);
+            OnStatusBanner?.Invoke(L.T("ui.mode.active", ModeBadgeLabel), tint);
         }
 
         public void NotifyBanner(string message, Color color)
@@ -146,7 +217,7 @@ namespace Polymulator
             OnStatusBanner?.Invoke(message, color);
         }
 
-        /// <summary>Executes Partition [1] when unlocked in this chamber or Sandbox/Demo mode.</summary>
+        /// <summary>Executes Partition [1] when unlocked in this chamber or Sandbox Creative profile.</summary>
         public void TriggerPartitionHook()
         {
             if (partitionFusionController != null && partitionFusionController.IsFusionStaging)

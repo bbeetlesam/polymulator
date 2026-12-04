@@ -9,8 +9,9 @@ using UnityEngine.UIElements;
 namespace Polymulator
 {
     /// <summary>
-    /// Modern Catppuccin Mocha UI Toolkit HUD controller driven by mode/interaction events,
-    /// chamber objective state, pause/clear modal flow, and light reactive inspection.
+    /// Catppuccin Mocha UI Toolkit HUD controller implementing fixed placement mode badges,
+    /// Scan target readouts, read-only per-session Activity Log [L], canonical SIM/SYSTEM/TELEMETRY
+    /// feed, mandatory Audit clear modal, and final-chamber Runtime Reserve endings.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class SimulationHUDController : MonoBehaviour
@@ -31,8 +32,17 @@ namespace Polymulator
 
         public static bool IsPointerOverInteractiveUI => interactiveHoverCount > 0;
 
+        private Label modeBadgeLabel;
+        private Label creativeBadgeLabel;
         private Label objectiveLabel;
         private Label objectiveDetailLabel;
+
+        private VisualElement reserveNotice;
+        private Label reserveSourceLabel;
+        private Label reserveClockLabel;
+        private Label reserveMessageLabel;
+        private ChamberRuntimeReserveController reserveController;
+        private int lastDisplayedReserveSecond = -1;
 
         private VisualElement chamberOverlay;
         private VisualElement modalCard;
@@ -45,6 +55,7 @@ namespace Polymulator
         private Label metricTranslations;
         private Label metricRotations;
         private Label metricTethers;
+        private Label metricAuditContext;
         private VisualElement pauseSettingsPanel;
         private Slider pauseSliderVolume;
         private Label pauseValVolume;
@@ -58,6 +69,7 @@ namespace Polymulator
         private Button btnMainMenu;
 
         private VisualElement storyFeed;
+        private Label storySpeakerLabel;
         private Label storyProgressLabel;
         private Label storyTextLabel;
 
@@ -69,9 +81,19 @@ namespace Polymulator
         private Label targetNameLabel;
         private Label targetMetaLabel;
         private Label targetRotationLabel;
+        private Label targetFragilityLabel;
 
         private VisualElement statusToast;
         private Label statusToastLabel;
+
+        private VisualElement sessionLogPanel;
+        private Label sessionLogStartLabel;
+        private ScrollView sessionLogScroll;
+        private VisualElement sessionLogList;
+        private VisualElement sessionLogEmpty;
+        private Button btnLogs;
+        private SessionActivityLog sessionLog;
+        private bool sessionLogOpen;
 
         private readonly List<Button> visibleModalButtons = new List<Button>(5);
         private int focusedModalIndex;
@@ -80,13 +102,12 @@ namespace Polymulator
         private VisualElement slotPartition;
         private VisualElement slotFusion;
         private PartitionFusionController partitionFusionController;
-        private EndingChoiceController endingController;
         private VisualElement endingEpilogueBox;
         private Label endingSummaryLabel;
         private Label endingPara1;
         private Label endingPara2;
         private Label endingPara3;
-        private Label endingMemoriesLabel;
+        private Label endingPara4;
 
         private VisualElement slotSpecial;
         private UiVectorIcon iconSpecial;
@@ -97,9 +118,8 @@ namespace Polymulator
         private UiVectorIcon iconFusion;
         private Label titleSpecial;
 
-        private bool controlsExpanded = false;
+        private bool controlsExpanded;
         private float toastTimer;
-        private bool hasShownFlexNarrative;
         private bool isPaused;
         private bool pauseSettingsOpen;
         private bool chamberCompleted;
@@ -109,13 +129,17 @@ namespace Polymulator
         private string nextSceneName = string.Empty;
         private LevelInfo activeLevelInfo;
         private WeightedPressurePlate[] allPlates;
+        private readonly List<(WeightedPressurePlate plate, System.Action<bool> handler)> plateSubscriptions =
+            new List<(WeightedPressurePlate, System.Action<bool>)>(8);
+        private EnergyBarrier[] allBarriers;
+        private EnergyBridge[] allBridges;
         private int lastPlateMassSignature = -1;
         private bool lastTargetVisible;
         private string lastTargetName = string.Empty;
         private string lastTargetWeight = string.Empty;
         private string lastTargetRotation = string.Empty;
+        private string lastTargetFragility = string.Empty;
         private int lastClearStars = 1;
-        private bool fragmentCollectedThisRun;
         private readonly Queue<LevelInfo.StoryLine> storyQueue = new Queue<LevelInfo.StoryLine>();
         private float storyHoldTimer;
         private bool storyShowing;
@@ -127,21 +151,26 @@ namespace Polymulator
         private int translationCount;
         private int rotationCount;
         private int throwOrTetherCount;
+        private int brokenPropCount;
         private bool hasShownBlueprintConcept;
         private int hintStep;
+        private bool openingBannerDispatched;
 
         private void Awake()
         {
             Time.timeScale = 1f;
+            SimulationInputLock.SetLevelCompleted(false);
             EnsureEventSystem();
             uiDocument = GetComponent<UIDocument>();
+            sessionLog = new SessionActivityLog();
             ResolveReferences();
             ResolveLevelMetadata();
+            ConfigureRuntimeReserveIfNeeded();
         }
 
         private static void EnsureEventSystem()
         {
-            EventSystem es = Object.FindFirstObjectByType<EventSystem>();
+            EventSystem es = Object.FindAnyObjectByType<EventSystem>();
             if (es == null)
             {
                 GameObject esGo = new GameObject("EventSystem");
@@ -160,11 +189,37 @@ namespace Polymulator
             RefreshObjectiveText();
             RefreshFusionStageBar();
             RefreshTargetAndPrompt(true);
+            RecordSessionStartEntries();
 
-            string prefix = SimulationProgress.IsSandboxScene(SceneManager.GetActiveScene().name)
-                ? L.T("ui.hud.start.showcase")
-                : L.T("ui.hud.start.room", levelNumberLabel);
-            HandleStatusBanner(prefix + levelDisplayName, PaletteSettings.Sapphire);
+            if (!SimulationInputLock.IsIntroLocked)
+                DispatchOpeningBannerAndDialogue();
+        }
+
+        private void RecordSessionStartEntries()
+        {
+            if (sessionLog == null) return;
+            string sceneName = SceneManager.GetActiveScene().name;
+            sessionLog.Append(SessionLogTag.Sys, "log.sys.session_started", sceneName);
+
+            string modeName = modeController != null ? modeController.ModeLabel : L.T("ui.mode.freeform");
+            sessionLog.Append(SessionLogTag.Sys, "log.sys.mode_assigned", modeName);
+            if (modeController != null && modeController.IsCreativeSandbox)
+                sessionLog.Append(SessionLogTag.Sys, "log.sys.creative_profile");
+
+            // Predefined, non-blocking technical diagnostic per MECHANICS.md section 8.7.
+            sessionLog.Append(SessionLogTag.War, "log.war.render_sync");
+        }
+
+        private void DispatchOpeningBannerAndDialogue()
+        {
+            if (openingBannerDispatched || chamberCompleted) return;
+            openingBannerDispatched = true;
+
+            string modeAnnouncement = modeController != null && modeController.IsGridMode
+                ? L.T("ui.hud.mode.grid_announcement")
+                : L.T("ui.hud.mode.freeform_announcement");
+            HandleStatusBanner(modeAnnouncement, modeController != null ? modeController.ModeColor : PaletteSettings.Sapphire);
+
             if (activeLevelInfo != null && activeLevelInfo.OpeningDialogue != null && activeLevelInfo.OpeningDialogue.Length > 0)
                 EnqueueStoryLines(activeLevelInfo.OpeningDialogue);
         }
@@ -183,6 +238,18 @@ namespace Polymulator
                 levelDisplayName = L.T("ui.hud.default_level");
         }
 
+        private void ConfigureRuntimeReserveIfNeeded()
+        {
+            bool enableReserve = activeLevelInfo != null && activeLevelInfo.EnableRuntimeReserve;
+            if (!enableReserve) return;
+
+            reserveController = Object.FindAnyObjectByType<ChamberRuntimeReserveController>();
+            if (reserveController == null)
+                reserveController = gameObject.AddComponent<ChamberRuntimeReserveController>();
+
+            reserveController.Configure(activeLevelInfo.RuntimeReserveSeconds);
+        }
+
         private void OnEnable()
         {
             ResolveReferences();
@@ -192,12 +259,14 @@ namespace Polymulator
             RefreshObjectiveText();
             RefreshFusionStageBar();
             RefreshTargetAndPrompt(true);
+            RebuildSessionLogView();
         }
 
         private void OnDisable()
         {
             UnsubscribeEvents();
             interactiveHoverCount = 0;
+            SimulationInputLock.SetLevelCompleted(false);
             if (isPaused)
             {
                 isPaused = false;
@@ -207,12 +276,13 @@ namespace Polymulator
 
         private void ResolveReferences()
         {
-            if (modeController == null) modeController = Object.FindFirstObjectByType<SimulationModeController>();
-            if (interactor == null) interactor = Object.FindFirstObjectByType<ObjectInteractor>();
-            if (carryController == null) carryController = Object.FindFirstObjectByType<ObjectCarryController>();
-            if (telekinesisController == null) telekinesisController = Object.FindFirstObjectByType<TelekinesisController>();
-            if (pressurePlate == null) pressurePlate = Object.FindFirstObjectByType<WeightedPressurePlate>();
-            allPlates = Object.FindObjectsByType<WeightedPressurePlate>(FindObjectsSortMode.None);
+            if (modeController == null) modeController = Object.FindAnyObjectByType<SimulationModeController>();
+            if (interactor == null) interactor = Object.FindAnyObjectByType<ObjectInteractor>();
+            if (carryController == null) carryController = Object.FindAnyObjectByType<ObjectCarryController>();
+            if (telekinesisController == null) telekinesisController = Object.FindAnyObjectByType<TelekinesisController>();
+            if (pressurePlate == null) pressurePlate = Object.FindAnyObjectByType<WeightedPressurePlate>();
+
+            allPlates = Object.FindObjectsByType<WeightedPressurePlate>(FindObjectsInactive.Exclude);
             if (allPlates != null && allPlates.Length > 1)
             {
                 System.Array.Sort(allPlates, (a, b) =>
@@ -224,10 +294,13 @@ namespace Polymulator
                     return xCmp != 0 ? xCmp : string.CompareOrdinal(a.gameObject.name, b.gameObject.name);
                 });
             }
-            if (anchorObjective == null) anchorObjective = Object.FindFirstObjectByType<AnchorSocketObjective>();
-            if (blueprintVisualizer == null) blueprintVisualizer = Object.FindFirstObjectByType<SpatialBlueprintVisualizer>();
-            if (partitionFusionController == null) partitionFusionController = Object.FindFirstObjectByType<PartitionFusionController>();
-            if (endingController == null) endingController = Object.FindFirstObjectByType<EndingChoiceController>();
+            allBarriers = Object.FindObjectsByType<EnergyBarrier>(FindObjectsInactive.Exclude);
+            allBridges = Object.FindObjectsByType<EnergyBridge>(FindObjectsInactive.Exclude);
+
+            if (anchorObjective == null) anchorObjective = Object.FindAnyObjectByType<AnchorSocketObjective>();
+            if (blueprintVisualizer == null) blueprintVisualizer = Object.FindAnyObjectByType<SpatialBlueprintVisualizer>();
+            if (partitionFusionController == null) partitionFusionController = Object.FindAnyObjectByType<PartitionFusionController>();
+            if (reserveController == null) reserveController = Object.FindAnyObjectByType<ChamberRuntimeReserveController>();
             SimulationSettings.ApplyAudioVolume();
         }
 
@@ -241,8 +314,15 @@ namespace Polymulator
             hudRoot = root.Q<VisualElement>("hud-root");
             ApplyReduceMotionClass();
 
+            modeBadgeLabel = root.Q<Label>("mode-badge-label");
+            creativeBadgeLabel = root.Q<Label>("creative-badge-label");
             objectiveLabel = root.Q<Label>("objective-label");
             objectiveDetailLabel = root.Q<Label>("objective-detail-label");
+
+            reserveNotice = root.Q<VisualElement>("reserve-notice");
+            reserveSourceLabel = root.Q<Label>("reserve-source-label");
+            reserveClockLabel = root.Q<Label>("reserve-clock-label");
+            reserveMessageLabel = root.Q<Label>("reserve-message-label");
 
             chamberOverlay = root.Q<VisualElement>("chamber-overlay");
             modalCard = root.Q<VisualElement>("modal-card");
@@ -257,10 +337,11 @@ namespace Polymulator
             endingPara1 = root.Q<Label>("ending-epilogue-p1");
             endingPara2 = root.Q<Label>("ending-epilogue-p2");
             endingPara3 = root.Q<Label>("ending-epilogue-p3");
-            endingMemoriesLabel = root.Q<Label>("ending-memories-label");
+            endingPara4 = root.Q<Label>("ending-epilogue-p4");
             metricTranslations = root.Q<Label>("metric-translations");
             metricRotations = root.Q<Label>("metric-rotations");
             metricTethers = root.Q<Label>("metric-tethers");
+            metricAuditContext = root.Q<Label>("metric-audit-context");
             pauseSettingsPanel = root.Q<VisualElement>("pause-settings-panel");
             pauseSliderVolume = root.Q<Slider>("pause-slider-volume");
             pauseValVolume = root.Q<Label>("pause-val-volume");
@@ -274,6 +355,7 @@ namespace Polymulator
             btnMainMenu = root.Q<Button>("btn-mainmenu");
 
             storyFeed = root.Q<VisualElement>("story-feed");
+            storySpeakerLabel = root.Q<Label>("story-speaker-label");
             storyProgressLabel = root.Q<Label>("story-progress-label");
             storyTextLabel = root.Q<Label>("story-text-label");
 
@@ -285,9 +367,30 @@ namespace Polymulator
             targetNameLabel = root.Q<Label>("target-name-label");
             targetMetaLabel = root.Q<Label>("target-meta-label");
             targetRotationLabel = root.Q<Label>("target-rotation-label");
+            targetFragilityLabel = root.Q<Label>("target-fragility-label");
 
             statusToast = root.Q<VisualElement>("status-toast");
             statusToastLabel = root.Q<Label>("status-toast-label");
+
+            sessionLogPanel = root.Q<VisualElement>("session-log-panel");
+            sessionLogStartLabel = root.Q<Label>("session-log-start-label");
+            sessionLogScroll = root.Q<ScrollView>("session-log-scroll");
+            if (sessionLogScroll != null) sessionLogScroll.focusable = false;
+            sessionLogList = root.Q<VisualElement>("session-log-list");
+            sessionLogEmpty = root.Q<VisualElement>("session-log-empty");
+            btnLogs = root.Q<Button>("btn-logs");
+            if (btnLogs != null)
+            {
+                btnLogs.focusable = false;
+                btnLogs.clicked += () =>
+                {
+                    btnLogs.Blur();
+                    ToggleSessionLog();
+                };
+                RegisterInteractiveHover(btnLogs);
+            }
+            if (sessionLogPanel != null)
+                RegisterInteractiveHover(sessionLogPanel);
 
             controlsCard = root.Q<VisualElement>("controls-card");
             if (controlsCard != null)
@@ -315,7 +418,7 @@ namespace Polymulator
             BindModalButton(btnResume, TogglePauseMenu);
             BindModalButton(btnPauseSettings, TogglePauseSettingsPanel);
             BindModalButton(btnReplay, ReplayCurrentChamber);
-            BindModalButton(btnMainMenu, ReturnToMainMenu);
+            BindModalButton(btnMainMenu, HandleReturnToLevelSelectionRequested);
 
             if (pauseSliderVolume != null) pauseSliderVolume.RegisterValueChangedCallback(evt =>
             {
@@ -350,6 +453,9 @@ namespace Polymulator
 
             if (iconPartition != null) iconPartition.SetTint(PaletteSettings.Peach);
             if (iconFusion != null) iconFusion.SetTint(PaletteSettings.Subtext1);
+
+            if (sessionLogStartLabel != null && sessionLog != null)
+                sessionLogStartLabel.text = L.T("ui.hud.logs.started", sessionLog.FormattedSessionStart);
         }
 
         private void BindModalButton(Button button, System.Action onClick)
@@ -392,18 +498,40 @@ namespace Polymulator
             if (telekinesisController != null)
             {
                 telekinesisController.OnTetherStarted += HandleTetherStarted;
-                telekinesisController.OnTetherReleased += HandleTargetAction;
+                telekinesisController.OnTetherReleased += HandleTetherReleased;
             }
+            plateSubscriptions.Clear();
             if (allPlates != null && allPlates.Length > 0)
             {
                 for (int i = 0; i < allPlates.Length; i++)
                 {
-                    if (allPlates[i] != null) allPlates[i].OnActivatedChanged += HandlePlateChanged;
+                    WeightedPressurePlate p = allPlates[i];
+                    if (p == null) continue;
+                    System.Action<bool> handler = active => HandlePlateChangedWithSource(p, active);
+                    p.OnActivatedChanged += handler;
+                    plateSubscriptions.Add((p, handler));
                 }
             }
             else if (pressurePlate != null)
             {
-                pressurePlate.OnActivatedChanged += HandlePlateChanged;
+                WeightedPressurePlate p = pressurePlate;
+                System.Action<bool> handler = active => HandlePlateChangedWithSource(p, active);
+                p.OnActivatedChanged += handler;
+                plateSubscriptions.Add((p, handler));
+            }
+            if (allBarriers != null)
+            {
+                for (int i = 0; i < allBarriers.Length; i++)
+                {
+                    if (allBarriers[i] != null) allBarriers[i].OnStateChanged += HandleBarrierStateChanged;
+                }
+            }
+            if (allBridges != null)
+            {
+                for (int i = 0; i < allBridges.Length; i++)
+                {
+                    if (allBridges[i] != null) allBridges[i].OnStateChanged += HandleBridgeStateChanged;
+                }
             }
             if (anchorObjective != null)
             {
@@ -420,12 +548,17 @@ namespace Polymulator
                 partitionFusionController.OnFusionStagingChanged += HandleFusionStagingChanged;
                 partitionFusionController.OnFusionSideChanged += HandleFusionSideChanged;
             }
-            if (endingController != null)
+            if (reserveController != null)
             {
-                endingController.OnEndingChosen += HandleEndingChosen;
-                endingController.OnChoiceFeedback += HandleChoiceFeedback;
+                reserveController.OnReserveNotification += HandleReserveNotification;
+                reserveController.OnTakeoverCommandTriggered += HandleTakeoverCommandTriggered;
+                reserveController.OnEndingResolved += HandleCanonicalEndingResolved;
             }
-            MemoryFragment.OnCollected += HandleFragmentCollected;
+            if (sessionLog != null)
+                sessionLog.OnEntryAdded += HandleSessionLogEntryAdded;
+
+            InteractableObject.OnIntegrityChanged += HandleObjectIntegrityChanged;
+            ChamberSpawnLiftIntro.OnSpawnIntroFinished += HandleSpawnIntroFinished;
         }
 
         private void UnsubscribeEvents()
@@ -445,18 +578,27 @@ namespace Polymulator
             if (telekinesisController != null)
             {
                 telekinesisController.OnTetherStarted -= HandleTetherStarted;
-                telekinesisController.OnTetherReleased -= HandleTargetAction;
+                telekinesisController.OnTetherReleased -= HandleTetherReleased;
             }
-            if (allPlates != null && allPlates.Length > 0)
+            for (int i = 0; i < plateSubscriptions.Count; i++)
             {
-                for (int i = 0; i < allPlates.Length; i++)
+                var sub = plateSubscriptions[i];
+                if (sub.plate != null) sub.plate.OnActivatedChanged -= sub.handler;
+            }
+            plateSubscriptions.Clear();
+            if (allBarriers != null)
+            {
+                for (int i = 0; i < allBarriers.Length; i++)
                 {
-                    if (allPlates[i] != null) allPlates[i].OnActivatedChanged -= HandlePlateChanged;
+                    if (allBarriers[i] != null) allBarriers[i].OnStateChanged -= HandleBarrierStateChanged;
                 }
             }
-            else if (pressurePlate != null)
+            if (allBridges != null)
             {
-                pressurePlate.OnActivatedChanged -= HandlePlateChanged;
+                for (int i = 0; i < allBridges.Length; i++)
+                {
+                    if (allBridges[i] != null) allBridges[i].OnStateChanged -= HandleBridgeStateChanged;
+                }
             }
             if (anchorObjective != null)
             {
@@ -473,18 +615,80 @@ namespace Polymulator
                 partitionFusionController.OnFusionStagingChanged -= HandleFusionStagingChanged;
                 partitionFusionController.OnFusionSideChanged -= HandleFusionSideChanged;
             }
-            if (endingController != null)
+            if (reserveController != null)
             {
-                endingController.OnEndingChosen -= HandleEndingChosen;
-                endingController.OnChoiceFeedback -= HandleChoiceFeedback;
+                reserveController.OnReserveNotification -= HandleReserveNotification;
+                reserveController.OnTakeoverCommandTriggered -= HandleTakeoverCommandTriggered;
+                reserveController.OnEndingResolved -= HandleCanonicalEndingResolved;
             }
-            MemoryFragment.OnCollected -= HandleFragmentCollected;
+            if (sessionLog != null)
+                sessionLog.OnEntryAdded -= HandleSessionLogEntryAdded;
+
+            InteractableObject.OnIntegrityChanged -= HandleObjectIntegrityChanged;
+            ChamberSpawnLiftIntro.OnSpawnIntroFinished -= HandleSpawnIntroFinished;
         }
 
-        private void HandlePickedUp(InteractableObject obj) => RefreshTargetAndPrompt(true);
-        private void HandleDropped(InteractableObject obj) { translationCount++; RefreshTargetAndPrompt(true); }
-        private void HandleThrown(InteractableObject obj) { translationCount++; throwOrTetherCount++; RefreshTargetAndPrompt(true); }
-        private void HandleTetherStarted(InteractableObject obj) { throwOrTetherCount++; RefreshTargetAndPrompt(true); }
+        private void HandleSpawnIntroFinished()
+        {
+            DispatchOpeningBannerAndDialogue();
+            RefreshTargetAndPrompt(true);
+        }
+
+        private void HandlePickedUp(InteractableObject obj)
+        {
+            if (obj != null) sessionLog?.Append(SessionLogTag.Act, "log.act.pickup", obj.displayName);
+            RefreshTargetAndPrompt(true);
+        }
+
+        private void HandleDropped(InteractableObject obj)
+        {
+            translationCount++;
+            if (obj != null) sessionLog?.Append(SessionLogTag.Act, "log.act.place", obj.displayName);
+            RefreshTargetAndPrompt(true);
+        }
+
+        private void HandleThrown(InteractableObject obj)
+        {
+            translationCount++;
+            throwOrTetherCount++;
+            if (obj != null) sessionLog?.Append(SessionLogTag.Act, "log.act.throw", obj.displayName);
+            RefreshTargetAndPrompt(true);
+        }
+
+        private void HandleTetherStarted(InteractableObject obj)
+        {
+            throwOrTetherCount++;
+            if (obj != null) sessionLog?.Append(SessionLogTag.Act, "log.act.tether", obj.displayName);
+            RefreshTargetAndPrompt(true);
+        }
+
+        private void HandleTetherReleased(InteractableObject obj)
+        {
+            if (obj != null) sessionLog?.Append(SessionLogTag.Act, "log.act.release", obj.displayName);
+            RefreshTargetAndPrompt(true);
+        }
+
+        private void HandleRotated(InteractableObject obj, float yaw)
+        {
+            rotationCount++;
+            if (obj != null) sessionLog?.Append(SessionLogTag.Act, "log.act.rotate", obj.displayName, Mathf.RoundToInt(Mathf.Repeat(yaw, 360f)));
+            RefreshTargetAndPrompt(true);
+        }
+
+        private void HandleObjectIntegrityChanged(InteractableObject obj, ObjectIntegrity integrity)
+        {
+            if (obj == null) return;
+            if (integrity == ObjectIntegrity.Broken) brokenPropCount++;
+            string key = integrity switch
+            {
+                ObjectIntegrity.Cracked => "log.set.object_cracked",
+                ObjectIntegrity.Broken => "log.set.object_broken",
+                _ => "log.set.object_restored"
+            };
+            sessionLog?.Append(SessionLogTag.Set, key, obj.displayName);
+            RefreshTargetAndPrompt(true);
+        }
+
         private void HandleBlueprintToggled(bool active)
         {
             if (!hasShownBlueprintConcept)
@@ -502,11 +706,19 @@ namespace Polymulator
         {
             RefreshModeVisuals();
             RefreshTargetAndPrompt(true);
-            if (mode == SimulationMode.Flexible && !hasShownFlexNarrative)
+            string modeName = modeController != null ? modeController.ModeLabel : L.T("ui.mode.freeform");
+            sessionLog?.Append(SessionLogTag.Sys, "log.sys.mode_switched", modeName);
+        }
+
+        private void HandlePlateChangedWithSource(WeightedPressurePlate plate, bool active)
+        {
+            if (plate != null)
             {
-                hasShownFlexNarrative = true;
-                HandleStatusBanner(L.T("ui.hud.mode.flexible_active"), PaletteSettings.Mauve);
+                sessionLog?.Append(SessionLogTag.Set,
+                    active ? "log.set.plate_on" : "log.set.plate_off",
+                    plate.gameObject.name);
             }
+            HandlePlateChanged(active);
         }
 
         private void HandlePlateChanged(bool active)
@@ -518,15 +730,54 @@ namespace Polymulator
                 active ? PaletteSettings.Green : PaletteSettings.Peach);
         }
 
-        private void HandleFragmentCollected(string fragTitle, string speaker, string line, string replySpeaker, string replyLine)
+        private void HandleBarrierStateChanged(EnergyBarrier barrier, bool open)
         {
-            fragmentCollectedThisRun = true;
-            HandleStatusBanner(L.T("ui.hud.fragment.saved", fragTitle), PaletteSettings.Rosewater);
+            if (barrier == null) return;
+            sessionLog?.Append(SessionLogTag.Set,
+                open ? "log.set.barrier_open" : "log.set.barrier_closed",
+                barrier.gameObject.name);
+        }
+
+        private void HandleBridgeStateChanged(EnergyBridge bridge, bool powered)
+        {
+            if (bridge == null) return;
+            sessionLog?.Append(SessionLogTag.Set,
+                powered ? "log.set.bridge_on" : "log.set.bridge_off",
+                bridge.gameObject.name);
+        }
+
+        private void HandleReserveNotification(string message, float remainingSeconds, bool isInitialInterruption)
+        {
+            if (reserveNotice == null) return;
+            reserveNotice.RemoveFromClassList("reserve-notice--hidden");
+            if (reserveSourceLabel != null)
+            {
+                reserveSourceLabel.text = "SYSTEM";
+                reserveSourceLabel.EnableInClassList("reserve-source-tag--urgent", remainingSeconds <= 20f);
+            }
+            if (reserveClockLabel != null)
+            {
+                reserveClockLabel.text = ChamberRuntimeReserveController.FormatClock(remainingSeconds);
+                reserveClockLabel.EnableInClassList("reserve-clock-label--urgent", remainingSeconds <= 20f);
+            }
+            if (reserveMessageLabel != null)
+                reserveMessageLabel.text = message;
+
+            lastDisplayedReserveSecond = Mathf.CeilToInt(remainingSeconds);
+            SimulationAudio.PlaySignalGlitch();
+            sessionLog?.Append(SessionLogTag.Sys,
+                isInitialInterruption ? "log.sys.reserve_interrupted" : "log.sys.reserve_update",
+                ChamberRuntimeReserveController.FormatClock(remainingSeconds));
+        }
+
+        private void HandleTakeoverCommandTriggered()
+        {
+            // Canonical post-notification cold SIM tone shift (STORY_BIBLE.md section 10).
             storyQueue.Clear();
-            var lines = new List<LevelInfo.StoryLine>(2);
-            if (!string.IsNullOrEmpty(line)) lines.Add(new LevelInfo.StoryLine { speaker = speaker, text = line });
-            if (!string.IsNullOrEmpty(replyLine)) lines.Add(new LevelInfo.StoryLine { speaker = replySpeaker, text = replyLine });
-            EnqueueStoryLines(lines.ToArray());
+            EnqueueStoryLines(new[]
+            {
+                new LevelInfo.StoryLine { speaker = "SIM", text = L.T("ending.takeover.sim_command") }
+            });
         }
 
         private void EnqueueStoryLines(LevelInfo.StoryLine[] lines)
@@ -543,13 +794,9 @@ namespace Polymulator
             if (added <= 0) return;
 
             if (!storyShowing)
-            {
                 AdvanceStoryQueue();
-            }
             else
-            {
                 UpdateStoryProgressLabel();
-            }
         }
 
         private void OnStoryCardClicked(PointerDownEvent evt)
@@ -576,6 +823,15 @@ namespace Polymulator
             AdvanceStoryQueue();
         }
 
+        private static string SanitizeCanonicalSpeaker(string raw)
+        {
+            if (string.IsNullOrWhiteSpace(raw)) return "SIM";
+            string upper = raw.Trim().ToUpperInvariant();
+            if (upper == "SYSTEM" || upper == "TELEMETRY" || upper == "SIM")
+                return upper;
+            return "SIM";
+        }
+
         private void AdvanceStoryQueue()
         {
             if (storyFeed == null || storyTextLabel == null) return;
@@ -589,7 +845,7 @@ namespace Polymulator
             }
 
             LevelInfo.StoryLine next = storyQueue.Dequeue();
-            currentSpeakerRaw = string.IsNullOrEmpty(next.speaker) ? "SIM" : next.speaker.ToUpperInvariant();
+            currentSpeakerRaw = SanitizeCanonicalSpeaker(next.speaker);
             currentFullLine = next.text ?? string.Empty;
             bool instantReveal = SimulationSettings.ReduceMotion;
             currentTypedChars = instantReveal ? currentFullLine.Length : 0;
@@ -599,6 +855,14 @@ namespace Polymulator
             storyHoldTimer = instantReveal
                 ? Mathf.Clamp(3.2f + currentFullLine.Length * 0.045f, 3.6f, 6.8f)
                 : 0f;
+
+            if (storySpeakerLabel != null)
+            {
+                storySpeakerLabel.text = currentSpeakerRaw;
+                storySpeakerLabel.style.color = currentSpeakerRaw == "SYSTEM"
+                    ? PaletteSettings.Peach
+                    : (currentSpeakerRaw == "TELEMETRY" ? PaletteSettings.Teal : PaletteSettings.Sapphire);
+            }
 
             storyFeed.RemoveFromClassList("story-feed--hidden");
             UpdateStoryProgressLabel();
@@ -628,7 +892,7 @@ namespace Polymulator
 
                     float step = 0.022f;
                     if (ch == '.' || ch == '!' || ch == '?') step = 0.17f;
-                    else if (ch == ',' || ch == ':' || ch == '\u2014' || ch == ';') step = 0.085f;
+                    else if (ch == ',' || ch == ':' || ch == ';') step = 0.085f;
                     nextTypeCharAt = Time.unscaledTime + step;
                 }
                 RenderStoryTextWithCaret();
@@ -659,13 +923,26 @@ namespace Polymulator
             storyProgressLabel.text = L.T("ui.hud.story.next");
         }
 
-        private void HandlePartitionPerformed(InteractableObject a, InteractableObject b) => RefreshTargetAndPrompt(true);
-        private void HandleFusionPerformed(InteractableObject merged) => RefreshTargetAndPrompt(true);
+        private void HandlePartitionPerformed(InteractableObject a, InteractableObject b)
+        {
+            string label = a != null ? a.displayName : "OBJECT";
+            sessionLog?.Append(SessionLogTag.Act, "log.act.partition", label);
+            RefreshTargetAndPrompt(true);
+        }
+
+        private void HandleFusionPerformed(InteractableObject merged)
+        {
+            string label = merged != null ? merged.displayName : "ASSEMBLY";
+            sessionLog?.Append(SessionLogTag.Act, "log.act.fusion", label);
+            RefreshTargetAndPrompt(true);
+        }
+
         private void HandleCutAxisModeChanged(PartitionAxisMode mode)
         {
             RefreshPartitionFusionDock();
             RefreshTargetAndPrompt(true);
         }
+
         private void HandleFusionStagingChanged(bool staging) => RefreshFusionStageBar();
         private void HandleFusionSideChanged(FusionAttachmentSide side, bool valid) => RefreshFusionStageBar();
 
@@ -693,29 +970,41 @@ namespace Polymulator
                 fusionStageTitle.style.color = accent;
             }
             if (fusionStageHint != null)
-            {
                 fusionStageHint.text = L.T("ui.hud.fusion.stage.hint");
-            }
         }
-        private void HandleChoiceFeedback(string msg) => HandleStatusBanner(msg, PaletteSettings.Peach);
 
-        private void HandleEndingChosen(EndingOutcome outcome)
+        private void LockGameplayForCompletion()
         {
-            if (chamberCompleted) return;
-            chamberCompleted = true;
-            RefreshObjectiveText();
-            ShowEndingOverlay(outcome);
+            SimulationInputLock.SetLevelCompleted(true);
+            if (partitionFusionController != null && partitionFusionController.IsFusionStaging)
+                partitionFusionController.CancelFusionStage(silent: true);
+            if (carryController != null && carryController.IsCarrying)
+                carryController.Release();
+            if (telekinesisController != null && telekinesisController.HasTether)
+                telekinesisController.Release(false);
+
+            RectController rect = Object.FindAnyObjectByType<RectController>();
+            if (rect != null) rect.SetMovementLocked(true);
+            RefreshTargetAndPrompt(true);
         }
 
         private void HandleObjectiveCompleted()
         {
-            if (endingController != null) return;
+            if (chamberCompleted) return;
             chamberCompleted = true;
+            LockGameplayForCompletion();
             RefreshObjectiveText();
 
-            int totalActions = translationCount + rotationCount + throwOrTetherCount;
+            int totalActions = translationCount + rotationCount + throwOrTetherCount + brokenPropCount * 2;
             int par = activeLevelInfo != null ? activeLevelInfo.ParActions : 8;
             lastClearStars = SimulationProgress.RecordClear(SceneManager.GetActiveScene().name, totalActions, par);
+            sessionLog?.Append(SessionLogTag.Obj, "log.obj.completed", levelNumberLabel);
+
+            if (reserveController != null && !reserveController.IsResolved)
+            {
+                reserveController.TriggerCertifiedEnding();
+                return;
+            }
 
             HandleStatusBanner(L.T("ui.hud.objective.completed", levelNumberLabel), PaletteSettings.Green);
 
@@ -726,8 +1015,8 @@ namespace Polymulator
                     SimulationAudio.PlaySignalGlitch();
                     SimulationVisualBridge.TriggerFloorRipple(Vector3.zero, PaletteSettings.Red, 14f, 1.4f, 0.9f);
                 }
-                if (activeLevelInfo.PlayPianoOnClear)
-                    SimulationAudio.TriggerAdiPianoMotif();
+                if (activeLevelInfo.PlayChimeOnClear)
+                    SimulationAudio.TriggerChamberChimeMotif();
                 if (activeLevelInfo.ClearDialogue != null && activeLevelInfo.ClearDialogue.Length > 0)
                     EnqueueStoryLines(activeLevelInfo.ClearDialogue);
             }
@@ -735,6 +1024,28 @@ namespace Polymulator
             clearOverlayDelay = activeLevelInfo != null && activeLevelInfo.ClearDialogue != null && activeLevelInfo.ClearDialogue.Length > 0
                 ? 2.2f
                 : 0.9f;
+        }
+
+        private void HandleCanonicalEndingResolved(CanonicalEndingOutcome outcome)
+        {
+            chamberCompleted = true;
+            if (isPaused)
+            {
+                isPaused = false;
+                Time.timeScale = 1f;
+            }
+            LockGameplayForCompletion();
+            if (reserveNotice != null) reserveNotice.AddToClassList("reserve-notice--hidden");
+            RefreshObjectiveText();
+
+            sessionLog?.Append(SessionLogTag.Obj,
+                outcome.kind == CanonicalEndingKind.Certified ? "log.obj.ending_certified" : "log.obj.ending_erased");
+            if (outcome.kind == CanonicalEndingKind.Certified)
+                SimulationAudio.TriggerChamberChimeMotif();
+            else
+                SimulationAudio.PlaySignalGlitch();
+
+            ShowCanonicalEndingOverlay(outcome);
         }
 
         private void RefreshPlateMassIfChanged()
@@ -785,19 +1096,11 @@ namespace Polymulator
 
             if (chamberCompleted)
             {
-                objectiveLabel.text = endingController != null
-                    ? L.T("ui.hud.objective.decision_set")
+                objectiveLabel.text = reserveController != null
+                    ? L.T("ui.hud.objective.final_resolved")
                     : L.T("ui.hud.objective.chapter_complete");
                 objectiveLabel.style.color = PaletteSettings.Green;
-                SetDetail(endingController != null ? string.Empty : L.T("ui.hud.objective.core_locked"), PaletteSettings.Green);
-                return;
-            }
-
-            if (endingController != null)
-            {
-                objectiveLabel.text = L.T("ui.hud.objective.final_choice");
-                objectiveLabel.style.color = PaletteSettings.Text;
-                SetDetail(L.T("ui.hud.objective.final_paths"), PaletteSettings.Teal);
+                SetDetail(L.T("ui.hud.objective.core_locked"), PaletteSettings.Green);
                 return;
             }
 
@@ -821,7 +1124,7 @@ namespace Polymulator
                     sumRequired += plates[i].requiredMass;
                 }
 
-                int totalSteps = totalPlates + 1; // plates + Anchor lock
+                int totalSteps = totalPlates + 1;
                 bool allActive = totalPlates > 0 && activeCount >= totalPlates;
 
                 if (allActive)
@@ -830,7 +1133,7 @@ namespace Polymulator
                         activeCount, totalPlates, activeCount, totalSteps);
                     objectiveLabel.style.color = PaletteSettings.Green;
                     SetDetail(L.T("ui.hud.objective.bring_core"), PaletteSettings.Green);
-                    }
+                }
                 else
                 {
                     objectiveLabel.text = L.T("ui.hud.objective.plates",
@@ -862,8 +1165,7 @@ namespace Polymulator
                         SetDetail(L.T("ui.hud.objective.total_weight", sumCurrent, sumRequired),
                             PaletteSettings.Teal);
                     }
-
-                    }
+                }
                 return;
             }
 
@@ -875,39 +1177,55 @@ namespace Polymulator
         private void HandleStatusBanner(string message, Color _)
         {
             if (statusToast == null || statusToastLabel == null) return;
-
             statusToastLabel.text = message;
-
             statusToast.RemoveFromClassList("status-toast--hidden");
-            toastTimer = 2.2f;
+            toastTimer = 2.4f;
         }
-
-        private void HandleTargetAction(InteractableObject obj) => RefreshTargetAndPrompt(true);
-        private void HandleRotated(InteractableObject obj, float yaw) { rotationCount++; RefreshTargetAndPrompt(true); }
 
         private void RefreshModeVisuals()
         {
-            bool isFlexible = modeController != null && modeController.IsFlexible;
-            Color accent = isFlexible ? PaletteSettings.ModeFlexible : PaletteSettings.ModeLimited;
+            bool isGrid = modeController != null && modeController.IsGridMode;
+            bool isCreative = modeController != null && modeController.IsCreativeSandbox;
+            bool showTelekinesis = modeController != null && modeController.CanUseTelekinesis;
+            bool canThrow = modeController == null || modeController.CanUseThrow;
+            bool canRotate = modeController == null || modeController.CanUseRotation;
 
-            // Keep always-on standard transforms in calm unified Text so focus stays on mode and context slots.
+            if (modeBadgeLabel != null)
+            {
+                modeBadgeLabel.text = modeController != null ? modeController.ModeLabel : L.T("ui.mode.freeform");
+                modeBadgeLabel.EnableInClassList("mode-badge--grid", isGrid);
+            }
+            if (creativeBadgeLabel != null)
+            {
+                creativeBadgeLabel.text = L.T("ui.mode.creative");
+                creativeBadgeLabel.EnableInClassList("creative-badge--hidden", !isCreative);
+            }
+
             if (iconTranslasi != null) iconTranslasi.SetTint(PaletteSettings.Text);
             if (iconElevasi != null) iconElevasi.SetTint(PaletteSettings.Text);
-            if (iconRotasi != null) iconRotasi.SetTint(PaletteSettings.Text);
+            if (iconRotasi != null) iconRotasi.SetTint(canRotate ? PaletteSettings.Text : PaletteSettings.Overlay0);
 
             if (slotSpecial != null)
             {
-                slotSpecial.EnableInClassList("ability-slot--highlight", !isFlexible);
-                slotSpecial.EnableInClassList("ability-slot--flexible", isFlexible);
+                bool specialAvailable = showTelekinesis || canThrow;
+                slotSpecial.EnableInClassList("ability-slot--queued", !specialAvailable);
+                slotSpecial.EnableInClassList("ability-slot--highlight", !showTelekinesis && canThrow);
+                slotSpecial.EnableInClassList("ability-slot--flexible", showTelekinesis);
             }
             if (iconSpecial != null)
             {
-                iconSpecial.IconKind = isFlexible ? UiIconKind.Telekinesis : UiIconKind.Throw;
-                iconSpecial.SetTint(accent);
+                iconSpecial.IconKind = showTelekinesis ? UiIconKind.Telekinesis : UiIconKind.Throw;
+                Color specialTint = showTelekinesis
+                    ? PaletteSettings.Mauve
+                    : (canThrow ? PaletteSettings.Sapphire : PaletteSettings.Overlay0);
+                iconSpecial.SetTint(specialTint);
             }
-            if (titleSpecial != null) titleSpecial.text = isFlexible
-                ? L.T("ui.hud.ability.telekinesis")
-                : L.T("ui.hud.ability.throw");
+            if (titleSpecial != null)
+            {
+                titleSpecial.text = showTelekinesis
+                    ? L.T("ui.hud.ability.telekinesis")
+                    : L.T("ui.hud.ability.throw");
+            }
 
             RefreshPartitionFusionDock();
         }
@@ -937,6 +1255,87 @@ namespace Polymulator
                 iconFusion.SetTint(canFuse ? (pairReady ? PaletteSettings.Green : PaletteSettings.Subtext1) : PaletteSettings.Overlay0);
         }
 
+        private void ToggleSessionLog()
+        {
+            SetSessionLogOpen(!sessionLogOpen);
+        }
+
+        private void SetSessionLogOpen(bool open)
+        {
+            if (sessionLogOpen == open) return;
+            sessionLogOpen = open;
+            if (sessionLogPanel != null)
+                sessionLogPanel.EnableInClassList("session-log-panel--hidden", !sessionLogOpen);
+            if (btnLogs != null)
+                btnLogs.EnableInClassList("logs-toggle-btn--open", sessionLogOpen);
+            SimulationAudio.PlayMenuHover();
+            if (sessionLogOpen) ScrollSessionLogToBottom();
+        }
+
+        private void HandleSessionLogEntryAdded(SessionActivityLog.Entry entry)
+        {
+            if (sessionLogList == null) return;
+            if (sessionLogEmpty != null) sessionLogEmpty.style.display = DisplayStyle.None;
+
+            while (sessionLogList.childCount >= SessionActivityLog.MaxEntries)
+                sessionLogList.RemoveAt(0);
+
+            sessionLogList.Add(BuildSessionLogRow(entry));
+            if (sessionLogOpen) ScrollSessionLogToBottom();
+        }
+
+        private void RebuildSessionLogView()
+        {
+            if (sessionLogList == null || sessionLog == null) return;
+            sessionLogList.Clear();
+            if (sessionLogStartLabel != null)
+                sessionLogStartLabel.text = L.T("ui.hud.logs.started", sessionLog.FormattedSessionStart);
+
+            IReadOnlyList<SessionActivityLog.Entry> items = sessionLog.Entries;
+            if (sessionLogEmpty != null)
+                sessionLogEmpty.style.display = items.Count == 0 ? DisplayStyle.Flex : DisplayStyle.None;
+
+            for (int i = 0; i < items.Count; i++)
+                sessionLogList.Add(BuildSessionLogRow(items[i]));
+
+            if (sessionLogOpen) ScrollSessionLogToBottom();
+        }
+
+        private static VisualElement BuildSessionLogRow(SessionActivityLog.Entry entry)
+        {
+            VisualElement row = new VisualElement();
+            row.AddToClassList("session-log-row");
+            row.pickingMode = PickingMode.Ignore;
+
+            Label timeLabel = new Label(entry.FormattedTimestamp);
+            timeLabel.AddToClassList("session-log-time");
+            timeLabel.pickingMode = PickingMode.Ignore;
+
+            Label tagLabel = new Label(SessionActivityLog.TagToken(entry.Tag));
+            tagLabel.AddToClassList("session-log-tag");
+            tagLabel.style.color = SessionActivityLog.TagColor(entry.Tag);
+            tagLabel.pickingMode = PickingMode.Ignore;
+
+            Label msgLabel = new Label(entry.FormatMessage());
+            msgLabel.AddToClassList("session-log-msg");
+            msgLabel.pickingMode = PickingMode.Ignore;
+
+            row.Add(timeLabel);
+            row.Add(tagLabel);
+            row.Add(msgLabel);
+            return row;
+        }
+
+        private void ScrollSessionLogToBottom()
+        {
+            if (sessionLogScroll == null) return;
+            sessionLogScroll.schedule.Execute(() =>
+            {
+                if (sessionLogScroll != null && sessionLogScroll.verticalScroller != null)
+                    sessionLogScroll.scrollOffset = new Vector2(0f, sessionLogScroll.verticalScroller.highValue);
+            }).ExecuteLater(16);
+        }
+
         private void Update()
         {
             if (boundVisualRoot == null)
@@ -948,19 +1347,49 @@ namespace Polymulator
                     RefreshObjectiveText();
                     RefreshFusionStageBar();
                     RefreshTargetAndPrompt(true);
+                    RebuildSessionLogView();
                 }
             }
 
+            if (reserveController != null && reserveController.IsCountdownActive && reserveClockLabel != null)
+            {
+                int sec = Mathf.CeilToInt(reserveController.RemainingSeconds);
+                if (sec != lastDisplayedReserveSecond)
+                {
+                    lastDisplayedReserveSecond = sec;
+                    reserveClockLabel.text = ChamberRuntimeReserveController.FormatClock(reserveController.RemainingSeconds);
+                    bool urgent = reserveController.RemainingSeconds <= 20f;
+                    reserveClockLabel.EnableInClassList("reserve-clock-label--urgent", urgent);
+                    if (reserveSourceLabel != null)
+                        reserveSourceLabel.EnableInClassList("reserve-source-tag--urgent", urgent);
+                }
+            }
+
+            bool introLocked = SimulationInputLock.IsIntroLocked;
+            bool modalVisible = chamberOverlay != null && !chamberOverlay.ClassListContains("chamber-overlay--hidden");
             bool inFusionStaging = partitionFusionController != null &&
                                    (partitionFusionController.IsFusionStaging ||
                                     partitionFusionController.ConsumedCancelOrConfirmThisFrame);
             Keyboard keyboard = Keyboard.current;
-            if (keyboard != null)
+            if (keyboard != null && !introLocked)
             {
+                if (keyboard.lKey.wasPressedThisFrame && !isPaused && !chamberCompleted && !inFusionStaging)
+                    ToggleSessionLog();
+
                 if (keyboard.escapeKey.wasPressedThisFrame && !chamberCompleted && !inFusionStaging)
                 {
-                    if (isPaused && pauseSettingsOpen) TogglePauseSettingsPanel();
-                    else TogglePauseMenu();
+                    if (sessionLogOpen && !isPaused)
+                    {
+                        SetSessionLogOpen(false);
+                    }
+                    else if (isPaused && pauseSettingsOpen)
+                    {
+                        TogglePauseSettingsPanel();
+                    }
+                    else
+                    {
+                        TogglePauseMenu();
+                    }
                 }
 
                 if (keyboard.hKey.wasPressedThisFrame && controlsCard != null && !isPaused && !chamberCompleted)
@@ -972,10 +1401,10 @@ namespace Polymulator
                 if (keyboard.f1Key.wasPressedThisFrame && !isPaused && !chamberCompleted && !inFusionStaging)
                     ShowContextualSimHint();
 
-                if (keyboard.spaceKey.wasPressedThisFrame && storyShowing && !isPaused && !chamberCompleted && !inFusionStaging)
+                if (keyboard.spaceKey.wasPressedThisFrame && storyShowing && !isPaused && !modalVisible && !inFusionStaging)
                     SkipOrAdvanceStory();
 
-                if (isPaused || chamberCompleted)
+                if ((isPaused || chamberCompleted) && modalVisible)
                 {
                     if (!pauseSettingsOpen)
                     {
@@ -999,7 +1428,7 @@ namespace Polymulator
                         }
                         else if (keyboard.mKey.wasPressedThisFrame)
                         {
-                            ReturnToMainMenu();
+                            HandleReturnToLevelSelectionRequested();
                         }
                     }
                 }
@@ -1047,6 +1476,7 @@ namespace Polymulator
             else if (chamberOverlay != null)
             {
                 chamberOverlay.AddToClassList("chamber-overlay--hidden");
+                hudRoot?.focusController?.focusedElement?.Blur();
             }
         }
 
@@ -1142,9 +1572,7 @@ namespace Polymulator
                         star.SetTint(earned ? PaletteSettings.Green : PaletteSettings.Yellow);
                     }
                     if (modalRankTag != null)
-                        modalRankTag.text = fragmentCollectedThisRun || SimulationProgress.HasFragment(SceneManager.GetActiveScene().name)
-                            ? L.T("ui.hud.overlay.memory_saved")
-                            : string.Empty;
+                        modalRankTag.text = L.T("ui.hud.audit.iteration_tag", SimulationProgress.IterationNumber);
                 }
             }
             if (modalMetrics != null)
@@ -1154,7 +1582,15 @@ namespace Polymulator
                 if (metricTranslations != null) metricTranslations.text = translationCount.ToString();
                 if (metricRotations != null) metricRotations.text = rotationCount.ToString();
                 if (metricTethers != null) metricTethers.text = throwOrTetherCount.ToString();
+                if (metricAuditContext != null)
+                {
+                    string modeText = modeController != null ? modeController.ModeBadgeLabel : L.T("ui.mode.freeform");
+                    int totalActions = translationCount + rotationCount + throwOrTetherCount;
+                    int par = activeLevelInfo != null ? activeLevelInfo.ParActions : 8;
+                    metricAuditContext.text = L.T("ui.hud.audit.context", modeText, totalActions, par);
+                }
             }
+
             bool hasNext = completed && !string.IsNullOrEmpty(nextSceneName);
             if (btnNext != null)
             {
@@ -1194,7 +1630,7 @@ namespace Polymulator
             FocusModalButton(0);
         }
 
-        private void ShowEndingOverlay(EndingOutcome outcome)
+        private void ShowCanonicalEndingOverlay(CanonicalEndingOutcome outcome)
         {
             if (chamberOverlay == null) return;
             storyQueue.Clear();
@@ -1205,19 +1641,37 @@ namespace Polymulator
             if (modalTitle != null) modalTitle.text = outcome.title;
             if (modalSubtitle != null) modalSubtitle.text = outcome.badge;
             if (modalRank != null) modalRank.AddToClassList("modal-rank--hidden");
-            if (modalMetrics != null) modalMetrics.AddToClassList("modal-metrics--hidden");
             if (pauseSettingsPanel != null) pauseSettingsPanel.AddToClassList("pause-settings-panel--hidden");
+
+            bool showAudit = outcome.kind == CanonicalEndingKind.Certified;
+            if (modalMetrics != null)
+            {
+                modalMetrics.EnableInClassList("modal-metrics--hidden", !showAudit);
+                if (showAudit)
+                {
+                    if (metricTranslations != null) metricTranslations.text = translationCount.ToString();
+                    if (metricRotations != null) metricRotations.text = rotationCount.ToString();
+                    if (metricTethers != null) metricTethers.text = throwOrTetherCount.ToString();
+                    if (metricAuditContext != null)
+                    {
+                        string modeText = modeController != null ? modeController.ModeBadgeLabel : L.T("ui.mode.freeform");
+                        int totalActions = translationCount + rotationCount + throwOrTetherCount;
+                        int par = activeLevelInfo != null ? activeLevelInfo.ParActions : 8;
+                        metricAuditContext.text = L.T("ui.hud.audit.context", modeText, totalActions, par);
+                    }
+                }
+            }
 
             if (endingEpilogueBox != null) endingEpilogueBox.RemoveFromClassList("ending-epilogue-box--hidden");
             if (endingSummaryLabel != null) endingSummaryLabel.text = outcome.summary;
             if (endingPara1 != null)
-                endingPara1.text = outcome.epilogueLines != null && outcome.epilogueLines.Length > 0 ? outcome.epilogueLines[0] : "";
+                endingPara1.text = outcome.sequenceLines != null && outcome.sequenceLines.Length > 0 ? outcome.sequenceLines[0] : string.Empty;
             if (endingPara2 != null)
-                endingPara2.text = outcome.epilogueLines != null && outcome.epilogueLines.Length > 1 ? outcome.epilogueLines[1] : "";
+                endingPara2.text = outcome.sequenceLines != null && outcome.sequenceLines.Length > 1 ? outcome.sequenceLines[1] : string.Empty;
             if (endingPara3 != null)
-                endingPara3.text = outcome.epilogueLines != null && outcome.epilogueLines.Length > 2 ? outcome.epilogueLines[2] : "";
-            if (endingMemoriesLabel != null)
-                endingMemoriesLabel.text = L.T("ui.hud.overlay.total_memories", outcome.fragmentCount);
+                endingPara3.text = outcome.sequenceLines != null && outcome.sequenceLines.Length > 2 ? outcome.sequenceLines[2] : string.Empty;
+            if (endingPara4 != null)
+                endingPara4.text = outcome.sequenceLines != null && outcome.sequenceLines.Length > 3 ? outcome.sequenceLines[3] : string.Empty;
 
             if (btnNext != null)
             {
@@ -1232,7 +1686,7 @@ namespace Polymulator
             if (btnPauseSettings != null) SetPauseSettingsButtonVisible(false);
             if (btnReplay != null)
             {
-                btnReplay.text = L.T("ui.hud.overlay.replay_ending");
+                btnReplay.text = L.T("ui.hud.overlay.replay_iteration");
                 btnReplay.RemoveFromClassList("modal-btn--primary");
             }
             if (btnMainMenu != null)
@@ -1290,7 +1744,7 @@ namespace Polymulator
             else if (active == btnResume) TogglePauseMenu();
             else if (active == btnPauseSettings) TogglePauseSettingsPanel();
             else if (active == btnReplay) ReplayCurrentChamber();
-            else if (active == btnMainMenu) ReturnToMainMenu();
+            else if (active == btnMainMenu) HandleReturnToLevelSelectionRequested();
         }
 
         private void SetPauseSettingsButtonVisible(bool visible)
@@ -1314,10 +1768,22 @@ namespace Polymulator
             SceneTransition.Begin(SceneManager.GetActiveScene().name, 0.05f, 0.35f);
         }
 
+        private void HandleReturnToLevelSelectionRequested()
+        {
+            // Leaving the final chamber unfinished resolves Ending B (Erasure) per STORY_BIBLE.md section 10.
+            if (reserveController != null && !reserveController.IsResolved && !chamberCompleted)
+            {
+                reserveController.TriggerErasureEnding(true);
+                return;
+            }
+            ReturnToMainMenu();
+        }
+
         public void ReturnToMainMenu()
         {
             SimulationAudio.PlayMenuClick();
             Time.timeScale = 1f;
+            MainMenuController.RequestOpenLevelSelectOnLoad(SceneManager.GetActiveScene().name);
             SceneTransition.Begin("MainMenu", 0.05f, 0.40f);
         }
 
@@ -1325,7 +1791,7 @@ namespace Polymulator
         {
             if (targetCard == null || targetNameLabel == null) return;
 
-            if (isPaused || chamberCompleted)
+            if (isPaused || chamberCompleted || SimulationInputLock.IsIntroLocked)
             {
                 if (force || lastTargetVisible)
                 {
@@ -1346,19 +1812,25 @@ namespace Polymulator
             bool showTargetCard = activeObj != null;
             string objName = showTargetCard ? activeObj.displayName : string.Empty;
             string weightText = string.Empty;
-            if (showTargetCard && activeObj.CanBePickedUp && activeObj.Body != null)
+            if (showTargetCard)
             {
-                weightText = L.T("ui.hud.target.weight", activeObj.Body.mass);
+                weightText = (activeObj.CanBePickedUp && activeObj.Body != null)
+                    ? L.T("ui.hud.target.weight", activeObj.Body.mass)
+                    : L.T("ui.hud.target.static");
             }
             string rotationText = showTargetCard
                 ? L.T("ui.hud.target.rotation", Mathf.Repeat(Mathf.Round(activeObj.transform.eulerAngles.y), 360f))
+                : string.Empty;
+            string fragilityText = showTargetCard
+                ? L.T("ui.hud.target.fragility", activeObj.FragilityReadout)
                 : string.Empty;
 
             if (!force &&
                 showTargetCard == lastTargetVisible &&
                 objName == lastTargetName &&
                 weightText == lastTargetWeight &&
-                rotationText == lastTargetRotation)
+                rotationText == lastTargetRotation &&
+                fragilityText == lastTargetFragility)
             {
                 return;
             }
@@ -1367,6 +1839,7 @@ namespace Polymulator
             lastTargetName = objName;
             lastTargetWeight = weightText;
             lastTargetRotation = rotationText;
+            lastTargetFragility = fragilityText;
 
             targetCard.EnableInClassList("target-card--hidden", !showTargetCard);
             if (!showTargetCard) return;
@@ -1383,6 +1856,14 @@ namespace Polymulator
                 bool hasRotation = !string.IsNullOrEmpty(rotationText);
                 targetRotationLabel.style.display = hasRotation ? DisplayStyle.Flex : DisplayStyle.None;
                 if (hasRotation) targetRotationLabel.text = rotationText;
+            }
+            if (targetFragilityLabel != null)
+            {
+                targetFragilityLabel.text = fragilityText;
+                Color fragColor = activeObj.Integrity == ObjectIntegrity.Broken
+                    ? PaletteSettings.Red
+                    : (activeObj.Integrity == ObjectIntegrity.Cracked ? PaletteSettings.Yellow : PaletteSettings.Subtext0);
+                targetFragilityLabel.style.color = fragColor;
             }
         }
 

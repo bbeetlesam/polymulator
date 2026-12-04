@@ -35,40 +35,31 @@ namespace Polymulator
 
         public static readonly CampaignEntry[] Catalog =
         {
-            new CampaignEntry(1, 1, "Bangun di Ruangan Kosong"),
-            new CampaignEntry(1, 2, "Jalan Pasar"),
-            new CampaignEntry(1, 3, "Gerbang Arsip Timur"),
-            new CampaignEntry(2, 1, "Tangga Rusun Matahari"),
-            new CampaignEntry(2, 2, "Teras Atas Rusun"),
-            new CampaignEntry(2, 3, "Puncak Menara Rusun"),
-            new CampaignEntry(3, 1, "Kunci Arah Arsip"),
-            new CampaignEntry(3, 2, "Ruang Cermin Arsip"),
-            new CampaignEntry(3, 3, "Apartemen Tak Terindeks"),
-            new CampaignEntry(4, 1, "Dua Beban Jadi Satu"),
-            new CampaignEntry(4, 2, "Satu Dibelah Dua"),
-            new CampaignEntry(4, 3, "Harmoni Dua Arah"),
-            new CampaignEntry(5, 1, "Ambang Badai"),
-            new CampaignEntry(5, 2, "Pilihan Akhir Kota Tepi")
+            new CampaignEntry(1, 1, "Initial Placement Probe"),
+            new CampaignEntry(1, 2, "Route Clearance"),
+            new CampaignEntry(1, 3, "Dual Load Crossing"),
+            new CampaignEntry(2, 1, "Elevated Load Transfer"),
+            new CampaignEntry(2, 2, "Upper Terrace Recovery"),
+            new CampaignEntry(2, 3, "Tiered Access Calibration"),
+            new CampaignEntry(3, 1, "Orientation Alignment"),
+            new CampaignEntry(3, 2, "Reversed Axis Alignment"),
+            new CampaignEntry(3, 3, "Unindexed Sector Fit"),
+            new CampaignEntry(4, 1, "Composite Load Assembly"),
+            new CampaignEntry(4, 2, "Controlled Decomposition"),
+            new CampaignEntry(4, 3, "Bidirectional Calibration"),
+            new CampaignEntry(5, 1, "Storm Readiness Probe"),
+            new CampaignEntry(5, 2, "Final Certification")
         };
 
         private const string KeyClearedPrefix = "SIM_CLEARED_";
         private const string KeyStarsPrefix = "SIM_STARS_";
         private const string KeyFragPrefix = "SIM_FRAG_";
+        // Retired demo unlock flag; kept only so ResetAll can purge it from old installs.
         private const string KeyDemoUnlock = "SIM_DEMO_UNLOCKED";
         private const string KeyIteration = "SIM_ITERATION";
         private const string KeyEnding = "SIM_ENDING_CHOICE";
 
-        public static bool IsDemoUnlocked
-        {
-            get => PlayerPrefs.GetInt(KeyDemoUnlock, 0) == 1;
-            set
-            {
-                PlayerPrefs.SetInt(KeyDemoUnlock, value ? 1 : 0);
-                PlayerPrefs.Save();
-            }
-        }
-
-        public static int IterationNumber => PlayerPrefs.GetInt(KeyIteration, 127);
+        public static int IterationNumber => PlayerPrefs.GetInt(KeyIteration, 1);
 
         public static void IncrementIterationOnRetry()
         {
@@ -121,12 +112,11 @@ namespace Polymulator
             {
                 if (Catalog[i].sceneName == sceneName) return IsUnlocked(Catalog[i].chapter, Catalog[i].level);
             }
-            return IsDemoUnlocked;
+            return false;
         }
 
         public static bool IsUnlocked(int chapter, int level)
         {
-            if (IsDemoUnlocked) return true;
             if (chapter == 1 && level == 1) return true;
             for (int i = 1; i < Catalog.Length; i++)
             {
@@ -184,9 +174,14 @@ namespace Polymulator
         {
             if (!string.IsNullOrEmpty(endingId))
                 PlayerPrefs.SetString(KeyEnding, endingId);
-            PlayerPrefs.SetInt(KeyClearedPrefix + EndingSceneName, 1);
-            if (GetStars(EndingSceneName) < 3)
-                PlayerPrefs.SetInt(KeyStarsPrefix + EndingSceneName, 3);
+
+            // Only certification records final chamber clearance; erasure leaves certification unrecorded.
+            if (string.Equals(endingId, "Certified", StringComparison.OrdinalIgnoreCase))
+            {
+                PlayerPrefs.SetInt(KeyClearedPrefix + EndingSceneName, 1);
+                if (GetStars(EndingSceneName) < 3)
+                    PlayerPrefs.SetInt(KeyStarsPrefix + EndingSceneName, 3);
+            }
             PlayerPrefs.Save();
         }
 
@@ -209,7 +204,7 @@ namespace Polymulator
             PlayerPrefs.DeleteKey(KeyFragPrefix + SandboxSceneName);
             PlayerPrefs.DeleteKey(KeyDemoUnlock);
             PlayerPrefs.DeleteKey(KeyEnding);
-            PlayerPrefs.SetInt(KeyIteration, 127);
+            PlayerPrefs.SetInt(KeyIteration, 1);
             PlayerPrefs.Save();
         }
     }
