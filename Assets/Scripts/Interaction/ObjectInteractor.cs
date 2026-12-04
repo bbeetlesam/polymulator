@@ -4,12 +4,16 @@ using UnityEngine.InputSystem;
 
 namespace Polymulator
 {
+    /// <summary>
+    /// Handles direct pickup/drop/rotate/throw interactions in both Freeform and Grid campaign modes,
+    /// plus optional Telekinesis tethering [F] exclusively when the Sandbox Creative profile is active.
+    /// </summary>
     public class ObjectInteractor : MonoBehaviour
     {
         [Header("Detection (grid units)")]
-        [Tooltip("Interaction radius in Limited mode (logical grid units).")]
+        [Tooltip("Direct interaction radius for pickup and inspection (logical grid units).")]
         public float interactionRange = 1.6f;
-        [Tooltip("Detection range in Flexible telekinesis mode (logical grid units).")]
+        [Tooltip("Extended detection range for Creative Sandbox telekinesis (logical grid units).")]
         public float flexibleRange = 7.5f;
         public float maxFacingAngle = 55f;
         public Transform interactionOrigin;
@@ -40,8 +44,8 @@ namespace Polymulator
             }
         }
         public string TargetName => currentTarget != null ? currentTarget.displayName : string.Empty;
-        public float WorldInteractionRange => IsFlexible ? worldFlexibleRange : worldInteractionRange;
-        private bool IsFlexible => modeController != null && modeController.IsFlexible;
+        public float WorldInteractionRange => CanUseTelekinesis ? worldFlexibleRange : worldInteractionRange;
+        private bool CanUseTelekinesis => modeController != null && modeController.CanUseTelekinesis;
 
         private void Awake()
         {
@@ -75,93 +79,118 @@ namespace Polymulator
             bool pointerOverHud = SimulationHUDController.IsPointerOverInteractiveUI;
             bool interactPressed = keyboard != null && keyboard.eKey.wasPressedThisFrame;
             bool leftClickPressed = !pointerOverHud && mouse != null && mouse.leftButton.wasPressedThisFrame;
+            bool specialPressed = keyboard != null && keyboard.fKey.wasPressedThisFrame;
 
-            if (IsFlexible)
-            {
-                HandleFlexibleMode(interactPressed || leftClickPressed);
-                return;
-            }
-
-            HandleLimitedMode(interactPressed, leftClickPressed, keyboard, mouse);
-        }
-
-        private void HandleLimitedMode(bool interactPressed, bool leftClickPressed, Keyboard keyboard, Mouse mouse)
-        {
-            if (carryController != null && carryController.IsCarrying)
-            {
-                SetTarget(null);
-
-                if (keyboard != null && keyboard.rKey.wasPressedThisFrame)
-                    carryController.TryRotateStep(90f);
-
-                if ((keyboard != null && keyboard.fKey.wasPressedThisFrame) || leftClickPressed)
-                {
-                    carryController.TryThrow();
-                    return;
-                }
-
-                float reachDelta = 0f;
-                if (mouse != null)
-                {
-                    float scrollY = mouse.scroll.ReadValue().y;
-                    if (Mathf.Abs(scrollY) > 0.01f) reachDelta += Mathf.Sign(scrollY) * 0.2f;
-                }
-                if (keyboard != null)
-                {
-                    if (keyboard.qKey.wasPressedThisFrame) reachDelta += 0.25f;
-                    if (keyboard.zKey.wasPressedThisFrame) reachDelta -= 0.25f;
-                }
-                if (Mathf.Abs(reachDelta) > 0.001f)
-                    carryController.AdjustDropReach(reachDelta);
-
-                if (interactPressed) carryController.BeginDrop();
-                return;
-            }
-
-            InteractableObject target = FindBestLimitedTarget();
-            SetTarget(target);
-
-            if (interactPressed && target != null && carryController != null)
-            {
-                if (target.CanBePickedUp)
-                {
-                    if (carryController.TryPickup(target)) SetTarget(null);
-                }
-                else
-                {
-                    SimulationVFX.Ring(target.transform.position, PaletteSettings.Peach, 1.5f, 0.35f);
-                    modeController?.NotifyBanner(L.T("ui.object.static_anchor", target.displayName), PaletteSettings.Peach);
-                }
-            }
-        }
-
-        private void HandleFlexibleMode(bool tetherPressed)
-        {
             if (telekinesisController != null && telekinesisController.HasTether)
             {
                 SetTarget(null);
-                if (tetherPressed) telekinesisController.Release(false);
+                if (interactPressed || leftClickPressed)
+                    telekinesisController.Release(false);
                 return;
             }
 
-            InteractableObject target = FindBestFlexibleTarget();
-            SetTarget(target);
-
-            if (tetherPressed && target != null && telekinesisController != null)
+            if (carryController != null && carryController.IsCarrying)
             {
-                if (target.CanBePickedUp && target.canTelekinesis)
+                HandleCarryingInput(interactPressed, leftClickPressed, specialPressed, keyboard, mouse);
+                return;
+            }
+
+            HandleIdleTargetSelection(interactPressed, specialPressed, leftClickPressed);
+        }
+
+        private void HandleCarryingInput(bool interactPressed, bool leftClickPressed, bool specialPressed,
+            Keyboard keyboard, Mouse mouse)
+        {
+            SetTarget(null);
+
+            bool isGrid = modeController != null && modeController.IsGridMode;
+            bool allowRotate = modeController == null || modeController.CanUseRotation;
+            if (keyboard != null && keyboard.rKey.wasPressedThisFrame)
+            {
+                if (allowRotate)
+                    carryController.TryRotateStep(90f);
+                else
+                    NotifyRejected(L.T("ui.mode.rotation_locked"));
+            }
+            else if (!isGrid && allowRotate && keyboard != null && keyboard.rKey.isPressed)
+            {
+                carryController.ApplyContinuousRotation(Time.deltaTime);
+            }
+
+            if (specialPressed || leftClickPressed)
+            {
+                bool allowThrow = modeController == null || modeController.CanUseThrow;
+                if (allowThrow)
                 {
-                    if (telekinesisController.TryLockTarget(target)) SetTarget(null);
+                    carryController.TryThrow();
                 }
                 else
                 {
-                    SimulationVFX.Ring(target.transform.position, PaletteSettings.Peach, 1.5f, 0.35f);
-                    modeController?.NotifyBanner(L.T("ui.object.cannot_tether", target.displayName), PaletteSettings.Peach);
+                    NotifyRejected(L.T("ui.mode.throw_disabled_grid"));
+                }
+                return;
+            }
+
+            float reachDelta = 0f;
+            if (mouse != null)
+            {
+                float scrollY = mouse.scroll.ReadValue().y;
+                if (Mathf.Abs(scrollY) > 0.01f) reachDelta += Mathf.Sign(scrollY) * 0.2f;
+            }
+            if (keyboard != null)
+            {
+                if (keyboard.qKey.wasPressedThisFrame) reachDelta += 0.25f;
+                if (keyboard.zKey.wasPressedThisFrame) reachDelta -= 0.25f;
+            }
+            if (Mathf.Abs(reachDelta) > 0.001f)
+                carryController.AdjustDropReach(reachDelta);
+
+            if (interactPressed) carryController.BeginDrop();
+        }
+
+        private void HandleIdleTargetSelection(bool interactPressed, bool telekinesisPressed, bool leftClickPressed)
+        {
+            InteractableObject directTarget = FindBestDirectTarget();
+            InteractableObject tetherCandidate = CanUseTelekinesis ? FindBestTelekinesisTarget() : null;
+            InteractableObject displayedTarget = directTarget != null ? directTarget : tetherCandidate;
+            SetTarget(displayedTarget);
+
+            if (interactPressed && directTarget != null && carryController != null)
+            {
+                if (directTarget.CanBePickedUp)
+                {
+                    if (carryController.TryPickup(directTarget)) SetTarget(null);
+                }
+                else
+                {
+                    SimulationVFX.Ring(directTarget.transform.position, PaletteSettings.Peach, 1.5f, 0.35f);
+                    modeController?.NotifyBanner(L.T("ui.object.static_anchor", directTarget.displayName), PaletteSettings.Peach);
+                }
+                return;
+            }
+
+            if (CanUseTelekinesis && (telekinesisPressed || (leftClickPressed && directTarget == null)) &&
+                tetherCandidate != null && telekinesisController != null)
+            {
+                if (tetherCandidate.CanBePickedUp && tetherCandidate.canTelekinesis)
+                {
+                    if (telekinesisController.TryLockTarget(tetherCandidate)) SetTarget(null);
+                }
+                else
+                {
+                    SimulationVFX.Ring(tetherCandidate.transform.position, PaletteSettings.Peach, 1.5f, 0.35f);
+                    modeController?.NotifyBanner(L.T("ui.object.cannot_tether", tetherCandidate.displayName), PaletteSettings.Peach);
                 }
             }
         }
 
-        private InteractableObject FindBestLimitedTarget()
+        private void NotifyRejected(string message)
+        {
+            SimulationAudio.PlayAnchorReject(transform.position);
+            modeController?.NotifyBanner(message, PaletteSettings.Peach);
+        }
+
+        private InteractableObject FindBestDirectTarget()
         {
             if (interactionOrigin == null) return null;
 
@@ -204,7 +233,7 @@ namespace Polymulator
             return best;
         }
 
-        private InteractableObject FindBestFlexibleTarget()
+        private InteractableObject FindBestTelekinesisTarget()
         {
             Mouse mouse = Mouse.current;
             Camera cam = Camera.main;

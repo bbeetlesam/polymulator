@@ -977,18 +977,24 @@ namespace Polymulator
             src.SetHighlight(false, false);
             if (src.Body != null)
             {
+                if (!src.Body.isKinematic)
+                {
+                    src.Body.linearVelocity = Vector3.zero;
+                    src.Body.angularVelocity = Vector3.zero;
+                }
                 src.Body.isKinematic = true;
                 src.Body.detectCollisions = false;
-                src.Body.linearVelocity = Vector3.zero;
-                src.Body.angularVelocity = Vector3.zero;
             }
 
             partner.SetHighlight(false, false);
             if (partner.Body != null)
             {
+                if (!partner.Body.isKinematic)
+                {
+                    partner.Body.linearVelocity = Vector3.zero;
+                    partner.Body.angularVelocity = Vector3.zero;
+                }
                 partner.Body.isKinematic = true;
-                partner.Body.linearVelocity = Vector3.zero;
-                partner.Body.angularVelocity = Vector3.zero;
             }
 
             currentPreviewPos = srcStartPos;
@@ -1104,11 +1110,11 @@ namespace Polymulator
                     src.Body.WakeUp();
                 }
 
-                if (returnToCarry && carryController != null && modeController != null && modeController.IsLimited)
+                if (returnToCarry && carryController != null)
                 {
                     carryController.TryPickup(src);
                 }
-                else if (returnToTether && telekinesisController != null && modeController != null && modeController.IsFlexible)
+                else if (returnToTether && telekinesisController != null && modeController != null && modeController.CanUseTelekinesis)
                 {
                     telekinesisController.TryLockTarget(src);
                 }

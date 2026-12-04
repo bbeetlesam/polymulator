@@ -63,19 +63,19 @@ namespace Polymulator
         {
             if (playerTransform == null)
             {
-                RectController rect = Object.FindFirstObjectByType<RectController>();
+                RectController rect = Object.FindAnyObjectByType<RectController>();
                 if (rect != null) playerTransform = rect.transform;
             }
 
             if (modeController == null)
-                modeController = Object.FindFirstObjectByType<SimulationModeController>();
+                modeController = Object.FindAnyObjectByType<SimulationModeController>();
 
             if (carryController == null)
-                carryController = Object.FindFirstObjectByType<ObjectCarryController>();
+                carryController = Object.FindAnyObjectByType<ObjectCarryController>();
 
             if (anchorTransform == null)
             {
-                AnchorVisualRig anchorRig = Object.FindFirstObjectByType<AnchorVisualRig>();
+                AnchorVisualRig anchorRig = Object.FindAnyObjectByType<AnchorVisualRig>();
                 if (anchorRig != null) anchorTransform = anchorRig.transform;
             }
 
@@ -106,21 +106,25 @@ namespace Polymulator
                 Shader.SetGlobalVector(AnchorWorldPosId, Vector4.zero);
             }
 
-            bool isFlexible = modeController != null && modeController.IsFlexible;
-            flexGridFade = Mathf.MoveTowards(flexGridFade, isFlexible ? 1f : 0f, Time.deltaTime * 5.2f);
+            bool isFreeform = modeController != null && modeController.IsFreeformMode;
+            bool isGrid = modeController != null && modeController.IsGridMode;
+            flexGridFade = Mathf.MoveTowards(flexGridFade, isFreeform ? 1f : 0f, Time.deltaTime * 5.2f);
             Shader.SetGlobalFloat(FlexGridFadeId, flexGridFade);
-            Shader.SetGlobalFloat(LimitedClueActiveId, (modeController != null && modeController.IsLimited) ? 1f : 0f);
+            Shader.SetGlobalFloat(LimitedClueActiveId, isGrid ? 1f : 0f);
 
             Color modeTint = modeController != null ? modeController.ModeColor : PaletteSettings.Sapphire;
             modeTint.a = 1f;
             Shader.SetGlobalVector(ModeTintId, modeTint);
 
-            Color carryCol = PaletteSettings.Yellow;
+            Color carryCol = PaletteSettings.Sapphire;
             carryCol.a = 1f;
             Shader.SetGlobalVector(CarryClueColorId, carryCol);
 
-            // Keep ChamberGrid free of competing tile drop clues so PlacementGhost is the single 2D floor indicator.
-            Shader.SetGlobalVector(CarryTargetPosId, Vector4.zero);
+            // Highlight the target grid tile in Grid mode when Rect carries an object.
+            if (isGrid && carryController != null && carryController.TryGetPredictedDropPosition(out Vector3 dropPos))
+                Shader.SetGlobalVector(CarryTargetPosId, new Vector4(dropPos.x, dropPos.y, dropPos.z, 1f));
+            else
+                Shader.SetGlobalVector(CarryTargetPosId, Vector4.zero);
 
             UpdateFloorRipple();
         }
