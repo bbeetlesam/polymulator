@@ -80,6 +80,7 @@ namespace Polymulator.EditorTools
             public int parActions;
 
             public ChamberPlacementMode chamberMode = ChamberPlacementMode.Freeform;
+            public bool allowModeSwitch;
             public SandboxToolProfile sandboxProfile = SandboxToolProfile.None;
             public bool isTutorialChamber;
             public bool allowRotation = true;

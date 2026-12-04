@@ -288,7 +288,7 @@ namespace Polymulator.EditorTools
             if (modeCtrl == null || spec == null) return;
             SerializedObject so = new SerializedObject(modeCtrl);
             so.FindProperty("placementMode").enumValueIndex = (int)spec.chamberMode;
-            so.FindProperty("allowModeSwitch").boolValue = true;
+            so.FindProperty("allowModeSwitch").boolValue = spec.allowModeSwitch;
             so.FindProperty("isSandboxChamber").boolValue = spec.isSandboxChamber;
             so.FindProperty("sandboxProfile").enumValueIndex = (int)(spec.isSandboxChamber ? spec.sandboxProfile : SandboxToolProfile.None);
             so.FindProperty("overrideLevelAsset").boolValue = false;
@@ -326,7 +326,8 @@ namespace Polymulator.EditorTools
                 spec.chamberMode, spec.allowPartition, spec.allowFusion,
                 spec.allowRotation, spec.allowThrowInGrid,
                 spec.isSandboxChamber, spec.sandboxProfile,
-                spec.isTutorialChamber, spec.enableRuntimeReserve, spec.runtimeReserveSeconds);
+                spec.isTutorialChamber, spec.enableRuntimeReserve, spec.runtimeReserveSeconds,
+                spec.allowModeSwitch);
             EditorUtility.SetDirty(info);
         }
 

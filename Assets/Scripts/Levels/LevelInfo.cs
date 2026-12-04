@@ -41,6 +41,8 @@ namespace Polymulator
         [Tooltip("Creative is valid only in Sandbox chambers; enables full toolset including Telekinesis.")]
         [SerializeField] private SandboxToolProfile sandboxProfile = SandboxToolProfile.None;
         [SerializeField] private bool isTutorialChamber;
+        [Tooltip("Off for every certification chamber; the legacy [TAB] input only reports the fixed rule.")]
+        [SerializeField] private bool allowModeSwitch;
 
         [Header("Ability Allowlist & Overrides")]
         [SerializeField] private bool allowRotation = true;
@@ -73,6 +75,7 @@ namespace Polymulator
         public bool IsSandboxChamber => isSandboxChamber;
         public SandboxToolProfile SandboxProfile => isSandboxChamber ? sandboxProfile : SandboxToolProfile.None;
         public bool IsTutorialChamber => isTutorialChamber;
+        public bool AllowModeSwitch => allowModeSwitch;
         public bool AllowRotation => allowRotation;
         public bool AllowThrowInGrid => allowThrowInGrid;
         public bool AllowPartition => allowPartition;
@@ -130,7 +133,8 @@ namespace Polymulator
             SandboxToolProfile profile = SandboxToolProfile.None,
             bool tutorial = false,
             bool hasRuntimeReserve = false,
-            float reserveSeconds = 90f)
+            float reserveSeconds = 90f,
+            bool allowSwitch = false)
         {
             levelTitle = title;
             chapterSubtitle = chapterSub;
@@ -140,6 +144,7 @@ namespace Polymulator
             isSandboxChamber = sandbox;
             sandboxProfile = sandbox ? profile : SandboxToolProfile.None;
             isTutorialChamber = tutorial;
+            allowModeSwitch = allowSwitch;
             allowRotation = canUseRotation;
             allowThrowInGrid = throwInGrid;
             allowPartition = canUsePartition;

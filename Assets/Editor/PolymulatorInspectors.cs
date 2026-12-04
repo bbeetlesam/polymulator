@@ -219,7 +219,7 @@ namespace Polymulator.EditorTools
 
             EditorGUILayout.HelpBox(
                 "Starting Mode: " + placementDetail + "\n" +
-                "Live [TAB] Mode Switch: " + OnOff(canSwitch) + " | Sandbox Profile: " + (isCreative ? "Creative (Telekinesis in Freeform)" : "Campaign") + "\n" +
+                "Mode Switch: " + OnOff(canSwitch) + " | Sandbox Profile: " + (isCreative ? "Creative (Telekinesis in Freeform)" : "Campaign") + "\n" +
                 "Active Gates: Carry [E]=ON | Rotate=" + OnOff(allowRot) + " | Throw=" + OnOff(allowThrow) +
                 " | Partition=" + OnOff(allowPart) + " | Fusion=" + OnOff(allowFuse) + " | Telekinesis=" + OnOff(allowTk) + "\n" +
                 "Config Source: " + sourceText,

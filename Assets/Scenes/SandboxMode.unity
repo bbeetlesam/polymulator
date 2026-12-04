@@ -4932,7 +4932,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.SimulationModeController
   placementMode: 0
-  allowModeSwitch: 1
+  allowModeSwitch: 0
   isSandboxChamber: 1
   sandboxProfile: 1
   overrideLevelAsset: 0

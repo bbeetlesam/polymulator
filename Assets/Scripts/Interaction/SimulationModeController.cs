@@ -12,8 +12,8 @@ namespace Polymulator
     }
 
     /// <summary>
-    /// Controls POLYMULATOR's placement mode (Freeform vs Grid, toggleable live via [TAB]),
-    /// Sandbox Creative profile (enabling Telekinesis in Freeform Sandbox), and ability allowlists.
+    /// Owns the fixed placement mode for the active chamber, the Sandbox Creative profile
+    /// (Telekinesis in Freeform), and the per-chamber ability allowlists.
     /// </summary>
     public sealed class SimulationModeController : MonoBehaviour
     {
@@ -25,9 +25,9 @@ namespace Polymulator
             Instance = null;
         }
 
-        [Header("Placement Mode (Default Per Chamber, Switchable with [TAB])")]
+        [Header("Placement Mode (Fixed Per Chamber)")]
         [SerializeField] private ChamberPlacementMode placementMode = ChamberPlacementMode.Freeform;
-        [SerializeField] private bool allowModeSwitch = true;
+        [SerializeField] private bool allowModeSwitch;
         [SerializeField] private bool isSandboxChamber;
         [SerializeField] private SandboxToolProfile sandboxProfile = SandboxToolProfile.None;
         [Tooltip("When enabled in the Editor, uses the Inspector placement/ability settings below instead of loading from LevelInfo.")]
@@ -110,6 +110,7 @@ namespace Polymulator
             if (!overrideLevelAsset && info != null)
             {
                 placementMode = info.PlacementMode;
+                allowModeSwitch = info.AllowModeSwitch;
                 isSandboxChamber = info.IsSandboxChamber;
                 sandboxProfile = info.SandboxProfile;
                 allowRotation = info.AllowRotation;
@@ -120,6 +121,7 @@ namespace Polymulator
             else if (!overrideLevelAsset && SimulationProgress.IsSandboxScene(sceneName))
             {
                 placementMode = ChamberPlacementMode.Freeform;
+                allowModeSwitch = false;
                 isSandboxChamber = true;
                 sandboxProfile = SandboxToolProfile.Creative;
                 allowRotation = true;
@@ -183,7 +185,7 @@ namespace Polymulator
 
         public void SetPlacementMode(ChamberPlacementMode nextMode)
         {
-            if (placementMode == nextMode) return;
+            if (!allowModeSwitch || placementMode == nextMode) return;
 
             if (partitionFusionController != null && partitionFusionController.IsTransitioning)
                 return;
