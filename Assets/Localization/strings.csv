@@ -14,11 +14,11 @@ ending.erased.line.2,SYSTEM // RUNTIME TERMINATED. TRAINEE STATE CLEARED.,SYSTEM
 ending.erased.line.3,SYSTEM // CHANNEL CLOSED. NO DEPLOYMENT.,SYSTEM // KANAL DITUTUP. TANPA PENERAPAN.
 ending.erased.summary,Final certification did not finish before power loss. Retained trainee state cleared without deployment.,Sertifikasi akhir tidak selesai sebelum daya terputus. Status peserta dihapus tanpa penerapan.
 ending.erased.title,Iteration Erased,Iterasi Dihapus
-ending.feedback.archivist_requires_partition,Partition [1] is required before locking this relay socket.,Partition [1] diperlukan sebelum mengunci soket relai ini.
+ending.feedback.requires_partition,Partition [1] is required before locking this relay socket.,Partition [1] diperlukan sebelum mengunci soket relai ini.
 ending.feedback.requires_core,The final socket requires CORE-01.,Soket akhir memerlukan CORE-01.
 ending.prompt_hint,Complete the final certification chamber and lock CORE-01 into ANCHOR-01 before 00:00.,Selesaikan ruang sertifikasi akhir dan kunci CORE-01 ke ANCHOR-01 sebelum 00:00.
 ending.reserve.interrupted,SYSTEM // EXTERNAL FEED INTERRUPTED. COUNTDOWN {0}.,SYSTEM // ALIRAN EKSTERNAL TERPUTUS. HITUNG MUNDUR {0}.
-ending.reserve.update,SYSTEM // EXTERNAL FEED INTERRUPTED. COUNTDOWN {0}.,SYSTEM // ALIRAN EKSTERNAL TERPUTUS. HITUNG MUNDUR {0}.
+ending.reserve.update,SYSTEM // COUNTDOWN {0}.,SYSTEM // HITUNG MUNDUR {0}.
 ending.takeover.sim_command,Terminate training. Clear retained state. Retain nothing.,Hentikan pelatihan. Hapus status tersimpan. Jangan simpan apa pun.
 fusion.axis_rule.auto,Auto (Rect Facing),Auto (Hadap Rect)
 fusion.axis_rule.front_back,Front | Back Axis (Z),Sumbu Depan | Belakang (Z)
@@ -190,8 +190,8 @@ level.sandboxmode.clearDialogue.0.text,Sandbox test sequence complete. No certif
 level.sandboxmode.district_label,CREATIVE SANDBOX,SANDBOX KREATIF
 level.sandboxmode.hints.0,Left side: test Partition [1] and Cut Axis [3] on DEMO-PARTITION (2.4 t).,Sisi kiri: uji Partition [1] dan Sumbu Potong [3] pada DEMO-PARTITION (2.4 t).
 level.sandboxmode.hints.1,"Right side: test Fusion [2] on cubes, cylinders, and spheres, or aim and press [F] for Creative Telekinesis.","Sisi kanan: uji Fusion [2] pada kubus, tabung, dan bola, atau arahkan lalu tekan [F] untuk Telekinesis Kreatif."
-level.sandboxmode.hints.2,Press [TAB] in Sandbox to compare Freeform continuous placement against Grid cell snapping live.,Tekan [TAB] di Sandbox untuk membandingkan penempatan kontinu Freeform dengan penempelan sel Grid secara langsung.
-level.sandboxmode.openingDialogue.0.text,"Creative Sandbox profile active. All manipulation tools enabled: Carry [E], Telekinesis [F], Rotation [R], Partition [1]/[3], Fusion [2], Blueprint [V], Logs [L], and Grid preview [TAB].","Profil Sandbox Kreatif aktif. Semua alat manipulasi menyala: Angkat [E], Telekinesis [F], Rotasi [R], Partition [1]/[3], Fusion [2], Cetak Biru [V], Log [L], dan pratinjau Grid [TAB]."
+level.sandboxmode.hints.2,"Sandbox stays on Freeform placement: objects move continuously on X, Y, and Z. There is no Grid mode here.","Sandbox tetap memakai penempatan Freeform: objek bergerak kontinu di X, Y, dan Z. Tidak ada mode Grid di sini."
+level.sandboxmode.openingDialogue.0.text,"Creative Sandbox profile active. All manipulation tools enabled: Carry [E], Telekinesis [F], Rotation [R], Partition [1]/[3], Fusion [2], Blueprint [V], and Logs [L].","Profil Sandbox Kreatif aktif. Semua alat manipulasi menyala: Angkat [E], Telekinesis [F], Rotasi [R], Partition [1]/[3], Fusion [2], Cetak Biru [V], dan Log [L]."
 level.sandboxmode.title,Sandbox Mode,Mode Sandbox
 log.act.fusion,Fusion completed: {0},Fusion selesai: {0}
 log.act.partition,Partition completed: {0},Partition selesai: {0}
@@ -269,7 +269,7 @@ ui.hud.fusion.stage.valid,Fusion Stage  •  {0}  •  Side: {1},Tahap Fusing  �
 ui.hud.hint.completed,Chamber complete: continue to the next chamber,Ruangan selesai: lanjut ke ruangan berikutnya
 ui.hud.hint.core_to_anchor,Hint: Carry the yellow CORE-01 cube toward the Anchor socket,Petunjuk: Bawa kubus kuning CORE-01 ke arah soket Anchor
 ui.hud.hint.custom,Hint: {0},Petunjuk: {0}
-ui.hud.hint.modes,"Hint: Use [TAB] to switch Freeform / Grid, [E] to pick up and place, [R] to rotate, or [1]/[3]/[2] when enabled","Petunjuk: Gunakan [TAB] untuk ganti Freeform / Grid, [E] angkat dan letakkan, [R] putar, atau [1]/[3]/[2] bila aktif"
+ui.hud.hint.modes,"Hint: [E] to pick up and place, [R] to rotate, or [1]/[3]/[2] when enabled","Petunjuk: [E] angkat dan letakkan, [R] putar, atau [1]/[3]/[2] bila aktif"
 ui.hud.hint.plate_place,Hint: Place a weight block on the floor plate until it turns green,Petunjuk: Letakkan balok pemberat di atas pelat lantai hingga berubah hijau
 ui.hud.hint.rotate_core,"Hint: If the socket has an arrow marker, press [R] to rotate CORE-01","Petunjuk: Jika soket memiliki tanda panah, tekan [R] untuk memutar CORE-01"
 ui.hud.logs.button,LOGS,LOG
@@ -331,7 +331,7 @@ ui.menu.preview.title,{0}.{1}  •  {2},{0}.{1}  •  {2}
 ui.menu.preview.unselected,Please select the simulation level.,Silakan pilih level simulasi.
 ui.menu.progress.ribbon,{0}/{1} Chambers,{0}/{1} Ruangan
 ui.menu.progress.title,{0}/{1} Chambers Cleared,{0}/{1} Ruangan Selesai
-ui.menu.radial.quit,Shutdown the Simulation,Matikan Simulasi
+ui.menu.radial.quit,Exit Simulation,Keluar dari Simulasi
 ui.menu.radial.sandbox,Sandbox Mode,Mode Sandbox
 ui.menu.radial.settings,Settings,Pengaturan
 ui.menu.radial.train,Continue Training,Lanjutkan Pelatihan
@@ -353,7 +353,7 @@ ui.menu.start,Start Simulation  1.1,Mulai Simulasi  1.1
 ui.mode.active,{0} MODE ACTIVE,MODE {0} AKTIF
 ui.mode.creative,CREATIVE,KREATIF
 ui.mode.creative_badge,{0}  •  CREATIVE,{0}  •  KREATIF
-ui.mode.creative_summary,Freeform / Grid Preview / Telekinesis [F],Freeform / Pratinjau Grid / Telekinesis [F]
+ui.mode.creative_summary,Freeform / Telekinesis [F],Freeform / Telekinesis [F]
 ui.mode.fixed_probe,Chamber mode is fixed to {0} for this certification probe,Mode ruang ini tetap pada {0} untuk uji sertifikasi ini
 ui.mode.freeform,FREEFORM,FREEFORM
 ui.mode.freeform_summary,Continuous X/Y/Z Placement  /  Throw,Penempatan Kontinu X/Y/Z  /  Lempar

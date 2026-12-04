@@ -887,7 +887,7 @@ namespace Polymulator.EditorTools
                 new LevelInfo.StoryLine
                 {
                     speaker = "SYSTEM",
-                    text = "Creative Sandbox profile active. All manipulation tools enabled: Carry [E], Telekinesis [F], Rotation [R], Partition [1]/[3], Fusion [2], Blueprint [V], Logs [L], and Grid preview [TAB]."
+                    text = "Creative Sandbox profile active. All manipulation tools enabled: Carry [E], Telekinesis [F], Rotation [R], Partition [1]/[3], Fusion [2], Blueprint [V], and Logs [L]."
                 }
             },
             clearDialogue = new[]
@@ -902,7 +902,7 @@ namespace Polymulator.EditorTools
             {
                 "Left side: test Partition [1] and Cut Axis [3] on DEMO-PARTITION (2.4 t).",
                 "Right side: test Fusion [2] on cubes, cylinders, and spheres, or aim and press [F] for Creative Telekinesis.",
-                "Press [TAB] in Sandbox to compare Freeform continuous placement against Grid cell snapping live."
+                "Sandbox stays on Freeform placement: objects move continuously on X, Y, and Z. There is no Grid mode here."
             }
         };
     }

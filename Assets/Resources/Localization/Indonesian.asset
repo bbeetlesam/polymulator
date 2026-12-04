@@ -28,7 +28,7 @@ MonoBehaviour:
   - ending.erased.line.3
   - ending.erased.summary
   - ending.erased.title
-  - ending.feedback.archivist_requires_partition
+  - ending.feedback.requires_partition
   - ending.feedback.requires_core
   - ending.prompt_hint
   - ending.reserve.interrupted
@@ -402,7 +402,7 @@ MonoBehaviour:
   - Soket akhir memerlukan CORE-01.
   - Selesaikan ruang sertifikasi akhir dan kunci CORE-01 ke ANCHOR-01 sebelum 00:00.
   - SYSTEM // ALIRAN EKSTERNAL TERPUTUS. HITUNG MUNDUR {0}.
-  - SYSTEM // ALIRAN EKSTERNAL TERPUTUS. HITUNG MUNDUR {0}.
+  - SYSTEM // HITUNG MUNDUR {0}.
   - Hentikan pelatihan. Hapus status tersimpan. Jangan simpan apa pun.
   - Auto (Hadap Rect)
   - Sumbu Depan | Belakang (Z)
@@ -574,8 +574,8 @@ MonoBehaviour:
   - SANDBOX KREATIF
   - 'Sisi kiri: uji Partition [1] dan Sumbu Potong [3] pada DEMO-PARTITION (2.4 t).'
   - 'Sisi kanan: uji Fusion [2] pada kubus, tabung, dan bola, atau arahkan lalu tekan [F] untuk Telekinesis Kreatif.'
-  - Tekan [TAB] di Sandbox untuk membandingkan penempatan kontinu Freeform dengan penempelan sel Grid secara langsung.
-  - 'Profil Sandbox Kreatif aktif. Semua alat manipulasi menyala: Angkat [E], Telekinesis [F], Rotasi [R], Partition [1]/[3], Fusion [2], Cetak Biru [V], Log [L], dan pratinjau Grid [TAB].'
+  - 'Sandbox tetap memakai penempatan Freeform: objek bergerak kontinu di X, Y, dan Z. Tidak ada mode Grid di sini.'
+  - 'Profil Sandbox Kreatif aktif. Semua alat manipulasi menyala: Angkat [E], Telekinesis [F], Rotasi [R], Partition [1]/[3], Fusion [2], Cetak Biru [V], dan Log [L].'
   - Mode Sandbox
   - 'Fusion selesai: {0}'
   - 'Partition selesai: {0}'
@@ -653,7 +653,7 @@ MonoBehaviour:
   - 'Ruangan selesai: lanjut ke ruangan berikutnya'
   - 'Petunjuk: Bawa kubus kuning CORE-01 ke arah soket Anchor'
   - 'Petunjuk: {0}'
-  - 'Petunjuk: Gunakan [TAB] untuk ganti Freeform / Grid, [E] angkat dan letakkan, [R] putar, atau [1]/[3]/[2] bila aktif'
+  - 'Petunjuk: [E] angkat dan letakkan, [R] putar, atau [1]/[3]/[2] bila aktif'
   - 'Petunjuk: Letakkan balok pemberat di atas pelat lantai hingga berubah hijau'
   - 'Petunjuk: Jika soket memiliki tanda panah, tekan [R] untuk memutar CORE-01'
   - LOG
@@ -715,7 +715,7 @@ MonoBehaviour:
   - Silakan pilih level simulasi.
   - '{0}/{1} Ruangan'
   - '{0}/{1} Ruangan Selesai'
-  - Matikan Simulasi
+  - Keluar dari Simulasi
   - Mode Sandbox
   - Pengaturan
   - Lanjutkan Pelatihan
@@ -737,7 +737,7 @@ MonoBehaviour:
   - MODE {0} AKTIF
   - KREATIF
   - "{0}  \u2022  KREATIF"
-  - 'Freeform / Pratinjau Grid / Telekinesis [F]'
+  - 'Freeform / Telekinesis [F]'
   - Mode ruang ini tetap pada {0} untuk uji sertifikasi ini
   - FREEFORM
   - Penempatan Kontinu X/Y/Z  /  Lempar

@@ -28,7 +28,7 @@ MonoBehaviour:
   - ending.erased.line.3
   - ending.erased.summary
   - ending.erased.title
-  - ending.feedback.archivist_requires_partition
+  - ending.feedback.requires_partition
   - ending.feedback.requires_core
   - ending.prompt_hint
   - ending.reserve.interrupted
@@ -402,7 +402,7 @@ MonoBehaviour:
   - The final socket requires CORE-01.
   - Complete the final certification chamber and lock CORE-01 into ANCHOR-01 before 00:00.
   - SYSTEM // EXTERNAL FEED INTERRUPTED. COUNTDOWN {0}.
-  - SYSTEM // EXTERNAL FEED INTERRUPTED. COUNTDOWN {0}.
+  - SYSTEM // COUNTDOWN {0}.
   - Terminate training. Clear retained state. Retain nothing.
   - Auto (Rect Facing)
   - Front | Back Axis (Z)
@@ -574,8 +574,8 @@ MonoBehaviour:
   - CREATIVE SANDBOX
   - 'Left side: test Partition [1] and Cut Axis [3] on DEMO-PARTITION (2.4 t).'
   - 'Right side: test Fusion [2] on cubes, cylinders, and spheres, or aim and press [F] for Creative Telekinesis.'
-  - Press [TAB] in Sandbox to compare Freeform continuous placement against Grid cell snapping live.
-  - 'Creative Sandbox profile active. All manipulation tools enabled: Carry [E], Telekinesis [F], Rotation [R], Partition [1]/[3], Fusion [2], Blueprint [V], Logs [L], and Grid preview [TAB].'
+  - 'Sandbox stays on Freeform placement: objects move continuously on X, Y, and Z. There is no Grid mode here.'
+  - 'Creative Sandbox profile active. All manipulation tools enabled: Carry [E], Telekinesis [F], Rotation [R], Partition [1]/[3], Fusion [2], Blueprint [V], and Logs [L].'
   - Sandbox Mode
   - 'Fusion completed: {0}'
   - 'Partition completed: {0}'
@@ -653,7 +653,7 @@ MonoBehaviour:
   - 'Chamber complete: continue to the next chamber'
   - 'Hint: Carry the yellow CORE-01 cube toward the Anchor socket'
   - 'Hint: {0}'
-  - 'Hint: Use [TAB] to switch Freeform / Grid, [E] to pick up and place, [R] to rotate, or [1]/[3]/[2] when enabled'
+  - 'Hint: [E] to pick up and place, [R] to rotate, or [1]/[3]/[2] when enabled'
   - 'Hint: Place a weight block on the floor plate until it turns green'
   - 'Hint: If the socket has an arrow marker, press [R] to rotate CORE-01'
   - LOGS
@@ -715,7 +715,7 @@ MonoBehaviour:
   - Please select the simulation level.
   - '{0}/{1} Chambers'
   - '{0}/{1} Chambers Cleared'
-  - Shutdown the Simulation
+  - Exit Simulation
   - Sandbox Mode
   - Settings
   - Continue Training
@@ -737,7 +737,7 @@ MonoBehaviour:
   - '{0} MODE ACTIVE'
   - CREATIVE
   - "{0}  \u2022  CREATIVE"
-  - 'Freeform / Grid Preview / Telekinesis [F]'
+  - 'Freeform / Telekinesis [F]'
   - Chamber mode is fixed to {0} for this certification probe
   - FREEFORM
   - Continuous X/Y/Z Placement  /  Throw
