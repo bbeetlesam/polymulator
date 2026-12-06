@@ -37,6 +37,7 @@ namespace Polymulator
         private readonly List<GameObject> visualObjects = new List<GameObject>(2);
         private readonly List<Mesh> ownedMeshes = new List<Mesh>(2);
         private readonly List<Material> ownedMaterials = new List<Material>(2);
+        private readonly List<bool> ownedMaterialIsFill = new List<bool>(2);
 
         private Transform rectTransform;
         private Material fillTemplate;
@@ -47,15 +48,30 @@ namespace Polymulator
         private Color? accentOverride;
         private Vector3 cachedLocalSize = Vector3.one;
         private bool visible;
+        private bool gridSnapXZ;
         private int lastSyncedFrame = -1;
 
         public bool Visible => visible;
         public Quaternion TargetRotation => targetRotation;
         public PlacementFollowMode FollowMode => followMode;
+        public bool GridSnapEnabled => gridSnapXZ;
 
         public void Initialize(Transform rect)
         {
             rectTransform = rect;
+        }
+
+        public void SetGridSnapEnabled(bool enabled)
+        {
+            gridSnapXZ = enabled;
+        }
+
+        public static Vector3 SnapWorldXZToGridCell(Vector3 worldPos)
+        {
+            float unit = Mathf.Max(0.05f, GridSettings.Unit);
+            float sx = (Mathf.Floor(worldPos.x / unit) + 0.5f) * unit;
+            float sz = (Mathf.Floor(worldPos.z / unit) + 0.5f) * unit;
+            return new Vector3(sx, worldPos.y, sz);
         }
 
         public void SetFollowMode(PlacementFollowMode mode)
@@ -77,6 +93,19 @@ namespace Polymulator
         public void SetAccentOverride(Color? color)
         {
             accentOverride = color;
+            if (!visible || ownedMaterials.Count == 0) return;
+
+            Color tint = accentOverride ?? PaletteSettings.Green;
+            for (int i = 0; i < ownedMaterials.Count; i++)
+            {
+                Material mat = ownedMaterials[i];
+                if (mat == null) continue;
+                bool isFill = i < ownedMaterialIsFill.Count && ownedMaterialIsFill[i];
+                Color c = tint;
+                c.a = isFill ? floorFillAlpha : outlineAlpha;
+                if (mat.HasProperty(BaseColorId)) mat.SetColor(BaseColorId, c);
+                if (mat.HasProperty(ColorId)) mat.SetColor(ColorId, c);
+            }
         }
 
         public void ClearOverrides()
@@ -119,6 +148,7 @@ namespace Polymulator
                 if (ownedMaterials[i] != null) Destroy(ownedMaterials[i]);
             }
             ownedMaterials.Clear();
+            ownedMaterialIsFill.Clear();
 
             source = null;
             visible = false;
@@ -236,7 +266,13 @@ namespace Polymulator
                 probeTopY = rectPos.y + GridSettings.ToWorld(1.65f);
             }
 
+            if (gridSnapXZ && followMode != PlacementFollowMode.DirectlyUnderTarget)
+                probeXZ = SnapWorldXZToGridCell(probeXZ);
+
             Vector3 clampedXZ = WorldBounds.ClampInside(probeXZ, boundHalfX, boundHalfZ);
+            if (gridSnapXZ && followMode != PlacementFollowMode.DirectlyUnderTarget)
+                clampedXZ = SnapWorldXZToGridCell(clampedXZ);
+
             float surfaceY = SampleLandingSurfaceY(clampedXZ.x, clampedXZ.z, probeTopY, target);
             floorPoint = new Vector3(clampedXZ.x, surfaceY, clampedXZ.z);
         }
@@ -425,6 +461,7 @@ namespace Polymulator
 
             Material mat = CreateFlatMaterial(tint, alpha);
             ownedMaterials.Add(mat);
+            ownedMaterialIsFill.Add(alpha <= floorFillAlpha + 0.01f);
 
             MeshRenderer mr = go.AddComponent<MeshRenderer>();
             mr.sharedMaterial = mat;

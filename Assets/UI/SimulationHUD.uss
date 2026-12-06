@@ -27,6 +27,41 @@
     justify-content: center;
 }
 
+.mode-badge-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.mode-badge {
+    -unity-font-definition: url("/Assets/UI/Fonts/Font_AktBold.asset");
+    font-size: 12px;
+    color: #11111B;
+    background-color: #CBA6F7;
+    border-radius: 2px;
+    padding: 2px 8px;
+    letter-spacing: 0.7px;
+    margin-right: 6px;
+}
+
+.mode-badge--grid {
+    background-color: #74C7EC;
+}
+
+.creative-badge {
+    -unity-font-definition: url("/Assets/UI/Fonts/Font_AktBold.asset");
+    font-size: 12px;
+    color: #11111B;
+    background-color: #94E2D5;
+    border-radius: 2px;
+    padding: 2px 8px;
+    letter-spacing: 0.7px;
+}
+
+.creative-badge--hidden {
+    display: none;
+}
+
 .objective-line {
     -unity-font-definition: url("/Assets/UI/Fonts/Font_AktBold.asset");
     font-size: 17px;
@@ -62,7 +97,70 @@
     color: #CDD6F4;
 }
 
-/* Top-Right Contextual Object Card (Name + Weight + Rotation) */
+/* Top-Right Stack: Runtime Reserve Push Notice + Contextual Scan Card */
+.top-right-stack {
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.reserve-notice {
+    min-width: 280px;
+    max-width: 390px;
+    margin-bottom: 10px;
+    transition-property: opacity, translate;
+    transition-duration: 0.18s;
+}
+
+.reserve-notice--hidden {
+    display: none;
+    opacity: 0;
+    translate: 12px 0;
+}
+
+.reserve-content {
+    flex-direction: column;
+}
+
+.reserve-header-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.reserve-source-tag {
+    -unity-font-definition: url("/Assets/UI/Fonts/Font_AktBold.asset");
+    font-size: 12px;
+    color: #11111B;
+    background-color: #FAB387;
+    border-radius: 2px;
+    padding: 2px 7px;
+    letter-spacing: 0.8px;
+}
+
+.reserve-source-tag--urgent {
+    background-color: #F38BA8;
+}
+
+.reserve-clock-label {
+    -unity-font-definition: url("/Assets/UI/Fonts/Font_AktBold.asset");
+    font-size: 18px;
+    color: #FAB387;
+    letter-spacing: 0.8px;
+}
+
+.reserve-clock-label--urgent {
+    color: #F38BA8;
+}
+
+.reserve-message-label {
+    -unity-font-definition: url("/Assets/UI/Fonts/Font_AktMedium.asset");
+    font-size: 14px;
+    color: #CDD6F4;
+    white-space: normal;
+}
+
+/* Top-Right Contextual Object Card (Name + Weight + Facing + Fragility) */
 .target-card {
     min-width: 210px;
     max-width: 320px;
@@ -120,11 +218,149 @@
     -unity-text-align: middle-right;
 }
 
+.target-fragility-label {
+    -unity-font-definition: url("/Assets/UI/Fonts/Font_AktMedium.asset");
+    font-size: 13px;
+    color: #A6ADC8;
+    margin-top: 3px;
+    white-space: normal;
+    -unity-text-align: middle-right;
+}
+
 /* Bottom Row */
 .hud-bottom-row {
     flex-direction: row;
     justify-content: space-between;
     align-items: flex-end;
+}
+
+.bottom-left-stack {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.bottom-left-actions {
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+.logs-toggle-btn {
+    flex-direction: row;
+    align-items: center;
+    background-color: #1E1E2E;
+    border-color: #313244;
+    border-width: 3px;
+    border-radius: 0;
+    padding: 12px 14px;
+    margin-left: 10px;
+    transition-property: background-color, border-color;
+    transition-duration: 0.14s;
+}
+
+.logs-toggle-btn:hover {
+    background-color: #313244;
+    border-color: #74C7EC;
+}
+
+.logs-toggle-btn--open {
+    border-color: #74C7EC;
+    background-color: #181825;
+}
+
+.logs-toggle-label {
+    -unity-font-definition: url("/Assets/UI/Fonts/Font_AktSemiBold.asset");
+    font-size: 15px;
+    color: #CDD6F4;
+    margin-right: 10px;
+}
+
+/* Read-only Per-Session Activity Log Panel */
+.session-log-panel {
+    width: 472px;
+    max-height: 296px;
+    margin-bottom: 10px;
+    transition-property: opacity, translate;
+    transition-duration: 0.16s;
+}
+
+.session-log-panel--hidden {
+    display: none;
+    opacity: 0;
+    translate: 0 8px;
+}
+
+.session-log-content {
+    flex-direction: column;
+    width: 100%;
+    max-height: 266px;
+}
+
+.session-log-header-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom-color: #313244;
+    border-bottom-width: 1px;
+    padding-bottom: 7px;
+    margin-bottom: 8px;
+}
+
+.session-log-title {
+    -unity-font-definition: url("/Assets/UI/Fonts/Font_AktBold.asset");
+    font-size: 14px;
+    color: #CDD6F4;
+    letter-spacing: 0.6px;
+}
+
+.session-log-start {
+    -unity-font-definition: url("/Assets/UI/Fonts/Font_AktRegular.asset");
+    font-size: 12px;
+    color: #A6ADC8;
+}
+
+.session-log-scroll {
+    max-height: 215px;
+    width: 100%;
+}
+
+.session-log-list {
+    flex-direction: column;
+}
+
+.session-log-row {
+    flex-direction: row;
+    align-items: flex-start;
+    margin-bottom: 4px;
+}
+
+.session-log-time {
+    -unity-font-definition: url("/Assets/UI/Fonts/Font_AktRegular.asset");
+    font-size: 12px;
+    color: #7F849C;
+    margin-right: 6px;
+    flex-shrink: 0;
+}
+
+.session-log-tag {
+    -unity-font-definition: url("/Assets/UI/Fonts/Font_AktBold.asset");
+    font-size: 12px;
+    margin-right: 6px;
+    flex-shrink: 0;
+}
+
+.session-log-msg {
+    -unity-font-definition: url("/Assets/UI/Fonts/Font_AktRegular.asset");
+    font-size: 13px;
+    color: #CDD6F4;
+    white-space: normal;
+    flex-shrink: 1;
+}
+
+.session-log-empty {
+    -unity-font-definition: url("/Assets/UI/Fonts/Font_AktRegular.asset");
+    font-size: 13px;
+    color: #A6ADC8;
+    padding: 8px 0;
 }
 
 .controls-card {
@@ -226,6 +462,14 @@
     opacity: 0;
     translate: 0 10px;
     display: none;
+}
+
+.story-speaker {
+    -unity-font-definition: url("/Assets/UI/Fonts/Font_AktBold.asset");
+    font-size: 12px;
+    color: #74C7EC;
+    letter-spacing: 0.9px;
+    margin-bottom: 4px;
 }
 
 .story-text {
@@ -479,6 +723,14 @@
     margin-top: 2px;
 }
 
+.metric-audit-context {
+    -unity-font-definition: url("/Assets/UI/Fonts/Font_AktMedium.asset");
+    font-size: 13px;
+    color: #94E2D5;
+    margin-bottom: 8px;
+    white-space: normal;
+}
+
 .metric-concept-note {
     -unity-font-definition: url("/Assets/UI/Fonts/Font_AktRegular.asset");
     font-size: 14px;
@@ -521,11 +773,8 @@
     margin-bottom: 10px;
 }
 
-.ending-memories-tag {
-    -unity-font-definition: url("/Assets/UI/Fonts/Font_AktMedium.asset");
-    font-size: 14px;
-    color: #F2CDCD;
-    margin-top: 4px;
+.ending-epilogue-para--last {
+    margin-bottom: 0;
 }
 
 .pause-settings-panel {
@@ -724,6 +973,8 @@
 
 /* Reduced motion override toggled by SimulationSettings.ReduceMotion */
 .hud-root--reduce-motion .status-toast,
+.hud-root--reduce-motion .reserve-notice,
+.hud-root--reduce-motion .session-log-panel,
 .hud-root--reduce-motion .target-card,
 .hud-root--reduce-motion .controls-card,
 .hud-root--reduce-motion .story-feed,

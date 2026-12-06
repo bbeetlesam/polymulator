@@ -44,6 +44,14 @@ namespace Polymulator
         private Quaternion headRestLocalRot = Quaternion.identity;
         private Vector3 leftArmRestLocalPos;
         private Vector3 rightArmRestLocalPos;
+        private Vector3 leftArmRestScale = Vector3.one;
+        private Vector3 rightArmRestScale = Vector3.one;
+        private float leftArmRestLength;
+        private float rightArmRestLength;
+        private Quaternion currentLeftArmRot = Quaternion.identity;
+        private Quaternion currentRightArmRot = Quaternion.identity;
+        private float currentLeftArmReachScale = 1f;
+        private float currentRightArmReachScale = 1f;
         private float currentLeftArmPitch;
         private float currentRightArmPitch;
         private float currentLeftArmRoll;
@@ -199,9 +207,62 @@ namespace Polymulator
             }
 
             EnsureArticulatedArms();
-            if (leftArmPivot != null) leftArmRestLocalPos = leftArmPivot.localPosition;
-            if (rightArmPivot != null) rightArmRestLocalPos = rightArmPivot.localPosition;
+            if (leftArmPivot != null)
+            {
+                leftArmRestLocalPos = leftArmPivot.localPosition;
+                leftArmRestScale = leftArmPivot.localScale;
+                leftArmRestLength = MeasureArmReachLength(leftArmPivot);
+                currentLeftArmRot = leftArmPivot.localRotation;
+            }
+            if (rightArmPivot != null)
+            {
+                rightArmRestLocalPos = rightArmPivot.localPosition;
+                rightArmRestScale = rightArmPivot.localScale;
+                rightArmRestLength = MeasureArmReachLength(rightArmPivot);
+                currentRightArmRot = rightArmPivot.localRotation;
+            }
             airborneFrames = 0;
+        }
+
+        private static float MeasureArmReachLength(Transform armPivot)
+        {
+            float fallback = GridSettings.ToWorld(0.48f);
+            if (armPivot == null) return fallback;
+
+            MeshFilter[] filters = armPivot.GetComponentsInChildren<MeshFilter>(true);
+            float minY = 0f;
+            bool found = false;
+            Matrix4x4 invPivot = armPivot.worldToLocalMatrix;
+
+            for (int i = 0; i < filters.Length; i++)
+            {
+                MeshFilter mf = filters[i];
+                if (mf == null || mf.sharedMesh == null) continue;
+                Bounds b = mf.sharedMesh.bounds;
+                Matrix4x4 rel = invPivot * mf.transform.localToWorldMatrix;
+                Vector3 c = b.center;
+                Vector3 e = b.extents;
+
+                for (int sx = -1; sx <= 1; sx += 2)
+                {
+                    for (int sy = -1; sy <= 1; sy += 2)
+                    {
+                        for (int sz = -1; sz <= 1; sz += 2)
+                        {
+                            Vector3 p = rel.MultiplyPoint3x4(c + new Vector3(e.x * sx, e.y * sy, e.z * sz));
+                            if (p.y < minY)
+                            {
+                                minY = p.y;
+                                found = true;
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (!found) return fallback;
+            float measured = -minY - GridSettings.ToWorld(0.025f);
+            return Mathf.Clamp(measured, GridSettings.ToWorld(0.28f), GridSettings.ToWorld(0.95f));
         }
 
         /// <summary>
@@ -367,7 +428,11 @@ namespace Polymulator
             bool isGrounded = rectController == null || rectController.IsGrounded;
 
             // Landing squash when touching down onto floor or platform after genuine airtime
-            if (isGrounded)
+            if (SimulationInputLock.IsIntroLocked)
+            {
+                airborneFrames = 0;
+            }
+            else if (isGrounded)
             {
                 if (airborneFrames >= 2)
                     TriggerSquash(0.16f);
@@ -489,22 +554,144 @@ namespace Polymulator
             }
 
             float armBlend = 1f - Mathf.Exp(-armBlendSpeed * dt);
+            bool contactCarry = isCarrying && !isFusing && carryController.CarriedObject != null;
+            if (contactCarry)
+                goalLiftY = GridSettings.ToWorld(0.11f);
+
             currentLeftArmPitch = Mathf.Lerp(currentLeftArmPitch, goalLeftPitch, armBlend);
             currentRightArmPitch = Mathf.Lerp(currentRightArmPitch, goalRightPitch, armBlend);
             currentLeftArmRoll = Mathf.Lerp(currentLeftArmRoll, goalLeftRoll, armBlend);
             currentRightArmRoll = Mathf.Lerp(currentRightArmRoll, goalRightRoll, armBlend);
             currentArmLiftY = Mathf.Lerp(currentArmLiftY, goalLiftY, armBlend);
 
+            if (contactCarry)
+            {
+                ApplyCarryContactArms(carryController.CarriedObject, armBlend);
+                return;
+            }
+
+            Quaternion leftTargetRot = Quaternion.Euler(currentLeftArmPitch, 0f, currentLeftArmRoll);
+            Quaternion rightTargetRot = Quaternion.Euler(currentRightArmPitch, 0f, currentRightArmRoll);
+            currentLeftArmRot = Quaternion.Slerp(currentLeftArmRot, leftTargetRot, armBlend);
+            currentRightArmRot = Quaternion.Slerp(currentRightArmRot, rightTargetRot, armBlend);
+            currentLeftArmReachScale = Mathf.Lerp(currentLeftArmReachScale, 1f, armBlend);
+            currentRightArmReachScale = Mathf.Lerp(currentRightArmReachScale, 1f, armBlend);
+
             if (leftArmPivot != null)
             {
                 leftArmPivot.localPosition = leftArmRestLocalPos + Vector3.up * currentArmLiftY;
-                leftArmPivot.localRotation = Quaternion.Euler(currentLeftArmPitch, 0f, currentLeftArmRoll);
+                leftArmPivot.localRotation = currentLeftArmRot;
+                leftArmPivot.localScale = new Vector3(
+                    leftArmRestScale.x,
+                    leftArmRestScale.y * currentLeftArmReachScale,
+                    leftArmRestScale.z);
             }
             if (rightArmPivot != null)
             {
                 rightArmPivot.localPosition = rightArmRestLocalPos + Vector3.up * currentArmLiftY;
-                rightArmPivot.localRotation = Quaternion.Euler(currentRightArmPitch, 0f, currentRightArmRoll);
+                rightArmPivot.localRotation = currentRightArmRot;
+                rightArmPivot.localScale = new Vector3(
+                    rightArmRestScale.x,
+                    rightArmRestScale.y * currentRightArmReachScale,
+                    rightArmRestScale.z);
             }
+        }
+
+        private void ApplyCarryContactArms(InteractableObject carriedObj, float armBlend)
+        {
+            float halfX = GridSettings.ToWorld(0.45f);
+            float halfY = GridSettings.ToWorld(0.45f);
+
+            if (carriedObj.TryGetLocalFootprint(out Vector3 localSize))
+            {
+                Vector3 objRight = visualRoot.InverseTransformDirection(carriedObj.transform.right);
+                Vector3 objUp = visualRoot.InverseTransformDirection(carriedObj.transform.up);
+                Vector3 objFwd = visualRoot.InverseTransformDirection(carriedObj.transform.forward);
+                Vector3 half = localSize * 0.5f;
+
+                halfX = Mathf.Abs(objRight.x) * half.x + Mathf.Abs(objUp.x) * half.y + Mathf.Abs(objFwd.x) * half.z;
+                halfY = Mathf.Abs(objRight.y) * half.x + Mathf.Abs(objUp.y) * half.y + Mathf.Abs(objFwd.y) * half.z;
+            }
+            else if (carriedObj.TryGetHalfExtents(out Vector3 extents))
+            {
+                halfX = extents.x;
+                halfY = extents.y;
+            }
+
+            Vector3 centerLocal = visualRoot.InverseTransformPoint(carriedObj.transform.position);
+            float bottomY = centerLocal.y - halfY;
+            float maxComfortableSpan = GridSettings.ToWorld(0.54f);
+            float gripX;
+            float gripY;
+
+            if (halfX > maxComfortableSpan)
+            {
+                gripX = GridSettings.ToWorld(0.48f);
+                gripY = bottomY + GridSettings.ToWorld(0.015f);
+            }
+            else
+            {
+                float insetY = Mathf.Clamp(halfY * 0.24f, GridSettings.ToWorld(0.04f), GridSettings.ToWorld(0.14f));
+                gripY = bottomY + insetY;
+                gripX = Mathf.Clamp(halfX * 0.94f, GridSettings.ToWorld(0.18f), maxComfortableSpan);
+
+                if (!carriedObj.isFusedComposite && carriedObj.GetComponent<SphereCollider>() != null)
+                {
+                    float dy = Mathf.Max(0f, halfY - insetY);
+                    float sphereSpan = Mathf.Sqrt(Mathf.Max(0.0025f, halfX * halfX - dy * dy));
+                    gripX = Mathf.Clamp(sphereSpan * 0.96f, GridSettings.ToWorld(0.16f), maxComfortableSpan);
+                }
+            }
+
+            ApplySingleCarryArm(
+                leftArmPivot, leftArmRestLocalPos, leftArmRestScale, leftArmRestLength,
+                new Vector3(centerLocal.x - gripX, gripY, centerLocal.z), -1f, armBlend,
+                ref currentLeftArmRot, ref currentLeftArmReachScale);
+
+            ApplySingleCarryArm(
+                rightArmPivot, rightArmRestLocalPos, rightArmRestScale, rightArmRestLength,
+                new Vector3(centerLocal.x + gripX, gripY, centerLocal.z), 1f, armBlend,
+                ref currentRightArmRot, ref currentRightArmReachScale);
+        }
+
+        private void ApplySingleCarryArm(
+            Transform armPivot,
+            Vector3 restLocalPos,
+            Vector3 restScale,
+            float restLength,
+            Vector3 targetLocal,
+            float sideSign,
+            float armBlend,
+            ref Quaternion currentRot,
+            ref float currentReachScale)
+        {
+            if (armPivot == null) return;
+
+            Vector3 shoulderLocal = restLocalPos + Vector3.up * currentArmLiftY;
+            Vector3 toTarget = targetLocal - shoulderLocal;
+            float dist = toTarget.magnitude;
+            if (dist < 0.001f) return;
+
+            Vector3 dir = toTarget / dist;
+            Vector3 armUp = -dir;
+            Vector3 armForward = Vector3.ProjectOnPlane(Vector3.back, armUp);
+            if (armForward.sqrMagnitude < 0.0001f)
+                armForward = Vector3.ProjectOnPlane(Vector3.right, armUp);
+
+            Quaternion targetRot = Quaternion.LookRotation(armForward.normalized, armUp);
+            if (Mathf.Abs(armPitchImpulse) > 0.05f || Mathf.Abs(armRollImpulse) > 0.05f)
+                targetRot *= Quaternion.Euler(armPitchImpulse * 0.3f, 0f, -sideSign * armRollImpulse * 0.2f);
+
+            float goalReach = Mathf.Clamp(dist / Mathf.Max(0.05f, restLength), 0.90f, 1.32f);
+            currentRot = Quaternion.Slerp(currentRot, targetRot, armBlend);
+            currentReachScale = Mathf.Lerp(currentReachScale, goalReach, armBlend);
+
+            armPivot.localPosition = shoulderLocal;
+            armPivot.localRotation = currentRot;
+            armPivot.localScale = new Vector3(
+                restScale.x,
+                restScale.y * currentReachScale,
+                restScale.z);
         }
     }
 }

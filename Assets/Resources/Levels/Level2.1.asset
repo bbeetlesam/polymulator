@@ -12,28 +12,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2763873eddf04f878f13270a059f332a, type: 3}
   m_Name: Level2.1
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LevelInfo
-  levelTitle: Tangga Rusun Matahari
+  levelTitle: Elevated Load Transfer
   chapterSubtitle: CHAPTER 2
-  districtLabel: RUSUN MATAHARI // L1
+  districtLabel: CHAMBER 04
   parActions: 8
-  requireFacingAngle: 0
-  requiredFacingYaw: 0
-  fragmentTitle: Jemuran Lantai Dua
-  triggerGlitchOnClear: 0
-  playPianoOnClear: 0
+  chamberMode: 0
+  isSandboxChamber: 0
+  sandboxProfile: 0
+  isTutorialChamber: 0
+  allowRotation: 1
+  allowThrowInGrid: 0
   allowPartition: 0
   allowFusion: 0
+  requireFacingAngle: 0
+  requiredFacingYaw: 0
+  triggerGlitchOnClear: 0
+  playChimeOnClear: 0
+  enableRuntimeReserve: 0
+  runtimeReserveSeconds: 90
   openingDialogue:
-  - speaker: VELA
-    text: Pelat pemicu jembatan berada di atas balkon kiri!
-  - speaker: TEPI
-    text: Tekan [TAB] untuk beralih ke Mode Fleksibel agar Rect bisa melompat dan
-      memakai telekinesis [F].
+  - speaker: SIM
+    text: Imported housing-block elevation geometry loaded. Freeform placement active.
+  - speaker: SIM
+    text: Carry LOAD-01 up the west stairs onto PLATE-BALCONY so the east crossing stabilizes.
   clearDialogue:
-  - speaker: NARA
-    text: Pelan-pelan, bangunan lama ini mulai merespons langkah kita lagi.
+  - speaker: SIM
+    text: Good footing on the upper tier. That stair structure took real wear before it was scanned.
   hints:
-  - Tekan [TAB] untuk mengganti mode gerak ke Mode Fleksibel (warna ungu).
-  - Angkat BEBAN-UNGU lewat tangga balkon kiri, atau arahkan ke BEBAN-UNGU dan tekan
-    [F] untuk mengangkatnya dengan telekinesis ke PAD-BALKON.
-  - Setelah jembatan kanan aktif, bawa CORE-01 naik ke Dek Anchor.
+  - Pick up LOAD-01 with [E] and walk up the south stairs onto the west balcony.
+  - Place LOAD-01 on PLATE-BALCONY to activate the east energy bridge.
+  - Bring CORE-01 up the east bridge to ANCHOR-01.

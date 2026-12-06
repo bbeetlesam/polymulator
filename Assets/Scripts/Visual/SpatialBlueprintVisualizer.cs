@@ -63,6 +63,7 @@ namespace Polymulator
 
         private void Update()
         {
+            if (SimulationInputLock.IsGameplayBlocked) return;
             Keyboard keyboard = Keyboard.current;
             if (keyboard != null && keyboard.vKey.wasPressedThisFrame && Time.timeScale > 0f)
                 ToggleBlueprint();

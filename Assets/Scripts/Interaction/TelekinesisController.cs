@@ -277,7 +277,7 @@ namespace Polymulator
 
         private void Update()
         {
-            if (Time.timeScale <= 0f || tethered == null || tetheredBody == null) return;
+            if (Time.timeScale <= 0f || SimulationInputLock.IsGameplayBlocked || tethered == null || tetheredBody == null) return;
 
             Keyboard keyboard = Keyboard.current;
             Mouse mouse = Mouse.current;

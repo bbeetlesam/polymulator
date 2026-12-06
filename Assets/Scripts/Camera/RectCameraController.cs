@@ -25,8 +25,8 @@ namespace Polymulator
         public float focusHeight = 0f;
 
         [Header("Spawn Arrival Zoom")]
-        public bool introZoomOnStart = true;
-        public bool introStartBehindRect = true;
+        public bool introZoomOnStart = false;
+        public bool introStartBehindRect = false;
         [Range(5f, 40f)] public float introStartPitch = 22f;
         [Min(1.5f)] public float introStartDistance = 5.6f;
         [Min(0.4f)] public float introStartHeight = 3.0f;
@@ -91,7 +91,9 @@ namespace Polymulator
             carryController = Object.FindFirstObjectByType<ObjectCarryController>();
             telekinesisController = Object.FindFirstObjectByType<TelekinesisController>();
 
-            if (introZoomOnStart && !SimulationSettings.ReduceMotion)
+            bool hasSpawnLift = target != null && target.GetComponent<ChamberSpawnLiftIntro>() != null;
+
+            if (introZoomOnStart && !hasSpawnLift && !SimulationSettings.ReduceMotion)
             {
                 introZoomActive = true;
                 introElapsed = 0f;
@@ -121,7 +123,7 @@ namespace Polymulator
                 CurrentActivePitch = pitch;
             }
 
-            if (target != null)
+            if (target != null && !hasSpawnLift)
                 SimulationVFX.PlaySpawnAperture(target.position, PaletteSettings.Sapphire);
         }
 
@@ -198,7 +200,7 @@ namespace Polymulator
 
         private void HandleOrbitAndZoomInput()
         {
-            if (Time.timeScale <= 0f) return;
+            if (Time.timeScale <= 0f || SimulationInputLock.IsGameplayBlocked) return;
 
             Mouse mouse = Mouse.current;
             Keyboard keyboard = Keyboard.current;

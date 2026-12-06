@@ -12,33 +12,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2763873eddf04f878f13270a059f332a, type: 3}
   m_Name: SandboxMode
   m_EditorClassIdentifier: Assembly-CSharp::Polymulator.LevelInfo
-  levelTitle: 'Ruang Showcase: Semua Mekanik'
+  levelTitle: Sandbox Mode
   chapterSubtitle: SANDBOX
-  districtLabel: SANDBOX & DEMO
+  districtLabel: CREATIVE SANDBOX
   parActions: 8
-  requireFacingAngle: 1
-  requiredFacingYaw: 0
-  fragmentTitle: Arsip Demo POLYMULATOR
-  triggerGlitchOnClear: 0
-  playPianoOnClear: 0
+  chamberMode: 0
+  isSandboxChamber: 1
+  sandboxProfile: 1
+  isTutorialChamber: 0
+  allowRotation: 1
+  allowThrowInGrid: 1
   allowPartition: 1
   allowFusion: 1
+  requireFacingAngle: 1
+  requiredFacingYaw: 0
+  triggerGlitchOnClear: 0
+  playChimeOnClear: 0
+  enableRuntimeReserve: 0
+  runtimeReserveSeconds: 90
   openingDialogue:
-  - speaker: TIM 8
-    text: Selamat datang di Ruang Showcase! Semua mekanik siap diuji dengan pratinjau
-      laser Partition & tautan Fusion.
-  - speaker: RECT
-    text: "Kiri: uji Partition [1] & sumbu potong [3]  \u2022  Kanan: uji Fusion
-      [2] objek Kubus+Prisma  \u2022  Tengah: Rotasi [R] CORE-01."
+  - speaker: SYSTEM
+    text: 'Creative Sandbox profile active. All manipulation tools enabled: Carry [E], Telekinesis [F], Rotation [R], Partition [1]/[3], Fusion [2], Blueprint [V], and Logs [L].'
   clearDialogue:
-  - speaker: TIM 8
-    text: Demo Showcase selesai! Semua sistem mekanik dan audio-visual terverifikasi
-      berfungsi.
+  - speaker: SYSTEM
+    text: Sandbox test sequence complete. No certification score is recorded outside campaign chambers.
   hints:
-  - 'KIRI (Partition [1] + [3]): Dekati DEMO-PARTITION (2.4 t) untuk melihat bidang
-    potong laser oranye. Tekan [3] untuk mengganti sumbu potong, lalu [1] untuk membelah
-    jadi 2 x 1.2 t.'
-  - 'KANAN (Fusion Hibrid [2] + [TAB]/[F]): Dekatkan Kubus DEMO-FUSE-A & Prisma DEMO-FUSE-B,
-    tekan [2] untuk menggabung dua bentuk berbeda jadi 2.4 t, lalu naikkan ke PAD-FUSE-ATAS.'
-  - "TENGAH (Rotasi [R]): Ambil CORE-01, tekan [R] tiga kali sampai 0\xB0 (Utara),
-    lalu pasang ke ANCHOR-01 di puncak."
+  - 'Left side: test Partition [1] and Cut Axis [3] on DEMO-PARTITION (2.4 t).'
+  - 'Right side: test Fusion [2] on cubes, cylinders, and spheres, or aim and press [F] for Creative Telekinesis.'
+  - 'Sandbox stays on Freeform placement: objects move continuously on X, Y, and Z. There is no Grid mode here.'

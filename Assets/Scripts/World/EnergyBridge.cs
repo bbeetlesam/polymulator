@@ -23,6 +23,7 @@ namespace Polymulator
         private float[] baseCenterYs;
 
         public bool IsPowered => isPowered;
+        public event System.Action<EnergyBridge, bool> OnStateChanged;
 
         private void Awake()
         {
@@ -90,6 +91,7 @@ namespace Polymulator
 
         public void SetPowered(bool powered, bool instant)
         {
+            bool prevPowered = isPowered;
             isPowered = powered;
             if (stepColliders != null)
             {
@@ -115,9 +117,12 @@ namespace Polymulator
                 powerBlend = powered ? 1f : 0f;
                 ApplyScale(powerBlend);
             }
-            else if (powered)
+            else
             {
-                SimulationVFX.Burst(transform.position + Vector3.up * 0.4f, PaletteSettings.Teal, 18, 2.4f);
+                if (powered != prevPowered)
+                    OnStateChanged?.Invoke(this, powered);
+                if (powered)
+                    SimulationVFX.Burst(transform.position + Vector3.up * 0.4f, PaletteSettings.Teal, 18, 2.4f);
             }
         }
 

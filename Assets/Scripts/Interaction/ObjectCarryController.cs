@@ -6,8 +6,10 @@ namespace Polymulator
     {
         [Header("Carry Anchor (grid units)")]
         public Transform carryAnchor;
-        [Tooltip("Height of the carried object's centre above Rect's feet. Rect is 1 grid unit tall, so 1.7 clears the head.")]
-        public float fallbackCarryHeight = 1.7f;
+        [Tooltip("Fallback height of the carried object's centre above Rect's feet.")]
+        public float fallbackCarryHeight = 1.56f;
+        [Tooltip("Bottom clearance above Rect's feet so carried objects rest directly in Rect's raised hands.")]
+        public float carryBottomClearance = 1.10f;
         [Tooltip("Horizontal offset from Rect. Zero keeps the object directly overhead rather than in front.")]
         public float fallbackCarryForward = 0f;
 
@@ -30,6 +32,7 @@ namespace Polymulator
         private float yawAnimStart;
         private float yawAnimTarget;
         private float yawAnimElapsed = 1f;
+        private float lastRotateStepAt = -10f;
 
         private const int ThrowArcSteps = 24;
         private const float ThrowArcTimeStep = 0.055f;
@@ -114,14 +117,18 @@ namespace Polymulator
             visualYawDegrees = heldYawDegrees;
             yawAnimElapsed = 1f;
 
-            targetBody.linearVelocity = Vector3.zero;
-            targetBody.angularVelocity = Vector3.zero;
+            if (!targetBody.isKinematic)
+            {
+                targetBody.linearVelocity = Vector3.zero;
+                targetBody.angularVelocity = Vector3.zero;
+            }
             targetBody.isKinematic = true;
             targetBody.detectCollisions = false;
             targetBody.interpolation = RigidbodyInterpolation.None;
             target.SetCollidersEnabled(false);
             target.SetHighlight(false, false);
 
+            carryAnchor.localPosition = ComputeCarryAnchorLocalPosition(target);
             target.transform.SetParent(carryAnchor, true);
             target.transform.localPosition = Vector3.zero;
             target.transform.rotation = Quaternion.Euler(0f, heldYawDegrees, 0f);
@@ -134,18 +141,20 @@ namespace Polymulator
 
             if (placementGhost != null)
             {
+                bool isGrid = modeController != null && modeController.IsGridMode;
                 placementGhost.ClearOverrides();
                 placementGhost.SetFollowMode(PlacementFollowMode.DropInFrontOfRect);
+                placementGhost.SetGridSnapEnabled(isGrid);
                 placementGhost.forwardDistance = defaultDropDistance;
                 placementGhost.SetTargetRotation(Quaternion.Euler(0f, heldYawDegrees, 0f));
-                placementGhost.SetAccentOverride(PaletteSettings.Green);
+                placementGhost.SetAccentOverride(isGrid ? PaletteSettings.Sapphire : PaletteSettings.Green);
                 placementGhost.Show(target);
             }
             OnPickedUp?.Invoke(target);
             return true;
         }
 
-        /// <summary>Rotates the carried object by a crisp 90° yaw increment (Limited Mode Rotasi).</summary>
+        /// <summary>Rotates the carried object by a crisp 90-degree yaw increment.</summary>
         public bool TryRotateStep(float stepDegrees = 90f)
         {
             if (carried == null || !carried.canRotate) return false;
@@ -154,6 +163,7 @@ namespace Polymulator
             heldYawDegrees = Mathf.Repeat(heldYawDegrees + stepDegrees, 360f);
             yawAnimTarget = yawAnimStart + stepDegrees;
             yawAnimElapsed = 0f;
+            lastRotateStepAt = Time.unscaledTime;
 
             if (placementGhost != null)
                 placementGhost.SetTargetRotation(Quaternion.Euler(0f, heldYawDegrees, 0f));
@@ -164,6 +174,19 @@ namespace Polymulator
             SimulationAudio.PlayRotate(carried.transform.position);
             OnRotated?.Invoke(carried, heldYawDegrees);
             return true;
+        }
+
+        /// <summary>Continuous smooth yaw spin in Freeform mode while holding [R].</summary>
+        public void ApplyContinuousRotation(float deltaTime, float degreesPerSecond = 120f)
+        {
+            if (carried == null || !carried.canRotate) return;
+            if (Time.unscaledTime - lastRotateStepAt < 0.20f) return;
+
+            heldYawDegrees = Mathf.Repeat(heldYawDegrees + degreesPerSecond * deltaTime, 360f);
+            visualYawDegrees = heldYawDegrees;
+            yawAnimElapsed = 1f;
+            if (placementGhost != null)
+                placementGhost.SetTargetRotation(Quaternion.Euler(0f, heldYawDegrees, 0f));
         }
 
         /// <summary>Adjusts the Limited forward placement distance (Translasi fine control).</summary>
@@ -213,6 +236,9 @@ namespace Polymulator
                 body.angularVelocity = transform.right * 1.4f;
                 body.WakeUp();
             }
+
+            if (modeController != null && modeController.IsGridMode)
+                thrown.ArmGridLandingSnap();
 
             thrown.TriggerPulse(0.16f, 0.22f);
             RectVisualRig.NotifyThrowWhip(transform);
@@ -281,6 +307,7 @@ namespace Polymulator
             originalParent = null;
             dropping.transform.position = destination;
             dropping.transform.rotation = targetDropRotation;
+            dropping.GrantDamageGrace(0.35f);
             dropping.SetCollidersEnabled(true);
 
             Rigidbody body = dropping.Body;
@@ -319,6 +346,38 @@ namespace Polymulator
             Vector3 position = transform.position + transform.forward * GridSettings.ToWorld(defaultDropDistance);
             position.y = halfExtents.y + GridSettings.ToWorld(0.02f);
             return WorldBounds.ClampInside(position, halfExtents.x, halfExtents.z);
+        }
+
+        /// <summary>Synchronizes held rotation, floor footprint snapping, and throw arc on live Freeform/Grid switches.</summary>
+        public void OnPlacementModeChanged(bool isGrid)
+        {
+            if (carried == null)
+            {
+                HideThrowPreview();
+                return;
+            }
+
+            if (isGrid)
+            {
+                heldYawDegrees = SnapRightAngle(heldYawDegrees);
+                visualYawDegrees = heldYawDegrees;
+                yawAnimElapsed = 1f;
+                carried.transform.rotation = Quaternion.Euler(0f, heldYawDegrees, 0f);
+            }
+
+            if (placementGhost != null && placementGhost.Visible)
+            {
+                placementGhost.SetGridSnapEnabled(isGrid);
+                placementGhost.SetTargetRotation(Quaternion.Euler(0f, heldYawDegrees, 0f));
+                placementGhost.SetAccentOverride(isGrid ? PaletteSettings.Sapphire : PaletteSettings.Green);
+                placementGhost.SyncNow();
+            }
+
+            bool showThrowArc = (modeController == null || modeController.CanUseThrow) &&
+                                carried.canThrow &&
+                                !SimulationInputLock.IsGameplayBlocked;
+            if (!showThrowArc)
+                HideThrowPreview();
         }
 
         /// <summary>Immediate release returning the released object for Partition/Fusion replacement.</summary>
@@ -361,18 +420,44 @@ namespace Polymulator
             }
 
             if (placementGhost != null) placementGhost.Hide();
+            RectVisualRig.NotifyCarryAction(transform, false);
         }
 
         /// <summary>
         /// Re-anchors the held object each frame, keeps it inside bounds, and renders
         /// the ballistic Throw Trajectory Arc preview in Limited Mode.
         /// </summary>
+        private Vector3 ComputeCarryAnchorLocalPosition(InteractableObject target)
+        {
+            float halfY = GridSettings.ToWorld(0.45f);
+            if (target != null)
+            {
+                if (target.TryGetLocalFootprint(out Vector3 localSize))
+                    halfY = localSize.y * 0.5f;
+                else if (target.TryGetHalfExtents(out Vector3 extents))
+                    halfY = extents.y;
+            }
+
+            float targetY = Mathf.Clamp(
+                GridSettings.ToWorld(carryBottomClearance) + halfY,
+                GridSettings.ToWorld(1.24f),
+                GridSettings.ToWorld(2.25f));
+            return new Vector3(0f, targetY, GridSettings.ToWorld(fallbackCarryForward));
+        }
+
         private void LateUpdate()
         {
             if (carried == null)
             {
                 HideThrowPreview();
                 return;
+            }
+
+            if (carryAnchor != null)
+            {
+                Vector3 desiredAnchor = ComputeCarryAnchorLocalPosition(carried);
+                float anchorBlend = 1f - Mathf.Exp(-18f * Time.deltaTime);
+                carryAnchor.localPosition = Vector3.Lerp(carryAnchor.localPosition, desiredAnchor, anchorBlend);
             }
 
             carried.transform.localPosition = Vector3.zero;
@@ -397,12 +482,19 @@ namespace Polymulator
 
             if (placementGhost != null && placementGhost.Visible)
             {
+                bool isGrid = modeController != null && modeController.IsGridMode;
+                placementGhost.SetGridSnapEnabled(isGrid);
                 placementGhost.SetTargetRotation(Quaternion.Euler(0f, visualYawDegrees, 0f));
                 placementGhost.SyncNow();
             }
 
-            // Focus on a single clean 2D floor footprint indicator while carrying (Throw [F]/LMB stays active).
-            HideThrowPreview();
+            bool showThrowArc = (modeController == null || modeController.CanUseThrow) &&
+                                carried.canThrow &&
+                                !SimulationInputLock.IsGameplayBlocked;
+            if (showThrowArc)
+                UpdateThrowPreview();
+            else
+                HideThrowPreview();
         }
 
         private void EnsureThrowPreviewVisuals()
