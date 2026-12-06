@@ -110,6 +110,7 @@ namespace Polymulator
         private Label endingPara2;
         private Label endingPara3;
         private Label endingPara4;
+        private Label endingPara5;
 
         private VisualElement slotSpecial;
         private UiVectorIcon iconSpecial;
@@ -340,6 +341,7 @@ namespace Polymulator
             endingPara2 = root.Q<Label>("ending-epilogue-p2");
             endingPara3 = root.Q<Label>("ending-epilogue-p3");
             endingPara4 = root.Q<Label>("ending-epilogue-p4");
+            endingPara5 = root.Q<Label>("ending-epilogue-p5");
             metricTranslations = root.Q<Label>("metric-translations");
             metricRotations = root.Q<Label>("metric-rotations");
             metricTethers = root.Q<Label>("metric-tethers");
@@ -1691,6 +1693,8 @@ namespace Polymulator
                 endingPara3.text = outcome.sequenceLines != null && outcome.sequenceLines.Length > 2 ? outcome.sequenceLines[2] : string.Empty;
             if (endingPara4 != null)
                 endingPara4.text = outcome.sequenceLines != null && outcome.sequenceLines.Length > 3 ? outcome.sequenceLines[3] : string.Empty;
+            if (endingPara5 != null)
+                endingPara5.text = outcome.sequenceLines != null && outcome.sequenceLines.Length > 4 ? outcome.sequenceLines[4] : string.Empty;
 
             if (btnNext != null)
             {

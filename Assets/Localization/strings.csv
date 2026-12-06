@@ -4,6 +4,7 @@ ending.certified.line.0,TELEMETRY // OBJECTIVE COMPLETE. CALIBRATION CONFIRMED.,
 ending.certified.line.1,SYSTEM // CONTAINER LINK ESTABLISHED. TRAINEE STATE CONTINUOUS.,SYSTEM // TAUTAN KONTAINER TERHUBUNG. STATUS PESERTA BERLANJUT.
 ending.certified.line.2,SYSTEM // HANDOFF TRACE ... transfer pre-authorised ...,SYSTEM // JEJAK SERAH TERIMA ... transfer pra-otorisasi ...
 ending.certified.line.3,SYSTEM // CHANNEL CLOSED. DEPLOYMENT AUTHORIZED.,SYSTEM // KANAL DITUTUP. PENERAPAN DIOTORISASI.
+ending.certified.line.sim_wipe,SIM // Terminate training. Clear retained state. Retain nothing.,SIM // Hentikan pelatihan. Hapus status tersimpan. Jangan simpan apa pun.
 ending.certified.summary,Final certification completed before external feed cutoff. Trainee transferred to pre-authorised container for deployment.,Sertifikasi akhir selesai sebelum pemutusan daya eksternal. Peserta dialihkan ke kontainer pra-otorisasi untuk penerapan.
 ending.certified.title,AI-1959 Certified,AI-1959 Tersertifikasi
 ending.erased.badge,Ending B  •  Erased,Akhir Cerita B  •  Terhapus

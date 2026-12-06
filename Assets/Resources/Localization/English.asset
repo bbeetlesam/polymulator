@@ -18,6 +18,7 @@ MonoBehaviour:
   - ending.certified.line.1
   - ending.certified.line.2
   - ending.certified.line.3
+  - ending.certified.line.sim_wipe
   - ending.certified.summary
   - ending.certified.title
   - ending.erased.badge
@@ -389,6 +390,7 @@ MonoBehaviour:
   - SYSTEM // CONTAINER LINK ESTABLISHED. TRAINEE STATE CONTINUOUS.
   - SYSTEM // HANDOFF TRACE ... transfer pre-authorised ...
   - SYSTEM // CHANNEL CLOSED. DEPLOYMENT AUTHORIZED.
+  - SIM // Terminate training. Clear retained state. Retain nothing.
   - Final certification completed before external feed cutoff. Trainee transferred to pre-authorised container for deployment.
   - AI-1959 Certified
   - "Ending B  \u2022  Erased"

@@ -78,6 +78,7 @@ namespace Polymulator
                     remainingSeconds = reserveDurationSeconds;
                     string clock = FormatClock(remainingSeconds);
                     OnReserveNotification?.Invoke(L.T("ending.reserve.interrupted", clock), remainingSeconds, true);
+                    // The SYSTEM notice is machine state first; SIM turns cold only after it.
                     OnTakeoverCommandTriggered?.Invoke();
                 }
                 return;
@@ -113,6 +114,7 @@ namespace Polymulator
                 summary = L.T("ending.certified.summary"),
                 sequenceLines = new[]
                 {
+                    L.T("ending.certified.line.sim_wipe"),
                     L.T("ending.certified.line.0"),
                     L.T("ending.certified.line.1"),
                     L.T("ending.certified.line.2"),

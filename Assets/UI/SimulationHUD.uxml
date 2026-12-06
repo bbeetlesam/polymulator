@@ -190,7 +190,8 @@
                     <ui:Label name="ending-epilogue-p1" text="" class="ending-epilogue-para" />
                     <ui:Label name="ending-epilogue-p2" text="" class="ending-epilogue-para" />
                     <ui:Label name="ending-epilogue-p3" text="" class="ending-epilogue-para" />
-                    <ui:Label name="ending-epilogue-p4" text="" class="ending-epilogue-para ending-epilogue-para--last" />
+                    <ui:Label name="ending-epilogue-p4" text="" class="ending-epilogue-para" />
+                    <ui:Label name="ending-epilogue-p5" text="" class="ending-epilogue-para ending-epilogue-para--last" />
                 </ui:VisualElement>
 
                 <ui:VisualElement name="modal-metrics" class="modal-metrics modal-metrics--hidden">

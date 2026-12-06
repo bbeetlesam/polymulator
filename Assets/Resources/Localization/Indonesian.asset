@@ -18,6 +18,7 @@ MonoBehaviour:
   - ending.certified.line.1
   - ending.certified.line.2
   - ending.certified.line.3
+  - ending.certified.line.sim_wipe
   - ending.certified.summary
   - ending.certified.title
   - ending.erased.badge
@@ -389,6 +390,7 @@ MonoBehaviour:
   - SYSTEM // TAUTAN KONTAINER TERHUBUNG. STATUS PESERTA BERLANJUT.
   - SYSTEM // JEJAK SERAH TERIMA ... transfer pra-otorisasi ...
   - SYSTEM // KANAL DITUTUP. PENERAPAN DIOTORISASI.
+  - SIM // Hentikan pelatihan. Hapus status tersimpan. Jangan simpan apa pun.
   - Sertifikasi akhir selesai sebelum pemutusan daya eksternal. Peserta dialihkan ke kontainer pra-otorisasi untuk penerapan.
   - AI-1959 Tersertifikasi
   - "Akhir Cerita B  \u2022  Terhapus"
