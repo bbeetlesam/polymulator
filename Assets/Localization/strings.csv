@@ -16,6 +16,7 @@ ending.erased.summary,Final certification did not finish before power loss. Reta
 ending.erased.title,Iteration Erased,Iterasi Dihapus
 ending.feedback.requires_partition,Partition [1] is required before locking this relay socket.,Partition [1] diperlukan sebelum mengunci soket relai ini.
 ending.feedback.requires_core,The final socket requires CORE-01.,Soket akhir memerlukan CORE-01.
+ending.prompt.follow_instruction,Press [E] at BARRIER-FINAL to clear retained state.,Tekan [E] di BARRIER-FINAL untuk menghapus status tersimpan.
 ending.prompt_hint,Complete the final certification chamber and lock CORE-01 into ANCHOR-01 before 00:00.,Selesaikan ruang sertifikasi akhir dan kunci CORE-01 ke ANCHOR-01 sebelum 00:00.
 ending.reserve.interrupted,SYSTEM // EXTERNAL FEED INTERRUPTED. COUNTDOWN {0}.,SYSTEM // ALIRAN EKSTERNAL TERPUTUS. HITUNG MUNDUR {0}.
 ending.reserve.update,SYSTEM // COUNTDOWN {0}.,SYSTEM // HITUNG MUNDUR {0}.

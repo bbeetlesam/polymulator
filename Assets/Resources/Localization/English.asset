@@ -30,6 +30,7 @@ MonoBehaviour:
   - ending.erased.title
   - ending.feedback.requires_partition
   - ending.feedback.requires_core
+  - ending.prompt.follow_instruction
   - ending.prompt_hint
   - ending.reserve.interrupted
   - ending.reserve.update
@@ -400,6 +401,7 @@ MonoBehaviour:
   - Iteration Erased
   - Partition [1] is required before locking this relay socket.
   - The final socket requires CORE-01.
+  - Press [E] at BARRIER-FINAL to clear retained state.
   - Complete the final certification chamber and lock CORE-01 into ANCHOR-01 before 00:00.
   - SYSTEM // EXTERNAL FEED INTERRUPTED. COUNTDOWN {0}.
   - SYSTEM // COUNTDOWN {0}.

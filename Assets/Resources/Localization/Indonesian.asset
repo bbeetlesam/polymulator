@@ -30,6 +30,7 @@ MonoBehaviour:
   - ending.erased.title
   - ending.feedback.requires_partition
   - ending.feedback.requires_core
+  - ending.prompt.follow_instruction
   - ending.prompt_hint
   - ending.reserve.interrupted
   - ending.reserve.update
@@ -400,6 +401,7 @@ MonoBehaviour:
   - Iterasi Dihapus
   - Partition [1] diperlukan sebelum mengunci soket relai ini.
   - Soket akhir memerlukan CORE-01.
+  - Tekan [E] di BARRIER-FINAL untuk menghapus status tersimpan.
   - Selesaikan ruang sertifikasi akhir dan kunci CORE-01 ke ANCHOR-01 sebelum 00:00.
   - SYSTEM // ALIRAN EKSTERNAL TERPUTUS. HITUNG MUNDUR {0}.
   - SYSTEM // HITUNG MUNDUR {0}.

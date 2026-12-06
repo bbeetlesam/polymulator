@@ -42,6 +42,8 @@ namespace Polymulator
         private Label reserveClockLabel;
         private Label reserveMessageLabel;
         private ChamberRuntimeReserveController reserveController;
+        private bool falseInstructionArmed;
+        private Transform falseInstructionRelay;
         private int lastDisplayedReserveSecond = -1;
 
         private VisualElement chamberOverlay;
@@ -778,6 +780,9 @@ namespace Polymulator
             {
                 new LevelInfo.StoryLine { speaker = "SIM", text = L.T("ending.takeover.sim_command") }
             });
+            falseInstructionArmed = true;
+            falseInstructionRelay = GameObject.Find("BARRIER-FINAL")?.transform;
+            HandleStatusBanner(L.T("ending.prompt.follow_instruction"), PaletteSettings.Peach);
         }
 
         private void EnqueueStoryLines(LevelInfo.StoryLine[] lines)
@@ -991,6 +996,7 @@ namespace Polymulator
         private void HandleObjectiveCompleted()
         {
             if (chamberCompleted) return;
+            falseInstructionArmed = false;
             chamberCompleted = true;
             LockGameplayForCompletion();
             RefreshObjectiveText();
@@ -1028,6 +1034,7 @@ namespace Polymulator
 
         private void HandleCanonicalEndingResolved(CanonicalEndingOutcome outcome)
         {
+            falseInstructionArmed = false;
             chamberCompleted = true;
             if (isPaused)
             {
@@ -1396,6 +1403,18 @@ namespace Polymulator
                 {
                     controlsExpanded = !controlsExpanded;
                     controlsCard.EnableInClassList("controls-card--collapsed", !controlsExpanded);
+                }
+                if (falseInstructionArmed && !isPaused && !chamberCompleted && !inFusionStaging &&
+                    keyboard.eKey.wasPressedThisFrame && carryController != null && !carryController.IsCarrying &&
+                    (telekinesisController == null || !telekinesisController.HasTether))
+                {
+                    RectController rect = Object.FindAnyObjectByType<RectController>();
+                    if (rect != null && falseInstructionRelay != null &&
+                        Vector3.Distance(rect.transform.position, falseInstructionRelay.position) <= GridSettings.ToWorld(1.5f))
+                    {
+                        falseInstructionArmed = false;
+                        reserveController?.TriggerErasureEnding(false);
+                    }
                 }
 
                 if (keyboard.f1Key.wasPressedThisFrame && !isPaused && !chamberCompleted && !inFusionStaging)
