@@ -148,7 +148,7 @@ namespace Polymulator
         public SubObjective[] Objectives => objectives ?? System.Array.Empty<SubObjective>();
         public ObjectiveDependency[] ObjectiveDependencies => objectiveDependencies ?? System.Array.Empty<ObjectiveDependency>();
         public ClearCondition Clear => clearCondition;
-        public AuditEmphasis AuditEmphasis => auditEmphasis;
+        public AuditEmphasis AuditFocus => auditEmphasis;
         public ModeOverride[] ModeOverrides => modeOverrides ?? System.Array.Empty<ModeOverride>();
         public float[] ReserveNotificationThresholds => reserveNotificationThresholds ?? new[] { 45f, 20f, 10f };
         public StoryLine[] OpeningDialogue => LocalizeLines(openingDialogue, "openingDialogue");

@@ -683,7 +683,7 @@ MonoBehaviour:
   - Chamber Certified
   - 'Chamber {0} complete: Anchor locked'
   - CORE-01 Locked in Anchor
-  - SYSTEM // PREREQUISITE PENDING: {0}
+  - 'SYSTEM // PREREQUISITE PENDING: {0}'
   - Final Certification Resolved
   - "Lock CORE-01 to Anchor  \u2022  0/1 Complete"
   - 'Plate Weight: {0:0.0} / {1:0.0} t'

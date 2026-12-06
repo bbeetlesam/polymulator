@@ -35,8 +35,7 @@ MonoBehaviour:
     family: 0
     description: Seat CORE-01 in ANCHOR-01
     required: 1
-  objectiveDependencies:
-  []
+  objectiveDependencies: []
   clearCondition:
     requiredObjectiveIds:
     - CORE_SEATED
