@@ -291,6 +291,7 @@ ui.hud.objective.bring_core,Carry CORE-01 to the Anchor Socket,Bawa CORE-01 ke S
 ui.hud.objective.chapter_complete,Chamber Certified,Ruang Tersertifikasi
 ui.hud.objective.completed,Chamber {0} complete: Anchor locked,Ruangan {0} selesai: Anchor terkunci
 ui.hud.objective.core_locked,CORE-01 Locked in Anchor,CORE-01 Terkunci di Anchor
+ui.hud.objective.dependency_pending,SYSTEM // PREREQUISITE PENDING: {0},SYSTEM // PRA-SYARAT TERGANTUNG: {0}
 ui.hud.objective.final_resolved,Final Certification Resolved,Sertifikasi Akhir Ditetapkan
 ui.hud.objective.lock_core,Lock CORE-01 to Anchor  •  0/1 Complete,Kunci CORE-01 ke Anchor  •  0/1 Selesai
 ui.hud.objective.plate_weight,Plate Weight: {0:0.0} / {1:0.0} t,Beban Pelat: {0:0.0} / {1:0.0} t

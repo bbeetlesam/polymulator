@@ -305,6 +305,7 @@ MonoBehaviour:
   - ui.hud.objective.chapter_complete
   - ui.hud.objective.completed
   - ui.hud.objective.core_locked
+  - ui.hud.objective.dependency_pending
   - ui.hud.objective.final_resolved
   - ui.hud.objective.lock_core
   - ui.hud.objective.plate_weight
@@ -682,6 +683,7 @@ MonoBehaviour:
   - Ruang Tersertifikasi
   - 'Ruangan {0} selesai: Anchor terkunci'
   - CORE-01 Terkunci di Anchor
+  - 'SYSTEM // PRA-SYARAT TERGANTUNG: {0}'
   - Sertifikasi Akhir Ditetapkan
   - "Kunci CORE-01 ke Anchor  \u2022  0/1 Selesai"
   - 'Beban Pelat: {0:0.0} / {1:0.0} t'

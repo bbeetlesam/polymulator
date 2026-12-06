@@ -30,6 +30,48 @@ MonoBehaviour:
   playChimeOnClear: 0
   enableRuntimeReserve: 1
   runtimeReserveSeconds: 90
+  objectives:
+  - id: PLATE-RELAY-L
+    family: 2
+    description: Activate PLATE-RELAY-L
+    required: 1
+  - id: PLATE-RELAY-R
+    family: 2
+    description: Activate PLATE-RELAY-R
+    required: 1
+  - id: PARTITION_DONE
+    family: 6
+    description: Complete the authored partition
+    required: 1
+  - id: CORE_SEATED
+    family: 0
+    description: Seat CORE-01 in ANCHOR-01
+    required: 1
+  objectiveDependencies:
+  - objectiveId: CORE_SEATED
+    prerequisites:
+    - PLATE-RELAY-L
+    - PLATE-RELAY-R
+    - PARTITION_DONE
+  clearCondition:
+    requiredObjectiveIds:
+    - PLATE-RELAY-L
+    - PLATE-RELAY-R
+    - PARTITION_DONE
+    - CORE_SEATED
+    simultaneousStates:
+    - id: PLATE-RELAY-L
+      checkAtClearTime: 1
+      maintainSeconds: 0
+    - id: PLATE-RELAY-R
+      checkAtClearTime: 1
+      maintainSeconds: 0
+  auditEmphasis: 1
+  modeOverrides: []
+  reserveNotificationThresholds:
+  - 45
+  - 20
+  - 10
   openingDialogue:
   - speaker: SIM
     text: Final certification probe online. Split RESERVE-BLOCK across both relay plates and seat CORE-01 at 0 degrees before external review cuts the feed.

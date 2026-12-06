@@ -30,6 +30,50 @@ MonoBehaviour:
   playChimeOnClear: 0
   enableRuntimeReserve: 0
   runtimeReserveSeconds: 90
+  objectives:
+  - id: PLATE-SPLIT-1
+    family: 2
+    description: Activate PLATE-SPLIT-1
+    required: 1
+  - id: PLATE-SPLIT-2
+    family: 2
+    description: Activate PLATE-SPLIT-2
+    required: 1
+  - id: PLATE-FUSE-TOP
+    family: 2
+    description: Activate PLATE-FUSE-TOP
+    required: 1
+  - id: PARTITION_DONE
+    family: 6
+    description: Complete the authored partition
+    required: 1
+  - id: CORE_SEATED
+    family: 0
+    description: Seat CORE-01 in ANCHOR-01
+    required: 1
+  objectiveDependencies:
+  - objectiveId: CORE_SEATED
+    prerequisites:
+    - PLATE-SPLIT-1
+    - PLATE-SPLIT-2
+    - PLATE-FUSE-TOP
+    - PARTITION_DONE
+  clearCondition:
+    requiredObjectiveIds:
+    - PLATE-SPLIT-1
+    - PLATE-SPLIT-2
+    - PLATE-FUSE-TOP
+    - PARTITION_DONE
+    - CORE_SEATED
+    simultaneousStates: []
+  auditEmphasis: 1
+  modeOverrides:
+  - id: allowThrowInGrid
+    enabled: 1
+  reserveNotificationThresholds:
+  - 45
+  - 20
+  - 10
   openingDialogue:
   - speaker: SYSTEM
     text: 'Creative Sandbox profile active. All manipulation tools enabled: Carry [E], Telekinesis [F], Rotation [R], Partition [1]/[3], Fusion [2], Blueprint [V], and Logs [L].'

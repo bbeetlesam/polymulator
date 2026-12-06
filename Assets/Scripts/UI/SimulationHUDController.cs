@@ -42,6 +42,7 @@ namespace Polymulator
         private Label reserveClockLabel;
         private Label reserveMessageLabel;
         private ChamberRuntimeReserveController reserveController;
+        private ChamberObjectiveTracker objectiveTracker;
         private bool falseInstructionArmed;
         private Transform falseInstructionRelay;
         private int lastDisplayedReserveSecond = -1;
@@ -246,6 +247,8 @@ namespace Polymulator
 
             nextSceneName = SimulationProgress.GetNextSceneName(sceneName);
             activeLevelInfo = Resources.Load<LevelInfo>("Levels/" + sceneName);
+            objectiveTracker = new ChamberObjectiveTracker(activeLevelInfo);
+            objectiveTracker.OnObjectiveRejected += HandleObjectiveRejected;
             if (activeLevelInfo != null && !string.IsNullOrEmpty(activeLevelInfo.Title))
                 levelDisplayName = activeLevelInfo.Title;
             else
@@ -735,11 +738,27 @@ namespace Polymulator
         {
             if (plate != null)
             {
+                string id = plate.gameObject.name;
+                objectiveTracker?.SetWorldState(id, active);
+                if (active) objectiveTracker?.MarkObjective(id);
                 sessionLog?.Append(SessionLogTag.Set,
                     active ? "log.set.plate_on" : "log.set.plate_off",
-                    plate.gameObject.name);
+                    id);
             }
             HandlePlateChanged(active);
+            TryAuthoritativeClear();
+        }
+
+        private void TryAuthoritativeClear()
+        {
+            if (chamberCompleted || objectiveTracker == null || !objectiveTracker.HasAuthoredObjectives) return;
+            string reason;
+            if (objectiveTracker.CanClear(out reason)) HandleObjectiveCompleted();
+        }
+
+        private void HandleObjectiveRejected(string id)
+        {
+            HandleStatusBanner(L.T("ui.hud.objective.dependency_pending", id), PaletteSettings.Peach);
         }
 
         private void HandlePlateChanged(bool active)
@@ -952,7 +971,9 @@ namespace Polymulator
             partitionCount++;
             string label = a != null ? a.displayName : "OBJECT";
             sessionLog?.Append(SessionLogTag.Act, "log.act.partition", label);
+            objectiveTracker?.MarkObjective("PARTITION_DONE");
             RefreshTargetAndPrompt(true);
+            TryAuthoritativeClear();
         }
 
         private void HandleFusionPerformed(InteractableObject merged)
@@ -1017,6 +1038,16 @@ namespace Polymulator
         private void HandleObjectiveCompleted()
         {
             if (chamberCompleted) return;
+            objectiveTracker?.MarkObjective("CORE_SEATED");
+            if (objectiveTracker != null && objectiveTracker.HasAuthoredObjectives)
+            {
+                string reason;
+                if (!objectiveTracker.CanClear(out reason))
+                {
+                    HandleStatusBanner(reason, PaletteSettings.Peach);
+                    return;
+                }
+            }
             falseInstructionArmed = false;
             chamberCompleted = true;
             LockGameplayForCompletion();
@@ -1379,6 +1410,7 @@ namespace Polymulator
                 }
             }
 
+            objectiveTracker?.Tick(Time.deltaTime);
             if (reserveController != null && reserveController.IsCountdownActive && reserveClockLabel != null)
             {
                 int sec = Mathf.CeilToInt(reserveController.RemainingSeconds);

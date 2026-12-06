@@ -30,6 +30,22 @@ MonoBehaviour:
   playChimeOnClear: 0
   enableRuntimeReserve: 0
   runtimeReserveSeconds: 90
+  objectives:
+  - id: CORE_SEATED
+    family: 0
+    description: Seat CORE-01 in ANCHOR-01
+    required: 1
+  objectiveDependencies: []
+  clearCondition:
+    requiredObjectiveIds:
+    - CORE_SEATED
+    simultaneousStates: []
+  auditEmphasis: 1
+  modeOverrides: []
+  reserveNotificationThresholds:
+  - 45
+  - 20
+  - 10
   openingDialogue:
   - speaker: SIM
     text: Grid mode active. ANCHOR-01 now checks component orientation against the floor chevron.

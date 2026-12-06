@@ -30,6 +30,30 @@ MonoBehaviour:
   playChimeOnClear: 0
   enableRuntimeReserve: 0
   runtimeReserveSeconds: 90
+  objectives:
+  - id: PLATE-01
+    family: 2
+    description: Activate PLATE-01
+    required: 1
+  - id: CORE_SEATED
+    family: 0
+    description: Seat CORE-01 in ANCHOR-01
+    required: 1
+  objectiveDependencies:
+  - objectiveId: CORE_SEATED
+    prerequisites:
+    - PLATE-01
+  clearCondition:
+    requiredObjectiveIds:
+    - PLATE-01
+    - CORE_SEATED
+    simultaneousStates: []
+  auditEmphasis: 1
+  modeOverrides: []
+  reserveNotificationThresholds:
+  - 45
+  - 20
+  - 10
   openingDialogue:
   - speaker: SIM
     text: This chamber socket is inverted to 180 degrees. Check the chevron before release.

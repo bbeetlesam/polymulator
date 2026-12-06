@@ -27,6 +27,57 @@ namespace Polymulator
             public string speaker;
             public string text;
         }
+        public enum ObjectiveFamily
+        {
+            Placement = 0,
+            Access = 1,
+            LoadBalance = 2,
+            Alignment = 3,
+            Crossing = 4,
+            Stabilise = 5,
+            Decompose = 6,
+            Recombine = 7
+        }
+        public enum AuditEmphasis
+        {
+            Efficiency = 0,
+            Orientation = 1,
+            ObjectiveCoverage = 2,
+            ModeRules = 3
+        }
+        [System.Serializable]
+        public struct SubObjective
+        {
+            public string id;
+            public ObjectiveFamily family;
+            public string description;
+            public bool required;
+        }
+        [System.Serializable]
+        public struct ObjectiveDependency
+        {
+            public string objectiveId;
+            public string[] prerequisites;
+        }
+        [System.Serializable]
+        public struct StatePredicate
+        {
+            public string id;
+            public bool checkAtClearTime;
+            public float maintainSeconds;
+        }
+        [System.Serializable]
+        public struct ClearCondition
+        {
+            public string[] requiredObjectiveIds;
+            public StatePredicate[] simultaneousStates;
+        }
+        [System.Serializable]
+        public struct ModeOverride
+        {
+            public string id;
+            public bool enabled;
+        }
 
         [Header("Identity")]
         [SerializeField] private string levelTitle = string.Empty;
@@ -60,6 +111,14 @@ namespace Polymulator
         [SerializeField] private bool enableRuntimeReserve;
         [SerializeField, Min(10f)] private float runtimeReserveSeconds = 90f;
 
+        [Header("Authored Objectives & Clear Condition")]
+        [SerializeField] private SubObjective[] objectives = System.Array.Empty<SubObjective>();
+        [SerializeField] private ObjectiveDependency[] objectiveDependencies = System.Array.Empty<ObjectiveDependency>();
+        [SerializeField] private ClearCondition clearCondition;
+        [SerializeField] private AuditEmphasis auditEmphasis = AuditEmphasis.Efficiency;
+        [SerializeField] private ModeOverride[] modeOverrides = System.Array.Empty<ModeOverride>();
+        [SerializeField] private float[] reserveNotificationThresholds = { 45f, 20f, 10f };
+
         [Header("Canonical SIM Narrative & Hints")]
         [SerializeField] private StoryLine[] openingDialogue = System.Array.Empty<StoryLine>();
         [SerializeField] private StoryLine[] clearDialogue = System.Array.Empty<StoryLine>();
@@ -86,6 +145,12 @@ namespace Polymulator
         public bool PlayChimeOnClear => playChimeOnClear;
         public bool EnableRuntimeReserve => enableRuntimeReserve;
         public float RuntimeReserveSeconds => Mathf.Max(10f, runtimeReserveSeconds);
+        public SubObjective[] Objectives => objectives ?? System.Array.Empty<SubObjective>();
+        public ObjectiveDependency[] ObjectiveDependencies => objectiveDependencies ?? System.Array.Empty<ObjectiveDependency>();
+        public ClearCondition Clear => clearCondition;
+        public AuditEmphasis AuditFocus => auditEmphasis;
+        public ModeOverride[] ModeOverrides => modeOverrides ?? System.Array.Empty<ModeOverride>();
+        public float[] ReserveNotificationThresholds => reserveNotificationThresholds ?? new[] { 45f, 20f, 10f };
         public StoryLine[] OpeningDialogue => LocalizeLines(openingDialogue, "openingDialogue");
         public StoryLine[] ClearDialogue => LocalizeLines(clearDialogue, "clearDialogue");
         public string[] Hints => LocalizeHints(hints);
@@ -133,7 +198,13 @@ namespace Polymulator
             bool tutorial = false,
             bool hasRuntimeReserve = false,
             float reserveSeconds = 90f,
-            bool allowSwitch = false)
+            bool allowSwitch = false,
+            SubObjective[] authObjectives = null,
+            ObjectiveDependency[] objectiveDeps = null,
+            ClearCondition clearRule = default,
+            AuditEmphasis emphasis = AuditEmphasis.Efficiency,
+            ModeOverride[] overrides = null,
+            float[] reserveThresholds = null)
         {
             levelTitle = title;
             chapterSubtitle = chapterSub;
@@ -154,6 +225,12 @@ namespace Polymulator
             playChimeOnClear = chimeClear;
             enableRuntimeReserve = hasRuntimeReserve;
             runtimeReserveSeconds = Mathf.Max(10f, reserveSeconds);
+            objectives = authObjectives ?? System.Array.Empty<SubObjective>();
+            objectiveDependencies = objectiveDeps ?? System.Array.Empty<ObjectiveDependency>();
+            clearCondition = clearRule;
+            auditEmphasis = emphasis;
+            modeOverrides = overrides ?? System.Array.Empty<ModeOverride>();
+            reserveNotificationThresholds = reserveThresholds ?? new[] { 45f, 20f, 10f };
             openingDialogue = opening ?? System.Array.Empty<StoryLine>();
             clearDialogue = clear ?? System.Array.Empty<StoryLine>();
             hints = simHints ?? System.Array.Empty<string>();
