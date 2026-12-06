@@ -53,7 +53,7 @@
                     </ui:VisualElement>
                     <poly:LocalizedText
                         name="preview-memory-label"
-                        loc-key="ui.menu.preview.memory_saved_short"
+                        loc-key="ui.menu.preview.verified_short"
                         class="preview-memory"
                         picking-mode="Ignore"
                     />

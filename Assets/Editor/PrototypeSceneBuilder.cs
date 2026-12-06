@@ -880,7 +880,7 @@ namespace Polymulator.EditorTools
             pianoRoot.gameObject.isStatic = true;
 
             InteractableObject pianoInfo = pianoRoot.gameObject.AddComponent<InteractableObject>();
-            pianoInfo.displayName = "PIANO-FIXTURE";
+            pianoInfo.displayName = "FIXTURE-01";
             pianoInfo.canBePickedUp = false;
             pianoInfo.canRotate = false;
             pianoInfo.canThrow = false;

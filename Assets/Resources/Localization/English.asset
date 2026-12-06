@@ -342,7 +342,7 @@ MonoBehaviour:
   - ui.menu.preview.launch.locked
   - ui.menu.preview.launch.replay
   - ui.menu.preview.launch.start
-  - ui.menu.preview.memory_saved_short
+  - ui.menu.preview.verified_short
   - ui.menu.preview.title
   - ui.menu.preview.unselected
   - ui.menu.progress.ribbon

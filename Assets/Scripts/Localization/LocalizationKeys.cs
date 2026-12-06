@@ -32,9 +32,5 @@ namespace Polymulator
             return "level." + Normalize(sceneName) + "." + suffix;
         }
 
-        public static string Fragment(string sceneName, string suffix)
-        {
-            return "fragment." + Normalize(sceneName) + "." + suffix;
-        }
     }
 }

@@ -53,7 +53,6 @@ namespace Polymulator
 
         private const string KeyClearedPrefix = "SIM_CLEARED_";
         private const string KeyStarsPrefix = "SIM_STARS_";
-        private const string KeyFragPrefix = "SIM_FRAG_";
         // Retired demo unlock flag; kept only so ResetAll can purge it from old installs.
         private const string KeyDemoUnlock = "SIM_DEMO_UNLOCKED";
         private const string KeyIteration = "SIM_ITERATION";
@@ -91,19 +90,6 @@ namespace Polymulator
         public static bool IsCleared(string sceneName) => PlayerPrefs.GetInt(KeyClearedPrefix + sceneName, 0) == 1;
 
         public static int GetStars(string sceneName) => Mathf.Clamp(PlayerPrefs.GetInt(KeyStarsPrefix + sceneName, 0), 0, 3);
-
-        public static bool HasFragment(string sceneName) => PlayerPrefs.GetInt(KeyFragPrefix + sceneName, 0) == 1;
-
-        public static int GetCollectedFragmentCount()
-        {
-            int total = 0;
-            for (int i = 0; i < Catalog.Length; i++)
-            {
-                if (HasFragment(Catalog[i].sceneName)) total++;
-            }
-            if (HasFragment(SandboxSceneName)) total++;
-            return total;
-        }
 
         public static bool IsUnlocked(string sceneName)
         {
@@ -164,12 +150,6 @@ namespace Polymulator
             return stars;
         }
 
-        public static void RecordFragment(string sceneName)
-        {
-            PlayerPrefs.SetInt(KeyFragPrefix + sceneName, 1);
-            PlayerPrefs.Save();
-        }
-
         public static void RecordEnding(string endingId)
         {
             if (!string.IsNullOrEmpty(endingId))
@@ -197,11 +177,9 @@ namespace Polymulator
                 string id = Catalog[i].sceneName;
                 PlayerPrefs.DeleteKey(KeyClearedPrefix + id);
                 PlayerPrefs.DeleteKey(KeyStarsPrefix + id);
-                PlayerPrefs.DeleteKey(KeyFragPrefix + id);
             }
             PlayerPrefs.DeleteKey(KeyClearedPrefix + SandboxSceneName);
             PlayerPrefs.DeleteKey(KeyStarsPrefix + SandboxSceneName);
-            PlayerPrefs.DeleteKey(KeyFragPrefix + SandboxSceneName);
             PlayerPrefs.DeleteKey(KeyDemoUnlock);
             PlayerPrefs.DeleteKey(KeyEnding);
             PlayerPrefs.SetInt(KeyIteration, 1);

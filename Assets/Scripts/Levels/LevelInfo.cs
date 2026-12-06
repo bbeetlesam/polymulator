@@ -84,7 +84,6 @@ namespace Polymulator
         public float RequiredFacingYaw => requiredFacingYaw;
         public bool TriggerGlitchOnClear => triggerGlitchOnClear;
         public bool PlayChimeOnClear => playChimeOnClear;
-        public bool PlayPianoOnClear => playChimeOnClear;
         public bool EnableRuntimeReserve => enableRuntimeReserve;
         public float RuntimeReserveSeconds => Mathf.Max(10f, runtimeReserveSeconds);
         public StoryLine[] OpeningDialogue => LocalizeLines(openingDialogue, "openingDialogue");

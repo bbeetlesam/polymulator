@@ -47,7 +47,6 @@ namespace Polymulator
         private AudioClip clipAnchorReject;
         private AudioClip clipAnchorLock;
         private AudioClip clipImpact;
-        private AudioClip clipFragment;
         private AudioClip clipGlitch;
         private AudioClip clipDialog;
         private AudioClip clipTypeTick;
@@ -175,9 +174,6 @@ namespace Polymulator
                 t => Env(t, 0.002f, 0.11f) * 0.34f *
                      (0.70f * Sine(t, Mathf.Lerp(180f, 70f, t / 0.11f)) + 0.30f * SoftNoise(t, 21f) * (1f - t / 0.11f)));
 
-            clipFragment = RegisterClip("SFX_Fragment", 0.45f,
-                t => Env(t, 0.01f, 0.45f) * 0.34f *
-                     (0.45f * Sine(t, 659.25f) + 0.35f * Sine(t, 987.77f) * StepRatio(t, 0.06f) + 0.25f * Sine(t, 1318.51f) * StepRatio(t, 0.14f)));
 
             clipGlitch = RegisterClip("SFX_Glitch", 0.42f,
                 t => Env(t, 0.01f, 0.42f) * 0.28f * (0.65f * SoftNoise(t, 77f) + 0.35f * Sine(t, 110f + 90f * SoftNoise(t, 3f))));
@@ -279,12 +275,6 @@ namespace Polymulator
         }
         public static void PlayAnchorReject(Vector3 pos) => EnsureInstance().PlaySpatial("reject", Instance.clipAnchorReject, pos, 0.85f, 0.35f, 0.03f);
         public static void PlayAnchorLock(Vector3 pos) => EnsureInstance().PlaySpatial("anchor_lock", Instance.clipAnchorLock, pos, 1.0f, 0.5f, 0f);
-        public static void PlayFragmentPickup(Vector3 pos, bool playChime = false)
-        {
-            SimulationAudio a = EnsureInstance();
-            a.PlaySpatial("frag", a.clipFragment, pos, 0.92f, 0.25f, 0.02f);
-            if (playChime) a.PlayChamberChimeMotif();
-        }
         public static void PlayPartition(Vector3 pos) => EnsureInstance().PlaySpatial("part", Instance.clipPartition, pos, 0.96f, 0.08f, 1.0f, 0.04f);
         public static void PlayFusion(Vector3 pos) => EnsureInstance().PlaySpatial("fuse", Instance.clipFusion, pos, 0.96f, 0.08f, 1.0f, 0.03f);
         public static void PlaySpawnLiftRise(Vector3 pos) => EnsureInstance().PlaySpatial("lift_rise", Instance.clipLiftRise, pos, 0.78f, 0.4f, 1.0f, 0.02f);
@@ -300,14 +290,11 @@ namespace Polymulator
             a.uiSource.PlayOneShot(a.clipTypeTick, Mathf.Clamp01(a.uiVolume * 0.36f));
         }
         public static void TriggerChamberChimeMotif() => EnsureInstance().PlayChamberChimeMotif();
-        public static void TriggerAdiPianoMotif() => EnsureInstance().PlayChamberChimeMotif();
 
         public void PlayChamberChimeMotif()
         {
             StartCoroutine(ChamberChimeRoutine());
         }
-
-        public void PlayAdiPianoMotif() => PlayChamberChimeMotif();
 
         private IEnumerator ChamberChimeRoutine()
         {

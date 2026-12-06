@@ -328,7 +328,7 @@ ui.menu.loading.sandbox,Loading up Sandbox mode,Memuat mode Sandbox
 ui.menu.preview.launch.locked,Locked,Terkunci
 ui.menu.preview.launch.replay,Replay,Main Ulang
 ui.menu.preview.launch.start,Start,Mulai
-ui.menu.preview.memory_saved_short,Verified,Terverifikasi
+ui.menu.preview.verified_short,Verified,Terverifikasi
 ui.menu.preview.title,{0}.{1}  •  {2},{0}.{1}  •  {2}
 ui.menu.preview.unselected,Please select the simulation level.,Silakan pilih level simulasi.
 ui.menu.progress.ribbon,{0}/{1} Chambers,{0}/{1} Ruangan
