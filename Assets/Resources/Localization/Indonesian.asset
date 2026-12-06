@@ -264,7 +264,12 @@ MonoBehaviour:
   - ui.hud.ability.throw
   - ui.hud.ability.translation
   - ui.hud.audit.context
+  - ui.hud.audit.decision_note
   - ui.hud.audit.iteration_tag
+  - ui.hud.audit.tutorial.move
+  - ui.hud.audit.tutorial.move_pending
+  - ui.hud.audit.tutorial.pickup
+  - ui.hud.audit.tutorial.place
   - ui.hud.blueprint.intro
   - ui.hud.blueprint.off
   - ui.hud.blueprint.on
@@ -636,7 +641,12 @@ MonoBehaviour:
   - Lempar
   - Translasi
   - "SYSTEM // AUDIT SELESAI. JEJAK KEPUTUSAN TERCATAT  \u2022  MODE: {0}  \u2022  AKSI: {1} (PAR {2})"
+  - "SYSTEM // MODUL TIDAK TERPAKAI: {0}  \u2022  AKSI BERLEBIH: {1}"
   - "AI-1959  \u2022  ITERASI #{0:000}"
+  - SYSTEM // GERAKAN TERKONFIRMASI.
+  - SYSTEM // MENUNGGU GERAKAN.
+  - SYSTEM // PENGANGKATAN TERKONFIRMASI.
+  - SYSTEM // PENEMPATAN TERKONFIRMASI.
   - 'Mode Cetak Biru [V]: Arah Sumbu & Garis Target Aktif'
   - 'Mode Cetak Biru: Nonaktif'
   - 'Mode Cetak Biru: Aktif'

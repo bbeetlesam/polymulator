@@ -58,6 +58,17 @@ namespace Polymulator
         private Label metricRotations;
         private Label metricTethers;
         private Label metricAuditContext;
+        private VisualElement tutorialAudit;
+        private Label tutorialAuditMove;
+        private Label tutorialAuditPickup;
+        private Label tutorialAuditPlace;
+        private int pickupCount;
+        private int placeCount;
+        private int partitionCount;
+        private int fusionCount;
+        private bool tutorialMovementConfirmed;
+        private bool tutorialRectTracked;
+        private Vector3 lastTutorialRectPosition;
         private VisualElement pauseSettingsPanel;
         private Slider pauseSliderVolume;
         private Label pauseValVolume;
@@ -346,6 +357,10 @@ namespace Polymulator
             metricRotations = root.Q<Label>("metric-rotations");
             metricTethers = root.Q<Label>("metric-tethers");
             metricAuditContext = root.Q<Label>("metric-audit-context");
+            tutorialAudit = root.Q<VisualElement>("tutorial-audit");
+            tutorialAuditMove = root.Q<Label>("tutorial-audit-move");
+            tutorialAuditPickup = root.Q<Label>("tutorial-audit-pickup");
+            tutorialAuditPlace = root.Q<Label>("tutorial-audit-place");
             pauseSettingsPanel = root.Q<VisualElement>("pause-settings-panel");
             pauseSliderVolume = root.Q<Slider>("pause-slider-volume");
             pauseValVolume = root.Q<Label>("pause-val-volume");
@@ -640,6 +655,7 @@ namespace Polymulator
 
         private void HandlePickedUp(InteractableObject obj)
         {
+            pickupCount++;
             if (obj != null) sessionLog?.Append(SessionLogTag.Act, "log.act.pickup", obj.displayName);
             RefreshTargetAndPrompt(true);
         }
@@ -647,6 +663,7 @@ namespace Polymulator
         private void HandleDropped(InteractableObject obj)
         {
             translationCount++;
+            placeCount++;
             if (obj != null) sessionLog?.Append(SessionLogTag.Act, "log.act.place", obj.displayName);
             RefreshTargetAndPrompt(true);
         }
@@ -932,6 +949,7 @@ namespace Polymulator
 
         private void HandlePartitionPerformed(InteractableObject a, InteractableObject b)
         {
+            partitionCount++;
             string label = a != null ? a.displayName : "OBJECT";
             sessionLog?.Append(SessionLogTag.Act, "log.act.partition", label);
             RefreshTargetAndPrompt(true);
@@ -939,6 +957,7 @@ namespace Polymulator
 
         private void HandleFusionPerformed(InteractableObject merged)
         {
+            fusionCount++;
             string label = merged != null ? merged.displayName : "ASSEMBLY";
             sessionLog?.Append(SessionLogTag.Act, "log.act.fusion", label);
             RefreshTargetAndPrompt(true);
@@ -1374,6 +1393,18 @@ namespace Polymulator
                 }
             }
 
+            if (activeLevelInfo != null && activeLevelInfo.IsTutorialChamber && !chamberCompleted)
+            {
+                RectController rect = Object.FindAnyObjectByType<RectController>();
+                if (rect != null)
+                {
+                    Vector3 pos = rect.transform.position;
+                    if (tutorialRectTracked && (pos - lastTutorialRectPosition).sqrMagnitude > 0.0004f)
+                        tutorialMovementConfirmed = true;
+                    lastTutorialRectPosition = pos;
+                    tutorialRectTracked = true;
+                }
+            }
             bool introLocked = SimulationInputLock.IsIntroLocked;
             bool modalVisible = chamberOverlay != null && !chamberOverlay.ClassListContains("chamber-overlay--hidden");
             bool inFusionStaging = partitionFusionController != null &&
@@ -1596,9 +1627,21 @@ namespace Polymulator
                         modalRankTag.text = L.T("ui.hud.audit.iteration_tag", SimulationProgress.IterationNumber);
                 }
             }
+            bool tutorial = activeLevelInfo != null && activeLevelInfo.IsTutorialChamber;
             if (modalMetrics != null)
-                modalMetrics.EnableInClassList("modal-metrics--hidden", !completed);
-            if (completed)
+                modalMetrics.EnableInClassList("modal-metrics--hidden", !completed || tutorial);
+            if (tutorialAudit != null)
+                tutorialAudit.EnableInClassList("modal-metrics--hidden", !completed || !tutorial);
+            if (completed && tutorial)
+            {
+                if (tutorialAuditMove != null)
+                    tutorialAuditMove.text = tutorialMovementConfirmed
+                        ? L.T("ui.hud.audit.tutorial.move")
+                        : L.T("ui.hud.audit.tutorial.move_pending");
+                if (tutorialAuditPickup != null) tutorialAuditPickup.text = L.T("ui.hud.audit.tutorial.pickup");
+                if (tutorialAuditPlace != null) tutorialAuditPlace.text = L.T("ui.hud.audit.tutorial.place");
+            }
+            else if (completed)
             {
                 if (metricTranslations != null) metricTranslations.text = translationCount.ToString();
                 if (metricRotations != null) metricRotations.text = rotationCount.ToString();
@@ -1608,7 +1651,17 @@ namespace Polymulator
                     string modeText = modeController != null ? modeController.ModeBadgeLabel : L.T("ui.mode.freeform");
                     int totalActions = translationCount + rotationCount + throwOrTetherCount;
                     int par = activeLevelInfo != null ? activeLevelInfo.ParActions : 8;
-                    metricAuditContext.text = L.T("ui.hud.audit.context", modeText, totalActions, par);
+                    int unusedModules = 0;
+                    if (modeController != null)
+                    {
+                        if (modeController.CanUseRotation && rotationCount == 0) unusedModules++;
+                        if (modeController.CanUseThrow && throwOrTetherCount == 0) unusedModules++;
+                        if (modeController.CanUsePartition && partitionCount == 0) unusedModules++;
+                        if (modeController.CanUseFusion && fusionCount == 0) unusedModules++;
+                    }
+                    int redundantActions = Mathf.Max(0, totalActions - par);
+                    metricAuditContext.text = L.T("ui.hud.audit.context", modeText, totalActions, par) +
+                        "\n" + L.T("ui.hud.audit.decision_note", unusedModules, redundantActions);
                 }
             }
 
@@ -1665,6 +1718,8 @@ namespace Polymulator
             if (pauseSettingsPanel != null) pauseSettingsPanel.AddToClassList("pause-settings-panel--hidden");
 
             bool showAudit = outcome.kind == CanonicalEndingKind.Certified;
+            if (tutorialAudit != null)
+                tutorialAudit.EnableInClassList("modal-metrics--hidden", true);
             if (modalMetrics != null)
             {
                 modalMetrics.EnableInClassList("modal-metrics--hidden", !showAudit);

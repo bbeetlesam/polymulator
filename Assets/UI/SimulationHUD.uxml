@@ -213,6 +213,12 @@
                     <poly:LocalizedText loc-key="ui.hud.metrics.concept_note" class="loc-text metric-concept-note" />
                 </ui:VisualElement>
 
+                <ui:VisualElement name="tutorial-audit" class="tutorial-audit modal-metrics--hidden">
+                    <ui:Label name="tutorial-audit-move" text="" class="metric-audit-context" />
+                    <ui:Label name="tutorial-audit-pickup" text="" class="metric-audit-context" />
+                    <ui:Label name="tutorial-audit-place" text="" class="metric-audit-context" />
+                </ui:VisualElement>
+
                 <ui:VisualElement name="pause-settings-panel" class="pause-settings-panel pause-settings-panel--hidden">
                     <ui:VisualElement class="pause-setting-row">
                         <ui:VisualElement class="pause-setting-label-group" picking-mode="Ignore">

@@ -250,7 +250,12 @@ ui.hud.ability.telekinesis,Telekinesis,Telekinesis
 ui.hud.ability.throw,Throw,Lempar
 ui.hud.ability.translation,Translation,Translasi
 ui.hud.audit.context,SYSTEM // AUDIT COMPLETE. DECISION TRACE RECORDED  •  MODE: {0}  •  ACTIONS: {1} (PAR {2}),SYSTEM // AUDIT SELESAI. JEJAK KEPUTUSAN TERCATAT  •  MODE: {0}  •  AKSI: {1} (PAR {2})
+ui.hud.audit.decision_note,SYSTEM // UNUSED MODULES: {0}  •  REDUNDANT ACTIONS: {1},SYSTEM // MODUL TIDAK TERPAKAI: {0}  •  AKSI BERLEBIH: {1}
 ui.hud.audit.iteration_tag,AI-1959  •  ITERATION #{0:000},AI-1959  •  ITERASI #{0:000}
+ui.hud.audit.tutorial.move,SYSTEM // MOVEMENT CONFIRMED.,SYSTEM // GERAKAN TERKONFIRMASI.
+ui.hud.audit.tutorial.move_pending,SYSTEM // AWAITING MOVEMENT.,SYSTEM // MENUNGGU GERAKAN.
+ui.hud.audit.tutorial.pickup,SYSTEM // PICKUP CONFIRMED.,SYSTEM // PENGANGKATAN TERKONFIRMASI.
+ui.hud.audit.tutorial.place,SYSTEM // PLACEMENT CONFIRMED.,SYSTEM // PENEMPATAN TERKONFIRMASI.
 ui.hud.blueprint.intro,Blueprint Mode [V]: Axis Direction & Target Lines Active,Mode Cetak Biru [V]: Arah Sumbu & Garis Target Aktif
 ui.hud.blueprint.off,Blueprint Mode: Inactive,Mode Cetak Biru: Nonaktif
 ui.hud.blueprint.on,Blueprint Mode: Active,Mode Cetak Biru: Aktif

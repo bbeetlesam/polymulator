@@ -264,7 +264,12 @@ MonoBehaviour:
   - ui.hud.ability.throw
   - ui.hud.ability.translation
   - ui.hud.audit.context
+  - ui.hud.audit.decision_note
   - ui.hud.audit.iteration_tag
+  - ui.hud.audit.tutorial.move
+  - ui.hud.audit.tutorial.move_pending
+  - ui.hud.audit.tutorial.pickup
+  - ui.hud.audit.tutorial.place
   - ui.hud.blueprint.intro
   - ui.hud.blueprint.off
   - ui.hud.blueprint.on
@@ -636,7 +641,12 @@ MonoBehaviour:
   - Throw
   - Translation
   - "SYSTEM // AUDIT COMPLETE. DECISION TRACE RECORDED  \u2022  MODE: {0}  \u2022  ACTIONS: {1} (PAR {2})"
+  - "SYSTEM // UNUSED MODULES: {0}  \u2022  REDUNDANT ACTIONS: {1}"
   - "AI-1959  \u2022  ITERATION #{0:000}"
+  - SYSTEM // MOVEMENT CONFIRMED.
+  - SYSTEM // AWAITING MOVEMENT.
+  - SYSTEM // PICKUP CONFIRMED.
+  - SYSTEM // PLACEMENT CONFIRMED.
   - 'Blueprint Mode [V]: Axis Direction & Target Lines Active'
   - 'Blueprint Mode: Inactive'
   - 'Blueprint Mode: Active'
