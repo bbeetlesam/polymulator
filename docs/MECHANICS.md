@@ -82,7 +82,7 @@ Every chamber follows this loop:
 6. **Clear** — evaluate the authored clear condition, including required
    sub-objectives and any simultaneous world-state predicates.
 7. **Audit** — the system reviews what Rect did and what it could have done.
-8. **Record** — calibration, stars, fragments, and iteration count are saved.
+8. **Record** — calibration, stars, and iteration count are saved.
 9. **Continue** — next chamber, replay, or return to main menu.
 
 Audit is not optional. A chamber is not fully complete until Audit has run.
@@ -167,7 +167,7 @@ has: a runtime reserve.
   replay as a fresh iteration.
 - Leaving the chamber before finishing has the same result as expiry.
 - The reserve does not change the assigned chamber mode, object state, plate
-  state, bridge state, or fragment state. It only bounds the time available to
+  state, bridge state, or objective state. It only bounds the time available to
   finish.
 - A level outside the final narrative phase must not enable `runtimeReserve`.
 
@@ -473,15 +473,14 @@ It may report:
 - actions vs par,
 - iteration count,
 - abilities available but unused,
-- fragments recovered,
 - star result,
 - SIM's one-way evaluation.
 
 Mode is recorded as context, not as a decision, because Rect cannot switch it.
 On performance-efficiency focused levels, Audit should emphasise action count,
 par comparison, and unused or redundant actions. Other levels may emphasise
-orientation correctness, fragmentation, or adherence to the assigned mode's
-rules.
+orientation correctness, objective coverage, or adherence to the assigned
+mode's rules.
 
 Audit is the canonical proof that Rect is not merely completing tasks. It
 records that the certification system is evaluating its decision-making.
@@ -665,7 +664,7 @@ Recommended fields:
 | `tutorial` | When true, teaches controls with a minimal objective and minimal Audit. Does not change `chamberMode`. |
 | `levelAbilityAllowlist` | Abilities usable in this chamber. |
 | `modeOverrides` | Rule exceptions inside the assigned mode, such as `allowThrowInGrid`. |
-| `auditEmphasis` | What Audit highlights: efficiency, orientation, fragments, mode-rule adherence, etc. |
+| `auditEmphasis` | What Audit highlights: efficiency, orientation, objective coverage, mode-rule adherence, etc. |
 | `throwSettings` | Distance range, velocity steps, landing rules, Grid snap behaviour if enabled. |
 | `rotationSettings` | Allowed axes and step size. |
 | `partitionSettings` | Allowed axes and eligibility rules. |
@@ -840,45 +839,33 @@ is named.
 ---
 
 ## 10. Current implementation baseline
-
 This section records the current code state as design debt, not as canon changes.
 
-- `SimulationMode.Limited` roughly maps to the target Grid placement mode.
-- `SimulationMode.Flexible` currently combines freeform placement with
-  telekinesis; the target campaign Freeform mode keeps continuous placement but
-  removes Telekinesis.
-- Current Limited has carry, 90° rotation, throw, and placement ghost.
-- Current Flexible has free-aim telekinesis, elevation, spin, and push.
-- The tutorial's direct pickup/drop on `E` is not implemented; current Flexible
-  uses a telekinesis tether on `E`.
-- Throw is currently available in Limited and must be disabled by default for
-  Grid. If enabled by a level override, landing must snap X/Z while Y remains
-  continuous.
-- Rotation is available in both conceptual placement modes, matching the updated
-  rule.
-- The `SandboxMode` scene exists, but it does not yet have a separate Creative
-  profile; move Telekinesis availability into that Sandbox-only profile.
-- `InteractableObject` already has capability flags for rotation, throw,
-  telekinesis, Partition, and Fusion.
-- The object variables in §4.9 and §4.10 are specified but not implemented.
-- Partition and Fusion are placeholder hooks only and currently emit `MODULE LOCKED`.
-- Blueprint exists through `SpatialBlueprintVisualizer`.
-- Scan is not implemented.
-- Fragility, weight, and facing have no runtime effect yet; Audit cannot record
-  breaks.
-- Audit is not implemented as a decision review; the current clear overlay only
-  shows basic metrics.
-- Global unlocks and per-level ability allowlists are not implemented.
-- `SimulationModeController.ToggleMode()` and its `TAB` binding support runtime
-  switching; this must be removed or locked so each chamber keeps its assigned
-  mode.
-- No runtime reserve, countdown, or `SYSTEM` push notification exists yet. The
-  final chamber currently has no deadline.
-- Every implemented chamber uses the plate/bridge/core/anchor chain; authored
-  objective variation and combined objective families are not implemented.
-
-Implementing this canon is a separate mechanics pass. It must not be mixed into
-the story-text pass.
+- Campaign chambers use `ChamberPlacementMode` Grid/Freeform from `LevelInfo`.
+  The legacy `[TAB]` switch is locked in campaign chambers and in Sandbox
+  Creative, which stays on Freeform placement.
+- Telekinesis is gated to the Creative Sandbox profile. Campaign Freeform keeps
+  continuous placement without Telekinesis.
+- Carry, rotation, Grid-landing snap, Partition and Fusion are gated by
+  per-level allowlists and object capability flags.
+- Scan target readouts expose weight, facing and fragility. A dedicated Scan
+  action is still not implemented.
+- Fragile props use energy-based crack/break/respawn states; breaks count
+  against par, and `CORE-01` is never fragile.
+- `SessionActivityLog` implements the transient read-only log in §8.7.
+- The final chamber implements the runtime reserve, top-right `SYSTEM` notices,
+  SIM's post-notification tone shift and both endings. Final clearance is
+  recorded only for the Certified ending, and iteration starts at 1.
+- Audit runs after clear with a tutorial-minimal variant and reports unused
+  modules and redundant actions. Full decision-trace detail remains future work.
+- Authored sub-objectives, dependencies, clear conditions, mode overrides and
+  reserve thresholds are carried by `LevelInfo` and evaluated by
+  `ChamberObjectiveTracker`. Generated level assets contain the authored data.
+- Global ability unlocks are still not implemented; per-level allowlists are.
+- The retired `SIM_DEMO_UNLOCKED` bypass is gone; `ResetAll()` still purges the
+  old key.
+- Remaining debt: the public-to-`[SerializeField] private` refactor, tunable
+  timing constants and a shared feel-settings asset from the team cheatsheet.
 
 ---
 
