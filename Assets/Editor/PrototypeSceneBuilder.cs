@@ -309,6 +309,103 @@ namespace Polymulator.EditorTools
             EditorBuildSettings.scenes = scenes.ToArray();
         }
 
+        private static LevelInfo.SubObjective[] BuildObjectives(CampaignLevelCatalog.LevelSpec spec)
+        {
+            var list = new List<LevelInfo.SubObjective>();
+            if (spec.plates != null)
+            {
+                for (int i = 0; i < spec.plates.Length; i++)
+                {
+                    list.Add(new LevelInfo.SubObjective
+                    {
+                        id = spec.plates[i].name,
+                        family = LevelInfo.ObjectiveFamily.LoadBalance,
+                        description = "Activate " + spec.plates[i].name,
+                        required = true
+                    });
+                }
+            }
+            if (spec.allowPartition)
+            {
+                list.Add(new LevelInfo.SubObjective
+                {
+                    id = "PARTITION_DONE",
+                    family = LevelInfo.ObjectiveFamily.Decompose,
+                    description = "Complete the authored partition",
+                    required = true
+                });
+            }
+            list.Add(new LevelInfo.SubObjective
+            {
+                id = "CORE_SEATED",
+                family = LevelInfo.ObjectiveFamily.Placement,
+                description = "Seat CORE-01 in ANCHOR-01",
+                required = true
+            });
+            return list.ToArray();
+        }
+
+        private static LevelInfo.ObjectiveDependency[] BuildObjectiveDependencies(CampaignLevelCatalog.LevelSpec spec)
+        {
+            var prerequisites = new List<string>();
+            if (spec.plates != null)
+                for (int i = 0; i < spec.plates.Length; i++) prerequisites.Add(spec.plates[i].name);
+            if (spec.allowPartition) prerequisites.Add("PARTITION_DONE");
+            if (prerequisites.Count == 0) return System.Array.Empty<LevelInfo.ObjectiveDependency>();
+            return new[]
+            {
+                new LevelInfo.ObjectiveDependency
+                {
+                    objectiveId = "CORE_SEATED",
+                    prerequisites = prerequisites.ToArray()
+                }
+            };
+        }
+
+        private static LevelInfo.ClearCondition BuildClearCondition(CampaignLevelCatalog.LevelSpec spec)
+        {
+            var required = new List<string>();
+            if (spec.plates != null)
+                for (int i = 0; i < spec.plates.Length; i++) required.Add(spec.plates[i].name);
+            if (spec.allowPartition) required.Add("PARTITION_DONE");
+            required.Add("CORE_SEATED");
+
+            var states = new List<LevelInfo.StatePredicate>();
+            if (spec.enableRuntimeReserve && spec.plates != null)
+            {
+                for (int i = 0; i < spec.plates.Length; i++)
+                {
+                    states.Add(new LevelInfo.StatePredicate
+                    {
+                        id = spec.plates[i].name,
+                        checkAtClearTime = true,
+                        maintainSeconds = 0f
+                    });
+                }
+            }
+            return new LevelInfo.ClearCondition
+            {
+                requiredObjectiveIds = required.ToArray(),
+                simultaneousStates = states.ToArray()
+            };
+        }
+
+        private static LevelInfo.AuditEmphasis DeriveAuditEmphasis(CampaignLevelCatalog.LevelSpec spec)
+        {
+            if (spec.requireFacingAngle) return LevelInfo.AuditEmphasis.Orientation;
+            if (spec.allowPartition || spec.allowFusion) return LevelInfo.AuditEmphasis.ObjectiveCoverage;
+            return LevelInfo.AuditEmphasis.Efficiency;
+        }
+
+        private static LevelInfo.ModeOverride[] BuildModeOverrides(CampaignLevelCatalog.LevelSpec spec)
+        {
+            if (!spec.allowThrowInGrid) return System.Array.Empty<LevelInfo.ModeOverride>();
+            return new[]
+            {
+                new LevelInfo.ModeOverride { id = "allowThrowInGrid", enabled = true }
+            };
+        }
+
         private static void SaveLevelInfoAsset(CampaignLevelCatalog.LevelSpec spec)
         {
             string assetPath = LevelsResourcesFolder + "/" + spec.SceneName + ".asset";
@@ -327,7 +424,9 @@ namespace Polymulator.EditorTools
                 spec.allowRotation, spec.allowThrowInGrid,
                 spec.isSandboxChamber, spec.sandboxProfile,
                 spec.isTutorialChamber, spec.enableRuntimeReserve, spec.runtimeReserveSeconds,
-                spec.allowModeSwitch);
+                spec.allowModeSwitch,
+                BuildObjectives(spec), BuildObjectiveDependencies(spec), BuildClearCondition(spec),
+                DeriveAuditEmphasis(spec), BuildModeOverrides(spec));
             EditorUtility.SetDirty(info);
         }
 
